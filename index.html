@@ -231,7 +231,147 @@ body[data-theme="desert"] .metric{background:linear-gradient(135deg,#f1e4d0,#e8e
 body[data-theme="desert"] .hero{background:linear-gradient(120deg,#f0ddbf,#f1e3d1 55%,#dfe9df)}
 
 body[data-theme="desert"] input,body[data-theme="desert"] select,body[data-theme="desert"] textarea{background:var(--input);color:var(--text);border-color:var(--line);color-scheme:light}
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><header><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l3-7 3 14 2-7h4" stroke-width="2"/></svg></div><div><div class="eyebrow">BRAIN OS / CLOUD WORKSPACE</div><h1>فضای مطالعهٔ من</h1><div class="subline">مینیمال، همگام‌سازی‌شده و آماده برای گوشی و لپ‌تاپ</div></div></div><div class="header-end"><small id="saveState">ذخیرهٔ محلی فعال</small><button id="themeBtn" title="تغییر پوسته">پوسته</button><button id="signOutBtn" class="small" title="خروج از حساب" onclick="authSignOut()">خروج</button></div></header><div class="shell"><aside><div class="sidebar-panel"><div class="sidebar-head"><strong>مرکز کنترل روز</strong><small>از اینجا بین برنامه، تمرکز، تحلیل و تنظیمات جابه‌جا شو.</small><div class="mini-chip-row"><span class="mini-chip">مطالعه</span><span class="mini-chip">تمرکز</span><span class="mini-chip">تحلیل</span></div></div><nav class="nav" id="nav"><button data-page="today" class=active><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>امروز</button><button data-page="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg>برنامه</button><button data-page="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="4"/></svg>برنامه‌ساز</button><button data-page="focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>تمرکز</button><button data-page="protocol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H4zM20 5h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z"/></svg>راهنما</button><button data-page="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/></svg>عملکرد</button><button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg>تنظیمات</button></nav><div class="side-note"><div class="note-card"><p>سه اصلِ هر روز:<br>۱) خروجی مشخص برای هر پارت<br>۲) استراحتِ بدون گوشی<br>۳) مرور کوتاه قبل از خواب</p></div></div></div></aside><main id="main" class="mainwrap"></main></div><div class="mobile-nav-wrap"><nav class="mobile-nav nav" id="mobileNav"><button data-page="today" class=active><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>امروز</span></button><button data-page="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg><span>برنامه</span></button><button data-page="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="4"/></svg><span>برنامه‌ساز</span></button><button data-page="focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>تمرکز</span></button><button data-page="protocol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H4zM20 5h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z"/></svg><span>راهنما</span></button><button data-page="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/></svg><span>عملکرد</span></button><button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg><span>تنظیمات</span></button></nav></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog"></div></div>
+
+/* === Mobile-first rebuild: scoped strictly to phone/tablet widths === */
+@media(max-width:800px){
+  html,body{min-width:320px;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom));overscroll-behavior-x:none}
+  header{position:sticky;top:0;z-index:35;width:100%;max-width:none;margin:0;padding:10px 12px 9px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);box-shadow:0 5px 22px rgba(0,0,0,.07)}
+  header .brand{flex:1 1 calc(100% - 88px);min-width:0;gap:9px}
+  header .logo{width:38px;height:38px;min-width:38px;border-radius:12px;font-size:21px}
+  header .brand .eyebrow,header .brand .subline{display:none}
+  header h1{font-size:16px;line-height:1.45;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .header-end{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 40px 40px;gap:7px;align-items:center;justify-content:stretch}
+  #saveState{order:0;width:100%;min-width:0;min-height:36px;padding:7px 10px;justify-content:flex-start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;border-radius:12px}
+  #themeBtn,#signOutBtn{width:40px;height:38px;min-height:38px;padding:0;display:grid;place-items:center;border-radius:12px;font-size:0}
+  #themeBtn:before{content:'◐';font-size:19px;line-height:1}
+  #signOutBtn:before{content:'↪';font-size:20px;line-height:1}
+  .shell{display:block;width:100%;max-width:none;margin:0;padding:12px 12px calc(22px + env(safe-area-inset-bottom));}
+  aside{display:none!important}
+  #main,.mainwrap{width:100%;min-width:0;max-width:100%;overflow-x:clip}
+  .panel,.hero,.light .panel,.light .hero{padding:14px;border-radius:18px;margin-bottom:12px}
+  .page-head{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:2px 0 13px}
+  .page-head h2{font-size:22px;line-height:1.45;letter-spacing:-.4px}
+  .page-head small{font-size:11px}
+  .date-tools{width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) 38px 58px;gap:6px}
+  .date-tools input{width:100%;min-width:0;height:42px;font-size:16px;padding:7px 5px}
+  .date-tools button{min-width:0;min-height:40px;padding:7px 4px}
+  .dashboard-top,.dash-body{grid-template-columns:minmax(0,1fr);gap:10px}
+  .dash-body{align-items:stretch}
+  .grid.g4,.grid.g3{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .grid.g2{grid-template-columns:minmax(0,1fr);gap:8px}
+  .metric,.light .metric{min-width:0;padding:11px;border-radius:14px}
+  .value{font-size:22px;line-height:1.45}
+  .overview{grid-template-columns:minmax(0,1fr) 76px;gap:8px}
+  .big-number{font-size:29px;line-height:1.4}
+  .ring{width:76px;height:76px}
+  .ring:before{width:62px;height:62px}
+  .ring span{font-size:15px}
+  .inline-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:12px;padding-top:10px}
+  .inline-stats strong{font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+  .inline-stats small{font-size:10px}
+  .timer{font-size:35px;letter-spacing:0}
+  .timer-card .timer{font-size:34px}
+  .timer-card .timer-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .timer-card .timer-actions button{min-width:0;padding:9px 4px;font-size:11px}
+  .task{grid-template-columns:22px minmax(0,1fr);gap:6px 10px;align-items:start;padding:12px 0}
+  .task>input[type=checkbox]{grid-column:1;grid-row:1 / span 2;margin-top:3px;width:19px;height:19px}
+  .task>.clock{grid-column:2;grid-row:1;text-align:right;font-size:11px;line-height:1.6}
+  .task>div:nth-child(3){grid-column:2;grid-row:2;min-width:0}
+  .taskname{font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+  .taskdetail{font-size:11px;line-height:1.8}
+  .task>.actions{grid-column:2;grid-row:3;justify-content:flex-start;gap:6px}
+  .task .actions button{min-height:34px;padding:6px 9px;font-size:11px}
+  .next-task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:11px}
+  .next-task strong{font-size:12px;line-height:1.7}
+  .sectionhead{align-items:flex-start;gap:8px;margin-bottom:11px}
+  .sectionhead>div{min-width:0}
+  .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:5px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto;min-height:40px;white-space:nowrap}
+  .filter-row{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .filter-row button{flex:0 0 auto;white-space:nowrap}
+  button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  button:not(.small){min-height:42px}
+  button.small{min-height:36px}
+  input,select,textarea{font-size:16px!important;min-height:42px;padding:9px 10px;border-radius:11px}
+  textarea{min-height:90px}
+  .field{margin-bottom:9px;min-width:0}
+  .field label{font-size:12px}
+  .row{gap:7px}
+  .row>button{max-width:100%}
+  .plan-apply{grid-template-columns:minmax(0,1fr);gap:10px}
+  .plan-apply-action{align-items:stretch}
+  .plan-apply-action strong{min-width:0}
+  .calendar-weekdays,.calendar-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  .calendar-weekdays span{font-size:9px;padding:4px 0}
+  .calendar-day{min-width:0;min-height:66px;padding:5px 3px;border-radius:9px;gap:3px}
+  .calendar-day-top b{font-size:12px}
+  .calendar-day-top i{font-size:8px}
+  .calendar-study{font-size:8px;line-height:1.35;overflow-wrap:anywhere}
+  .calendar-day small{display:none}
+  .calendar-month-tools{width:100%;justify-content:space-between;gap:5px}
+  .calendar-month-tools strong{min-width:0;flex:1;font-size:12px}
+  .calendar-hint{align-items:flex-start;font-size:10px;line-height:1.8}
+  .tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{min-width:560px}
+  .tablewrap:has(>.editor-head){overflow:visible}
+  .tablewrap>.editor-head{display:none}
+  .tablewrap>.editor:not(.editor-head){min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:11px;border:1px solid var(--line);border-radius:15px;margin:0 0 9px;background:var(--panel2)}
+  .tablewrap>.editor:not(.editor-head)>.time-pick{width:100%;min-width:0;min-height:42px;padding:8px 5px;font-size:12px}
+  .tablewrap>.editor:not(.editor-head)>select,.tablewrap>.editor:not(.editor-head)>input{grid-column:1/-1;min-width:0;width:100%}
+  .tablewrap>.editor:not(.editor-head)>.quick-actions{grid-column:1/-1;justify-content:flex-end}
+  .tablewrap>.editor:not(.editor-head) .quick-actions button{min-width:40px}
+  .chart{height:110px;gap:6px;padding:8px 0}
+  .chartcol span{font-size:9px}
+  .modal{align-items:end;padding:0}
+  .dialog{width:100%;max-width:none;max-height:88dvh;border-radius:24px 24px 0 0;padding:19px 15px calc(18px + env(safe-area-inset-bottom))}
+  .auth-card{width:100%;max-width:440px;margin:10px auto;padding:22px;border-radius:22px}
+  .mobile-nav-wrap{display:block;position:fixed;right:0;left:0;bottom:0;z-index:45;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 94%,transparent) 24%,var(--bg));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:6px;border-radius:20px;background:color-mix(in srgb,var(--panel) 96%,transparent);border:1px solid var(--line);box-shadow:0 10px 32px rgba(0,0,0,.17)}
+  .mobile-nav button{min-width:0;min-height:54px;display:grid;grid-template-rows:20px auto;align-content:center;justify-items:center;gap:3px;flex:none;padding:6px 2px;border-radius:14px;text-align:center;font-size:10px;line-height:1.3;white-space:nowrap}
+  .mobile-nav button svg{width:19px;height:19px}
+  .mobile-nav button.active{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 17%,var(--panel)),color-mix(in srgb,var(--blue) 9%,var(--panel)));border-color:color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--accent)}
+  .mobile-more-panel{position:fixed;right:12px;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:46;max-width:520px;margin:0 auto;padding:14px;border-radius:21px;background:color-mix(in srgb,var(--panel) 97%,transparent);border:1px solid var(--line);box-shadow:0 18px 55px rgba(0,0,0,.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .mobile-more-panel.hidden{display:none!important}
+  .mobile-more-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+  .mobile-more-head strong{font-size:13px}
+  .mobile-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .mobile-more-item{min-width:0;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 5px;border:1px solid var(--line);border-radius:15px;background:var(--soft);color:var(--text);font-size:11px}
+  .mobile-more-item svg{width:21px;height:21px;color:var(--accent)}
+  .mobile-more-item.active{border-color:var(--accent);background:var(--active);color:var(--accent)}
+}
+@media(max-width:380px){
+  .mobile-nav button{font-size:9px}
+  .mobile-nav button svg{width:18px;height:18px}
+  .page-head h2{font-size:20px}
+  .inline-stats strong{font-size:14px}
+  .calendar-day{min-height:60px}
+  .next-task{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:540px) and (max-width:800px){
+  .mobile-nav button{min-height:46px;grid-template-rows:17px auto;padding:4px 2px}
+  .mobile-nav-wrap{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+  .mobile-more-panel{bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  @media(max-width:800px){.mobile-nav button,.mobile-more-item{transition:none!important;scroll-behavior:auto}}
+}
+
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><header><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l3-7 3 14 2-7h4" stroke-width="2"/></svg></div><div><div class="eyebrow">BRAIN OS / CLOUD WORKSPACE</div><h1>فضای مطالعهٔ من</h1><div class="subline">مینیمال، همگام‌سازی‌شده و آماده برای گوشی و لپ‌تاپ</div></div></div><div class="header-end"><small id="saveState">ذخیرهٔ محلی فعال</small><button id="themeBtn" title="تغییر پوسته">پوسته</button><button id="signOutBtn" class="small" title="خروج از حساب" onclick="authSignOut()">خروج</button></div></header><div class="shell"><aside><div class="sidebar-panel"><div class="sidebar-head"><strong>مرکز کنترل روز</strong><small>از اینجا بین برنامه، تمرکز، تحلیل و تنظیمات جابه‌جا شو.</small><div class="mini-chip-row"><span class="mini-chip">مطالعه</span><span class="mini-chip">تمرکز</span><span class="mini-chip">تحلیل</span></div></div><nav class="nav" id="nav"><button data-page="today" class=active><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>امروز</button><button data-page="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg>برنامه</button><button data-page="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="4"/></svg>برنامه‌ساز</button><button data-page="focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>تمرکز</button><button data-page="protocol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H4zM20 5h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z"/></svg>راهنما</button><button data-page="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/></svg>عملکرد</button><button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg>تنظیمات</button></nav><div class="side-note"><div class="note-card"><p>سه اصلِ هر روز:<br>۱) خروجی مشخص برای هر پارت<br>۲) استراحتِ بدون گوشی<br>۳) مرور کوتاه قبل از خواب</p></div></div></div></aside><main id="main" class="mainwrap"></main></div><div class="mobile-nav-wrap"><nav class="mobile-nav nav" id="mobileNav" aria-label="پیمایش اصلی موبایل">
+<button data-page="today" aria-label="امروز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>امروز</span></button>
+<button data-page="plan" aria-label="برنامه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg><span>برنامه</span></button>
+<button data-page="focus" aria-label="تمرکز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>تمرکز</span></button>
+<button data-page="review" aria-label="عملکرد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/></svg><span>عملکرد</span></button>
+<button id="mobileMoreBtn" type="button" class="mobile-more-trigger" aria-label="بخش‌های بیشتر" aria-expanded="false" aria-controls="mobileMorePanel" onclick="toggleMobileMore()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>بیشتر</span></button>
+</nav></div>
+<div id="mobileMorePanel" class="mobile-more-panel hidden" role="dialog" aria-label="بخش‌های بیشتر">
+<div class="mobile-more-head"><strong>بخش‌های بیشتر</strong><button type="button" class="small" aria-label="بستن" onclick="toggleMobileMore(false)">×</button></div>
+<div class="mobile-more-grid">
+<button type="button" class="mobile-more-item" data-page="auto" onclick="go('auto');toggleMobileMore(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="4"/></svg><span>برنامه‌ساز</span></button>
+<button type="button" class="mobile-more-item" data-page="protocol" onclick="go('protocol');toggleMobileMore(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H4zM20 5h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z"/></svg><span>راهنمای روتین</span></button>
+<button type="button" class="mobile-more-item" data-page="settings" onclick="go('settings');toggleMobileMore(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg><span>تنظیمات</span></button>
+</div></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog"></div></div>
 <div id="authGate" hidden>
  <div class="auth-card">
   <div class="auth-mark">B</div>
@@ -286,8 +426,10 @@ const darkThemes=new Set(['dark','midnight','oceanNight','charcoal','aurora','tw
 const themeOrder=Object.keys(themeOptions);
 function setTheme(theme){if(!themeOptions[theme])return;state.theme=theme;save();render()}
 function cycleTheme(){let i=themeOrder.indexOf(state.theme);setTheme(themeOrder[(i+1+themeOrder.length)%themeOrder.length])}
-function render(){if(!themeOptions[state.theme])state.theme='light';let dark=darkThemes.has(state.theme);document.body.classList.toggle('light',!dark);document.body.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light';document.body.dataset.theme=state.theme;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#main').innerHTML=({today:renderToday,plan:renderPlan,auto:renderAuto,focus:renderFocus,protocol:renderProtocol,review:renderReview,settings:renderSettings}[page])();updateTimer()}
-function go(p){if(p==='plan'&&page!=='plan')planMonth=jalaliMonthStart(new Date(selected+'T12:00:00'));page=p;render();window.scrollTo({top:0,behavior:'smooth'})}
+function render(){if(!themeOptions[state.theme])state.theme='light';let dark=darkThemes.has(state.theme);document.body.classList.toggle('light',!dark);document.body.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light';document.body.dataset.theme=state.theme;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const mobileMore=document.getElementById('mobileMoreBtn');if(mobileMore)mobileMore.classList.toggle('active',['auto','protocol','settings'].includes(page));document.querySelectorAll('.mobile-more-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#main').innerHTML=({today:renderToday,plan:renderPlan,auto:renderAuto,focus:renderFocus,protocol:renderProtocol,review:renderReview,settings:renderSettings}[page])();updateTimer()}
+
+function toggleMobileMore(force){const panel=document.getElementById('mobileMorePanel'),btn=document.getElementById('mobileMoreBtn');if(!panel||!btn)return;const open=typeof force==='boolean'?force:panel.classList.contains('hidden');panel.classList.toggle('hidden',!open);btn.setAttribute('aria-expanded',String(open));btn.classList.toggle('active',open||['auto','protocol','settings'].includes(page))}
+function go(p){if(p==='plan'&&page!=='plan')planMonth=jalaliMonthStart(new Date(selected+'T12:00:00'));page=p;render();toggleMobileMore(false);window.scrollTo({top:0,behavior:'smooth'})}
 function setDate(v){if(v){selected=v;render()}}function shiftDate(n){let d=new Date(selected+'T12:00:00');d.setDate(d.getDate()+n);selected=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;render()}
 function setD(k,v){day()[k]=v;save()}function setGoal(i,v){day().goals[i]=v;save()}function toggleTask(id,v){day().done[id]=v;save();render()}function toggleHabit(id,v){day().habits[id]=v;save();render()}
 function applyType(type){if(day().type===type)return;if(!confirm('برنامهٔ این روز با الگوی انتخابی جایگزین می‌شود. تیک فعالیت‌ها پاک می‌شود، اما گزارش‌های مطالعه حفظ می‌شوند. ادامه؟')){render();return}let d=day();d.type=type;d.tasks=structuredClone(state.templates[type]);d.done={};save();render()}
@@ -431,5 +573,5 @@ protocols.push(
 ['15','منابع و حدود کاربرد','پژوهش‌ها پشتوانهٔ کلی‌اند؛ اعداد و پروتکل‌های اجرایی پیشنهادی‌اند',[['یادگیری','<span class="guide-source"><a target="_blank" rel="noopener" href="https://doi.org/10.1177/1529100612453266">Dunlosky و همکاران (۲۰۱۳)</a>؛ <a target="_blank" rel="noopener" href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full">فراتحلیل تکنیک‌های یادگیری (۲۰۲۱)</a></span>؛ بازیابی و تمرین توزیع‌شده پشتوانهٔ قوی دارند.'],['استراحت','<span class="guide-source"><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/36044424/">Albulescu و همکاران (۲۰۲۲)</a></span>؛ کاهش خستگی و افزایش سرزندگی، بدون اثر قطعی کلی بر عملکرد.'],['خواب','<span class="guide-source"><a target="_blank" rel="noopener" href="https://www.cdc.gov/sleep/about/">راهنمای خواب CDC</a></span>؛ نیاز خواب به سن وابسته است.'],['الگوی عملیاتی','جزوهٔ مهندسی سوخت و سیستم‌عامل مغز المپیادی و گفت‌وگوهای قبلی؛ نمونهٔ ساختار راهنما، نه تأیید همهٔ ادعاهای علمی آن.'],['توجه','این راهنما جایگزین ارزیابی پزشکی نیست. خستگی مداوم، سرگیجه یا مشکلات خواب را با متخصص بررسی کن.']]]
 );
 
-$('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});if($('#mobileNav'))$('#mobileNav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});$('#themeBtn').onclick=cycleTheme;$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});initCloudApp();
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});if($('#mobileNav'))$('#mobileNav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});$('#themeBtn').onclick=cycleTheme;$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();toggleMobileMore(false)}});document.addEventListener('click',e=>{if(!e.target.closest('#mobileMorePanel')&&!e.target.closest('#mobileMoreBtn'))toggleMobileMore(false)});initCloudApp();
 </script></body></html>
