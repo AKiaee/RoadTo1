@@ -630,21 +630,23 @@ function editAutoTask(id){let x=autoDraft?.tasks.find(x=>x.id===id);if(!x)return
 function saveAutoTaskEdit(id){let x=autoDraft?.tasks.find(x=>x.id===id);if(!x)return;let start=$('#autoEditStart').value,end=$('#autoEditEnd').value,title=$('#autoEditTitle').value.trim(),cat=$('#autoEditCat').value;if(!title||!start||!end||duration({start,end})<1){alert('عنوان و بازهٔ زمانی معتبر وارد کن.');return}let y={...x,start,end,title,cat,detail:$('#autoEditDetail').value};if(autoDraft.tasks.some(z=>z.id!==id&&overlaps(y,z))&&!confirm('این تغییر با فعالیت دیگری هم‌پوشانی دارد. ذخیره شود؟'))return;Object.assign(x,y);autoDraft.tasks.sort((a,b)=>mins(a.start)-mins(b.start));syncAutoDraft();closeModal();$('#autoResult').innerHTML=autoPreview(autoDraft)}
 function deleteAutoTask(id){if(!autoDraft||!confirm('این فعالیت از پیش‌نمایش برنامه حذف شود؟'))return;autoDraft.tasks=autoDraft.tasks.filter(x=>x.id!==id);syncAutoDraft();$('#autoResult').innerHTML=autoPreview(autoDraft)}
 function renderAuto(){
- let a=autoInput||state.autoPlanInput||{wake:'07:00',bed:'22:00',hours:7,block:60,rest:10,energy:'morning',commitments:''};
- return '<div class="panel hero planner-hero">'+section('برنامه‌ساز هوشمند','برنامه را بر اساس خواب، ظرفیت تمرکز، استراحت و تعهدات ثابت خودت بساز.')+
+ let a=autoInput||state.autoPlanInput||{wake:'07:00',bed:'22:00',hours:7,block:60,rest:10,energy:'morning',commitments:'',priorities:''};
+ return '<div class="panel hero planner-hero">'+section('برنامه‌ساز هوشمند','برنامه را بر اساس خواب، ظرفیت تمرکز، اولویت درس‌ها، استراحت و تعهدات ثابت خودت بساز.')+
  '<div class="grid g2">'+modalTimeField('ساعت بیداری','autoWake',a.wake)+modalTimeField('ساعت خواب','autoBed',a.bed)+
  field('هدف مطالعهٔ مفید (ساعت)',a.hours,'','number','id="autoHours" min="0.25" max="15" step="0.25"')+
  '<div class="field"><label>حداکثر طول هر پارت</label><select id="autoBlock">'+[25,40,50,60,75,90].map(v=>'<option value="'+v+'" '+(+a.block===v?'selected':'')+'>'+fa(v)+' دقیقه</option>').join('')+'</select></div>'+
  '<div class="field"><label>استراحت بین پارت‌ها</label><select id="autoRest">'+[5,10,15,20].map(v=>'<option value="'+v+'" '+(+(a.rest||10)===v?'selected':'')+'>'+fa(v)+' دقیقه</option>').join('')+'</select></div>'+
  '<div class="field"><label>ساعت اوج انرژی</label><select id="autoEnergy">'+[['morning','صبح‌محور · کارهای سخت زودتر'],['balanced','متعادل · پخش یکنواخت'],['evening','عصر‌محور · کارهای سخت دیرتر']].map(([k,v])=>'<option value="'+k+'" '+((a.energy||'morning')===k?'selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+
+ '<div class="field planner-priorities"><label>درس‌ها و اولویت‌های امروز <small>اختیاری؛ هر خط یک درس</small></label><textarea id="autoPriorities" rows="3" placeholder="مثلاً: احتمال و آمار&#10;جبر خطی&#10;پیاده‌سازی NumPy">'+esc(a.priorities||'')+'</textarea><small>پارت‌های مطالعه به‌ترتیب بین این درس‌ها توزیع می‌شوند.</small></div>'+
  '<div class="field planner-commitments"><label>کلاس‌ها و تعهدات ثابت <small>اختیاری</small></label><textarea id="autoCommitments" rows="3" placeholder="هر خط یک تعهد؛ نمونه: 09:00-10:30 | کلاس ریاضی&#10;13:00-14:00 | رفت‌وآمد">'+esc(a.commitments||'')+'</textarea><small>فرمت هر خط: ساعت شروع-ساعت پایان | عنوان. این بازه‌ها رزرو می‌شوند و مطالعه روی آن‌ها قرار نمی‌گیرد.</small></div>'+
- '<div class="callout note">برنامه‌ساز ابتدا خواب و کلاس‌ها را قفل می‌کند، سپس وعده‌ها و هوازی را در نزدیک‌ترین جای خالی می‌چیند و پارت‌های مطالعه را با توجه به اوج انرژی تو توزیع می‌کند. اگر هدف جا نشود، کمبود ظرفیت را صریح نشان می‌دهد.</div>'+
+ '<div class="callout note">برنامه‌ساز ابتدا خواب و کلاس‌ها را قفل می‌کند، سپس وعده‌ها و هوازی را در نزدیک‌ترین جای خالی می‌چیند و پارت‌های مطالعه را با توجه به اوج انرژی و درس‌های اولویت‌دار تو توزیع می‌کند. اگر هدف جا نشود، کمبود ظرفیت را صریح نشان می‌دهد.</div>'+
  '<div class="row planner-actions"><button class="primary" onclick="makeAuto()">ساخت برنامهٔ هوشمند</button><button onclick="saveAutoSettings()">ذخیرهٔ تنظیمات</button></div></div><div id="autoResult">'+(autoDraft?autoPreview(autoDraft):'')+'</div>'
 }
 function buildAuto(wake,bed,wanted,block=60,opts={}){
  let start=mins(wake),awake=(mins(bed)-start+1440)%1440,sleep=1440-awake;
  if(awake===0||sleep<480||awake<360)return {error:'برای این برنامه حداقل ۸ ساعت فرصت خواب و ۶ ساعت بیداری در نظر بگیر؛ ساعت‌ها را اصلاح کن.'};
  let end=start+awake,rest=Math.max(5,Math.min(20,Number(opts.rest)||10)),energy=opts.energy||'morning',events=[],reserved=[],warnings=[];
+ const subjects=String(opts.priorities||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  const addAbs=(a,b,cat,title,detail)=>{if(b<=a)return null;let x=t(modClock(a),modClock(b),cat,title,detail||'');events.push(x);reserved.push({a,b,id:x.id,cat});return x};
  const clashes=(a,b)=>reserved.some(r=>a<r.b&&b>r.a);
  const placeNear=(preferred,dur,lo,hi,cat,title,detail)=>{
@@ -663,8 +665,7 @@ function buildAuto(wake,bed,wanted,block=60,opts={}){
    if(sh>23||eh>23||sm>59||em>59)return {error:'ساعت تعهد ثابت در خط '+fa(i+1)+' معتبر نیست.'};
    let smn=sh*60+sm,emn=eh*60+em,dur=(emn-smn+1440)%1440,rel=(smn-start+1440)%1440;
    if(!dur||rel+dur>awake)return {error:'تعهد ثابت در خط '+fa(i+1)+' خارج از بازهٔ بیداری است یا مدت معتبری ندارد.'};
-   let a=start+rel,b=a+dur;
-   if(clashes(a,b))return {error:'تعهدات ثابت با یکدیگر هم‌پوشانی دارند. ساعت‌های آن‌ها را اصلاح کن.'};
+   let a=start+rel,b=a+dur;if(clashes(a,b))return {error:'تعهدات ثابت با یکدیگر هم‌پوشانی دارند. ساعت‌های آن‌ها را اصلاح کن.'};
    addAbs(a,b,'school',m[5]||'تعهد ثابت','بازهٔ رزروشده؛ در این زمان فعالیت مطالعاتی قرار نمی‌گیرد.')
  }
  addAbs(start,start+12,'routine','شروع آرام روز','نور طبیعی، آب و چند حرکت سبک؛ گوشی را تا پایان آماده‌سازی کنار بگذار.');
@@ -682,14 +683,14 @@ function buildAuto(wake,bed,wanted,block=60,opts={}){
  const score=g=>{let p=((g.a+g.b)/2-start)/awake;if(energy==='morning')return 1-Math.abs(p-.28);if(energy==='evening')return 1-Math.abs(p-.72);return 1-Math.abs(p-.5)*.18};
  gaps.sort((a,b)=>score(b)-score(a)||a.a-b.a);
  let max=gaps.reduce((sum,g)=>sum+capacity(g.b-g.a),0),remaining=Math.min(wanted,max),count=0,study=0;
- const titles=['حل مسئلهٔ عمیق','یادگیری و تمرین','پیاده‌سازی و حل مسئله','بازیابی فعال و رفع ضعف'];
+ const modes=['حل مسئلهٔ عمیق','یادگیری و تمرین','پیاده‌سازی و حل مسئله','بازیابی فعال و رفع ضعف'];
  const details=['مسائل دشوار؛ پیش از حل، فرض‌ها و محدودیت پاسخ را مشخص کن.','تمرین مستقل؛ بعد از مطالعه، یک مثال تازه بدون نگاه به جزوه حل کن.','پیاده‌سازی یا مسئلهٔ ترکیبی؛ حالت‌های مرزی را هم تست کن.','بدون جزوه بازیابی کن؛ سپس خطاها و نکات فراموش‌شده را مرور کن.'];
  for(const g of gaps){
    let pos=g.a,left=g.b-g.a;
    while(remaining>0&&left>=15){
      let len=Math.min(block,remaining,left);if(len<15)break;
-     let index=Math.min(3,Math.floor(count/2));
-     addAbs(pos,pos+len,'study','پارت '+fa(++count)+' · '+titles[index],details[index]+' در پایان، کیفیت و نقطهٔ بازگشت را ثبت کن.');
+     let index=Math.min(3,Math.floor(count/2)),subject=subjects.length?subjects[count%subjects.length]:'مطالعهٔ آزاد';
+     addAbs(pos,pos+len,'study','پارت '+fa(++count)+' · '+subject+' · '+modes[index],details[index]+' در پایان، کیفیت و نقطهٔ بازگشت را ثبت کن.');
      pos+=len;left-=len;remaining-=len;study+=len;
      if(remaining>0&&left>=rest+15){addAbs(pos,pos+rest,'break','استراحت بدون گوشی','حرکت کوتاه، آب و استراحت چشم.');pos+=rest;left-=rest}else break
    }
@@ -697,28 +698,28 @@ function buildAuto(wake,bed,wanted,block=60,opts={}){
  addAbs(end,start+1440,'sleep','خواب',fmt(sleep)+' فرصت خواب');
  events.sort((a,b)=>((mins(a.start)-start+1440)%1440)-((mins(b.start)-start+1440)%1440));
  if(study<wanted)warnings.push('با تعهدات و استراحت‌های فعلی، '+fmt(wanted-study)+' از هدف در پنجرهٔ بیداری جا نشد؛ هدف را واقع‌بینانه‌تر کن یا تعهدات را بازبینی کن.');
- return {tasks:events,wanted,target:study,max,sleep,awake,warnings,commitmentCount:lines.length,energy}
+ return {tasks:events,wanted,target:study,max,sleep,awake,warnings,commitmentCount:lines.length,priorityCount:subjects.length,energy}
 }
 function makeAuto(){
- let wake=$('#autoWake').value,bed=$('#autoBed').value,hours=+$('#autoHours').value,block=+$('#autoBlock').value,rest=+$('#autoRest').value,energy=$('#autoEnergy').value,commitments=$('#autoCommitments').value;
+ let wake=$('#autoWake').value,bed=$('#autoBed').value,hours=+$('#autoHours').value,block=+$('#autoBlock').value,rest=+$('#autoRest').value,energy=$('#autoEnergy').value,commitments=$('#autoCommitments').value,priorities=$('#autoPriorities').value;
  if(!wake||!bed||!Number.isFinite(hours)||hours<.25||hours>15){alert('ساعت‌ها و هدف مطالعهٔ معتبر وارد کن.');return}
- autoInput={wake,bed,hours,block,rest,energy,commitments};autoDraft=buildAuto(wake,bed,Math.round(hours*60),block,autoInput);
+ autoInput={wake,bed,hours,block,rest,energy,commitments,priorities};autoDraft=buildAuto(wake,bed,Math.round(hours*60),block,autoInput);
  if(!autoDraft.error){state.autoPlanInput={...autoInput};save()}
  $('#autoResult').innerHTML=autoPreview(autoDraft)
 }
 function saveAutoSettings(){
- let wake=$('#autoWake').value,bed=$('#autoBed').value,hours=+$('#autoHours').value,block=+$('#autoBlock').value,rest=+$('#autoRest').value,energy=$('#autoEnergy').value,commitments=$('#autoCommitments').value;
+ let wake=$('#autoWake').value,bed=$('#autoBed').value,hours=+$('#autoHours').value,block=+$('#autoBlock').value,rest=+$('#autoRest').value,energy=$('#autoEnergy').value,commitments=$('#autoCommitments').value,priorities=$('#autoPriorities').value;
  if(!wake||!bed||!Number.isFinite(hours)||hours<.25||hours>15){alert('ساعت‌ها و هدف مطالعهٔ معتبر وارد کن.');return}
- autoInput={wake,bed,hours,block,rest,energy,commitments};state.autoPlanInput={...autoInput};save();showBrainAlert('تنظیمات ذخیره شد','ترجیحات برنامه‌ساز برای دفعات بعد نگه داشته شد.',false,null)
+ autoInput={wake,bed,hours,block,rest,energy,commitments,priorities};state.autoPlanInput={...autoInput};save();showBrainAlert('تنظیمات ذخیره شد','ترجیحات برنامه‌ساز برای دفعات بعد نگه داشته شد.',false,null)
 }
 function autoPreview(d){
  if(d.error)return '<div class="callout">'+esc(d.error)+'</div>';
  syncAutoDraft();
  let warnings=(d.warnings||[]).map(w=>'<div class="callout note">'+esc(w)+'</div>').join('');
- let items=d.tasks.map(x=>'<div class="task auto-edit-task"><div class="clock">'+esc(x.start)+' – '+esc(x.end)+'<br>'+fa(duration(x))+' دقیقه</div><div class="auto-task-main"><strong>'+esc(x.title)+'</strong> <span class="tag '+x.cat+'">'+esc(categories[x.cat]||'روتین')+'</span><div class="taskdetail">'+esc(x.detail)+'</div></div><div class="auto-task-actions"><button class="small" onclick="editAutoTask(\''+x.id+'\')">ویرایش</button><button class="small" onclick="moveActivityDialog(\'auto\',\''+x.id+'\')">جابه‌جایی</button><button class="small" onclick="duplicateActivity(\'auto\',\''+x.id+'\')" title="کپی فعالیت">کپی</button><button class="small danger" onclick="deleteAutoTask(\''+x.id+'\')">حذف</button></div></div>').join('');
- return '<div class="panel auto-preview">'+section('پیش‌نمایش قابل‌ویرایش','قبل از اعمال، زمان‌بندی را بررسی کن.', '<div class="row"><button class="small" onclick="quickTaskDialog(\'auto\')">+ فعالیت</button><button class="small" onclick="shiftScheduleDialog(\'auto\')">↔ شیفت گروهی</button></div>')+
+ let items=d.tasks.map(x=>'<div class="task auto-edit-task"><div class="clock">'+esc(x.start)+' – '+esc(x.end)+'<br>'+fa(duration(x))+' دقیقه</div><div class="auto-task-main"><strong>'+esc(x.title)+'</strong> <span class="tag '+x.cat+'">'+esc(categories[x.cat]||'روتین')+'</span><div class="taskdetail">'+esc(x.detail)+'</div></div><div class="auto-task-actions"><button class="small" onclick="editAutoTask(\\''+x.id+'\\')">ویرایش</button><button class="small" onclick="moveActivityDialog(\\'auto\\',\\''+x.id+'\\')">جابه‌جایی</button><button class="small" onclick="duplicateActivity(\\'auto\\',\\''+x.id+'\\')" title="کپی فعالیت">کپی</button><button class="small danger" onclick="deleteAutoTask(\\''+x.id+'\\')">حذف</button></div></div>').join('');
+ return '<div class="panel auto-preview">'+section('پیش‌نمایش قابل‌ویرایش','قبل از اعمال، زمان‌بندی را بررسی کن.', '<div class="row"><button class="small" onclick="quickTaskDialog(\\'auto\\')">+ فعالیت</button><button class="small" onclick="shiftScheduleDialog(\\'auto\\')">↔ شیفت گروهی</button></div>')+
  '<div class="grid g3"><div class="metric"><small>مطالعهٔ قابل اجرا</small><div class="value">'+fmt(d.target)+'</div></div><div class="metric"><small>ظرفیت برآوردی</small><div class="value">'+fmt(d.max)+'</div></div><div class="metric"><small>فرصت خواب</small><div class="value">'+fmt(d.sleep)+'</div></div></div>'+
- '<div class="planner-summary"><span>پارت مطالعه: <b>'+fa(d.tasks.filter(x=>x.cat==='study').length)+'</b></span><span>تعهد ثابت: <b>'+fa(d.commitmentCount||0)+'</b></span><span>استراحت و روتین‌ها حفظ شده‌اند</span></div>'+warnings+
+ '<div class="planner-summary"><span>پارت مطالعه: <b>'+fa(d.tasks.filter(x=>x.cat==='study').length)+'</b></span><span>درس اولویت‌دار: <b>'+fa(d.priorityCount||0)+'</b></span><span>تعهد ثابت: <b>'+fa(d.commitmentCount||0)+'</b></span></div>'+warnings+
  '<div class="auto-edit-list">'+items+'</div><div class="row planner-actions" style="margin-top:14px"><button class="primary" onclick="applyAutoDay()">اعمال به '+dateLabel(selected)+'</button><button onclick="saveAutoTemplateDialog()">ذخیره به‌عنوان الگوی جدید</button></div></div>'
 }
 function applyAutoDay(){if(!autoDraft||autoDraft.error)return;if(!confirm('برنامهٔ روز انتخابی جایگزین می‌شود و تیک فعالیت‌های قبلی پاک می‌شوند؛ گزارش‌های مطالعه و سایر داده‌ها حفظ خواهند شد. ادامه؟'))return;let d=day();d.tasks=structuredClone(autoDraft.tasks);d.done={};d.target=autoDraft.target;save();go('today')}
