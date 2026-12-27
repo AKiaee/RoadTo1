@@ -389,7 +389,7 @@ body[data-theme="desert"] input,body[data-theme="desert"] select,body[data-theme
 .shift-presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .shift-presets button{min-width:88px}
 .shift-footer{justify-content:flex-start;margin-top:12px}
-#shiftMinutes{direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
+#shiftHours{direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.shift-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.shift-presets button{width:100%}.shift-footer{display:grid;grid-template-columns:1fr}.shift-footer button{width:100%}}
 
 
@@ -821,8 +821,8 @@ function calculateScheduleShift(scope,from,delta){
  const list=activityList(scope);
  if(!Array.isArray(list)||!list.length)return {error:'برای این بخش فعالیتی وجود ندارد.'};
  if(!validClock(from))return {error:'ساعت مبدأ معتبر نیست.'};
- if(!Number.isInteger(delta)||delta===0||Math.abs(delta)>720)return {error:'میزان شیفت باید بین منفی ۷۲۰ و مثبت ۷۲۰ دقیقه و مضربی از ۵ باشد.'};
- if(delta%5!==0)return {error:'میزان شیفت باید مضربی از ۵ دقیقه باشد.'};
+ if(!Number.isInteger(delta)||delta===0||Math.abs(delta)>720)return {error:'میزان شیفت باید بین منفی ۱۲ و مثبت ۱۲ ساعت باشد.'};
+ if(delta%15!==0)return {error:'میزان شیفت باید مضربی از ۱۵ دقیقه باشد؛ از گام‌های ربع‌ساعتی استفاده کن.'};
  const ids=new Set();
  for(const x of list){
   if(!x||typeof x.id!=='string'||ids.has(x.id))return {error:'شناسهٔ فعالیت‌ها معتبر یا یکتا نیست.'};
@@ -853,26 +853,25 @@ function shiftScheduleDialog(scope){
  const list=activityList(scope);
  if(!Array.isArray(list)||!list.length){showBrainAlert('برنامه خالی است','ابتدا حداقل یک فعالیت به این بخش اضافه کن.',false,null);return}
  window.activeShiftScope=scope;
- const title=scope==='day'?'برنامهٔ همین روز':scope==='auto'?'پیش‌نمایش برنامه‌ساز':'الگوی انتخاب‌شده';
- const presets=[-180,-120,-60,-30,30,60,90,120];
+ const presets=[-3,-2,-1,-0.5,0.5,1,1.5,2,3];
  showModal('شیفت گروهی برنامه',
   '<p class="muted">فعالیت‌های بعد از ساعت مبدأ با هم جابه‌جا می‌شوند. ترتیب و مدت آن‌ها حفظ می‌شود؛ زمان خواب ثابت می‌ماند.</p>'+
   modalTimeField('از این ساعت به بعد','shiftFrom','12:00')+
-  '<div class="field"><label>میزان جابه‌جایی (دقیقه؛ مقدار منفی هم مجاز است)</label><input id="shiftMinutes" type="number" min="-720" max="720" step="5" value="60" oninput="previewShiftSchedule()"></div>'+
-  '<div class="row shift-presets">'+presets.map(v=>'<button class="small" dir="ltr" onclick="setShiftDelta('+v+')">'+shiftDeltaLabel(v)+'</button>').join('')+'</div>'+
+  '<div class="field"><label>میزان شیفت (ساعت؛ مقدار منفی هم مجاز است)</label><input id="shiftHours" type="number" min="-12" max="12" step="0.25" value="1" oninput="previewShiftSchedule()"></div>'+
+  '<div class="row shift-presets">'+presets.map(v=>'<button class="small" dir="ltr" onclick="setShiftDelta('+v+')">'+(v>0?'+':'−')+fa(Math.abs(v))+' ساعت</button>').join('')+'</div>'+
   '<div class="callout note">عبور از ساعت ۰۰:۰۰ مجاز است، به شرط آن‌که فعالیت از محدودهٔ روز عبور نکند یا با خواب و فعالیت دیگری تداخل پیدا نکند. خواب به‌عنوان مرز محافظت‌شده جابه‌جا نمی‌شود.</div>'+
   '<div id="shiftPreview" class="shift-preview" aria-live="polite"></div>'+
   '<div class="row shift-footer"><button class="primary" id="applyShiftBtn" onclick="applyShiftSchedule()" disabled>اعمال شیفت گروهی</button><button onclick="closeModal()">انصراف</button></div>');
  previewShiftSchedule()
 }
-function setShiftDelta(minutes){
- const el=$('#shiftMinutes');if(!el)return;
- el.value=minutes;previewShiftSchedule()
+function setShiftDelta(hours){
+ const el=$('#shiftHours');if(!el)return;
+ el.value=hours;previewShiftSchedule()
 }
 function previewShiftSchedule(){
  const preview=$('#shiftPreview'),btn=$('#applyShiftBtn');
  if(!preview||!btn)return;
- const scope=window.activeShiftScope,from=$('#shiftFrom')?.value,delta=Number($('#shiftMinutes')?.value);
+ const scope=window.activeShiftScope,from=$('#shiftFrom')?.value,hours=Number($('#shiftHours')?.value),delta=Math.round(hours*60);
  const result=calculateScheduleShift(scope,from,delta);
  btn.disabled=!!result.error;
  if(result.error){preview.innerHTML='<div class="callout">'+esc(result.error)+'</div>';return}
@@ -882,7 +881,7 @@ function previewShiftSchedule(){
  preview.innerHTML='<div class="shift-result"><strong>'+fa(result.affected.length)+' فعالیت انتخاب شد</strong><span>مبدأ: '+esc(from)+'</span><span>میزان تغییر: '+esc(shiftDeltaLabel(delta))+'</span><span>اولین فعالیت: '+esc(first.title)+' · '+esc(projectedById.get(first.id).start)+'</span><span>آخرین فعالیت: '+esc(last.title)+' · '+esc(projectedById.get(last.id).start)+'</span><small>پیش‌نمایش و اعمال از یک محاسبهٔ مشترک استفاده می‌کنند.</small></div>'
 }
 function applyShiftSchedule(){
- const scope=window.activeShiftScope,from=$('#shiftFrom')?.value,delta=Number($('#shiftMinutes')?.value);
+ const scope=window.activeShiftScope,from=$('#shiftFrom')?.value,hours=Number($('#shiftHours')?.value),delta=Math.round(hours*60);
  const result=calculateScheduleShift(scope,from,delta);
  if(result.error){previewShiftSchedule();return}
  if(!confirm('از ساعت '+from+' به بعد، '+fa(result.affected.length)+' فعالیت '+shiftDeltaLabel(delta)+' جابه‌جا شوند؟ زمان خواب ثابت می‌ماند.'))return;
@@ -891,7 +890,6 @@ function applyShiftSchedule(){
  if(scope==='auto'){syncAutoDraft();closeModal();$('#autoResult').innerHTML=autoPreview(autoDraft)}
  else{save();closeModal();render()}
 }
-let autoDraft=null,autoInput=null;
 function syncAutoDraft(){if(!autoDraft)return;autoDraft.tasks=sortActivities(autoDraft.tasks||[]);autoDraft.target=autoDraft.tasks.filter(x=>x.cat==='study').reduce((a,x)=>a+duration(x),0);const sleep=autoDraft.tasks.find(x=>x.cat==='sleep'&&validClock(x.end));if(!sleep){autoDraft.continuous=false;autoDraft.validationMessage='فعالیت خواب از برنامه حذف شده است؛ ابتدا مرز روز را بازگردان.';return}const anchor=mins(sleep.end),awake=1440-duration(sleep),items=autoDraft.tasks.filter(x=>x.cat!=='sleep').map(x=>({x,rel:scheduleOffset(x.start,anchor),dur:duration(x)})).sort((a,b)=>a.rel-b.rel);let cursor=0,valid=true;for(const item of items){if(item.dur<=0||item.rel!==cursor)valid=false;cursor=Math.max(cursor,item.rel+item.dur)}autoDraft.continuous=valid&&cursor===awake;autoDraft.validationMessage=autoDraft.continuous?'':'پس از ویرایش، بین فعالیت‌ها فاصله یا هم‌پوشانی ایجاد شده است؛ زمان‌ها را دوباره مرتب کن.'}
 function editAutoTask(id){let x=autoDraft?.tasks.find(x=>x.id===id);if(!x)return;showModal('ویرایش فعالیت در پیش‌نمایش',`${field('عنوان',x.title,'','text','id="autoEditTitle"')}${modalTimeField('شروع','autoEditStart',x.start)}${modalTimeField('پایان','autoEditEnd',x.end)}<div class="field"><label>دسته‌بندی سیستمی</label><select id="autoEditCat">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${x.cat===k?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label>شرح / خروجی</label><textarea id="autoEditDetail">${esc(x.detail)}</textarea></div><button class="primary" onclick="saveAutoTaskEdit('${id}')">ذخیرهٔ تغییرات</button>`)}
 function saveAutoTaskEdit(id){let list=autoDraft?.tasks||[],x=list.find(x=>x.id===id);if(!x)return;let start=$('#autoEditStart').value,end=$('#autoEditEnd').value,title=$('#autoEditTitle').value.trim(),cat=$('#autoEditCat').value;if(!title||!validClock(start)||!validClock(end)||duration({start,end})<=0||!Object.hasOwn(categories,cat)){alert('عنوان، دسته‌بندی و بازهٔ زمانی معتبر وارد کن.');return}let y={...x,start,end,title,cat,detail:$('#autoEditDetail').value};if(list.some(z=>z.id!==id&&overlaps(y,z))&&!confirm('این تغییر با فعالیت دیگری هم‌پوشانی دارد. ذخیره شود؟'))return;Object.assign(x,y);sortActivities(list);syncAutoDraft();closeModal();$('#autoResult').innerHTML=autoPreview(autoDraft)}
