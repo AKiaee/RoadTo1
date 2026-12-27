@@ -739,7 +739,7 @@ function buildAuto(wake,bed,wanted,block=60,opts={}){
  const warnings=[];
  if(rawWake!==start)warnings.push('ساعت بیداری برای نظم برنامه به نزدیک‌ترین ربع ساعت، یعنی '+normalizedWake+'، گرد شد.');
  if(rawBed!==bedRounded)warnings.push('ساعت خواب برای نظم برنامه به نزدیک‌ترین ربع ساعت، یعنی '+normalizedBed+'، گرد شد.');
- const block=Math.max(30,Math.min(90,Math.round((Number(block)||60)/15)*15));
+ const blockLength=Math.max(30,Math.min(90,Math.round((Number(block)||60)/15)*15));
  const rest=[15,30].includes(Number(opts.rest))?Number(opts.rest):15;
  const longRest=[30,45].includes(Number(opts.longRest))?Number(opts.longRest):30;
  const energy=opts.energy||'morning';
@@ -804,7 +804,7 @@ function buildAuto(wake,bed,wanted,block=60,opts={}){
  const gapCapacity=(g,sessionOffset)=>{
   let pos=Math.ceil(g.a/15)*15,stop=Math.floor(g.b/15)*15,left=stop-pos,total=0,sessions=0;
   while(left>=15){
-   let len=Math.min(block,left);len=Math.floor(len/15)*15;if(len<15)break;
+   let len=Math.min(blockLength,left);len=Math.floor(len/15)*15;if(len<15)break;
    const pauseAfter=((sessionOffset+sessions+1)%2===0)?longRest:rest;
    if(left-len>0&&left-len<pauseAfter+15){const adjusted=Math.floor((left-pauseAfter-15)/15)*15;if(adjusted>=15&&adjusted<len)len=adjusted}
    total+=len;left-=len;sessions++;
@@ -822,7 +822,7 @@ function buildAuto(wake,bed,wanted,block=60,opts={}){
   if(gridStart>pos){addAbs(pos,gridStart,'break','انتقال و آماده‌سازی','زمان کوتاه برای جمع‌کردن وسایل، آب و آماده‌شدن برای فعالیت بعدی.');pos=gridStart}
   let left=Math.max(0,gridEnd-pos);
   while(left>=15&&remaining>=15){
-   let len=Math.min(block,remaining,left);len=Math.floor(len/15)*15;if(len<15)break;
+   let len=Math.min(blockLength,remaining,left);len=Math.floor(len/15)*15;if(len<15)break;
    const moreStudy=remaining>len,pauseAfter=((globalSessions+1)%2===0)?longRest:rest;
    if(moreStudy&&left-len>0&&left-len<pauseAfter+15){const adjusted=Math.floor((left-pauseAfter-15)/15)*15;if(adjusted>=15&&adjusted<len)len=adjusted}
    const index=Math.min(3,Math.floor(count/2)),subject=subjects.length?subjects[count%subjects.length]:'مطالعهٔ آزاد';
