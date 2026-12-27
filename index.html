@@ -779,7 +779,7 @@ function scheduleOffset(value,anchor){return (mins(value)-anchor+1440)%1440}
 function sortActivities(list,anchorOverride=null){
  if(!Array.isArray(list))return list;
  const anchor=Number.isFinite(anchorOverride)?anchorOverride:scheduleAnchor(list);
- if(!list.some(x=>x?.cat==='sleep'))list.forEach(x=>{if(x&&!validClock(x.anchor))x.anchor=modClock(anchor)});
+ list.forEach(x=>{if(x)x.anchor=modClock(anchor)});
  list.sort((a,b)=>scheduleOffset(a.start,anchor)-scheduleOffset(b.start,anchor));
  return list
 }
