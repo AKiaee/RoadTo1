@@ -506,7 +506,7 @@ async function authAction(mode){let email=$('#authEmail').value.trim().toLowerCa
 async function authSignOut(){if(!confirm('از حساب Brain OS خارج شوی؟'))return;await cloud.auth.signOut();cloudReady=false;cloudUser=null;if(cloudChannel){await cloud.removeChannel(cloudChannel);cloudChannel=null}$('#authGate').hidden=false;$('#authMessage').textContent='از حساب خارج شدی.'}
 async function initCloudApp(){try{const {data,error}=await cloud.auth.getSession();if(error)throw error;if(data.session){await finishCloudLogin(data.session.user)}else{$('#authGate').hidden=false;saveLabel('برای همگام‌سازی وارد حساب شو')}}catch(e){$('#authGate').hidden=false;$('#authMessage').textContent='اتصال به سرویس ابری برقرار نشد: '+(e.message||'')}}
 const newTimer=()=>({running:false,end:0,left:3000,total:3000,task:null});
-function restoreTimer(){let x=state._timer;return x&&Number.isFinite(x.left)&&Number.isFinite(x.total)&&x.total>0&&Number.isFinite(x.end)?{...newTimer(),...x}:newTimer()}
+function restoreTimer(){let x=state._timer;if(!x||!Number.isFinite(x.left)||!Number.isFinite(x.total)||x.total<=0||x.total>86400||!Number.isFinite(x.end))return newTimer();let total=Math.min(86400,Math.max(1,Math.round(x.total))),left=Math.max(0,Math.min(total,Math.round(x.left)));return {...newTimer(),...x,total,left,running:!!x.running,phoneFree:!!x.phoneFree}}
 let selected=today(),page='today',editType='free',timer=restoreTimer(),lastTick=0;let taskFilter='all',showDetails=false,openFolds=new Set(['goals','habits']),reviewRange=7;
 let planMonth=new Date(selected+'T12:00:00');
 
@@ -701,7 +701,7 @@ function validBackup(s){
   return (d.phoneWins==null||(Number.isFinite(d.phoneWins)&&d.phoneWins>=0))&&(d.phoneAwayMinutes==null||(Number.isFinite(d.phoneAwayMinutes)&&d.phoneAwayMinutes>=0))
  }))return false;
  if(s.phonePledge!=null&&(!s.phonePledge||!dayKeys.includes(s.phonePledge.date)||!Number.isFinite(s.phonePledge.startedAt)||![25,50,90].includes(Number(s.phonePledge.targetMinutes))))return false;
- if(s._timer!=null&&(!Number.isFinite(s._timer.left)||!Number.isFinite(s._timer.total)||s._timer.total<=0||!Number.isFinite(s._timer.end)))return false;
+ if(s._timer!=null&&(!Number.isFinite(s._timer.left)||!Number.isFinite(s._timer.total)||s._timer.total<=0||s._timer.total>86400||s._timer.left<0||s._timer.left>s._timer.total||!Number.isFinite(s._timer.end)||(s._timer.running!=null&&typeof s._timer.running!=='boolean')||(s._timer.phoneFree!=null&&typeof s._timer.phoneFree!=='boolean')))return false;
  return true
 }
 async function importData(file){if(!file)return;try{let s=JSON.parse(await file.text());if(!validBackup(s))throw Error('invalid');if(confirm('داده‌های فعلی با این پشتیبان جایگزین شوند؟')){state=s;stripLegacyKinds();normalizeKnownDefaultSlots();timer=restoreTimer();save();let ok=cloudReady?await flushCloud():true;render();alert(ok?'پشتیبان بازیابی و در فضای ابری ذخیره شد.':'پشتیبان بارگذاری شد اما همگام‌سازی کامل نشد؛ وضعیت اتصال را بررسی کن.')}}catch{alert('فایل پشتیبان معتبر نیست.')}}
