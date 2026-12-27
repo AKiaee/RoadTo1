@@ -584,7 +584,7 @@ function moveActivityDialog(scope,id){let x=activityList(scope).find(x=>x.id===i
 function stepMove(m){let v=modClock(mins($('#moveStart').value)+m);$('#moveStart').value=v;$('#moveStartBtn').textContent=v}
 function saveMove(scope,id){let list=activityList(scope),x=list.find(x=>x.id===id),start=$('#moveStart').value,y={...x,start,end:modClock(mins(start)+duration(x))};if(list.some(z=>z.id!==id&&overlaps(y,z))&&!confirm('زمان جدید هم‌پوشانی دارد. ذخیره شود؟'))return;Object.assign(x,y);list.sort((a,b)=>mins(a.start)-mins(b.start));if(scope==='auto')syncAutoDraft();save();closeModal();render()}
 
-function countScheduleOverlaps(list){let n=0;for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++)if(overlaps(list[i],list[j]))n++;return n}
+function scheduleOverlapKeys(list){let keys=[];for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++)if(overlaps(list[i],list[j]))keys.push([list[i].id,list[j].id].sort().join('|'));return keys}
 function shiftScheduleDialog(scope){
  window.activeShiftScope=scope;
  let title=scope==='day'?'برنامهٔ همین روز':scope==='auto'?'پیش‌نمایش برنامه‌ساز':'الگوی انتخاب‌شده';
@@ -608,8 +608,8 @@ function previewShiftSchedule(){
  else if(!affected.length)reason='از این ساعت به بعد فعالیتی پیدا نشد.';
  else if(affected.some(x=>mins(x.start)+delta<0||mins(x.start)+delta>=1440))reason='این مقدار باعث عبور ساعت شروع یکی از فعالیت‌ها از نیمه‌شب می‌شود؛ شیفت کوچک‌تری انتخاب کن.';
  let projected=list.map(x=>affected.includes(x)?{...x,start:modClock(mins(x.start)+delta),end:modClock(mins(x.start)+delta+duration(x))}:x);
- let before=countScheduleOverlaps(list),after=countScheduleOverlaps(projected);
- if(!reason&&after>before)reason='این جابه‌جایی '+fa(after-before)+' هم‌پوشانی جدید ایجاد می‌کند. مقدار یا ساعت مبدأ را تغییر بده.';
+ let before=scheduleOverlapKeys(list),after=scheduleOverlapKeys(projected),added=after.filter(k=>!before.includes(k));
+ if(!reason&&added.length)reason='این جابه‌جایی '+fa(added.length)+' هم‌پوشانی تازه ایجاد می‌کند. مقدار یا ساعت مبدأ را تغییر بده.';
  btn.disabled=!!reason;
  if(reason){preview.innerHTML='<div class="callout">'+esc(reason)+'</div>';return}
  let ordered=affected.slice().sort((a,b)=>mins(a.start)-mins(b.start)),first=ordered[0],last=ordered[ordered.length-1];
