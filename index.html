@@ -859,6 +859,7 @@ function shiftScheduleDialog(scope){
   modalTimeField('از این ساعت به بعد','shiftFrom','12:00')+
   '<div class="field"><label>میزان شیفت (ساعت؛ مقدار منفی هم مجاز است)</label><input id="shiftHours" type="number" min="-12" max="12" step="0.25" value="1" oninput="previewShiftSchedule()"></div>'+
   '<div class="row shift-presets">'+presets.map(v=>'<button class="small" dir="ltr" onclick="setShiftDelta('+v+')">'+(v>0?'+':'−')+fa(Math.abs(v))+' ساعت</button>').join('')+'</div>'+
+  '<button class="small" onclick="previewShiftSchedule()">پیش‌نمایش تغییرات</button>'+
   '<div class="callout note">عبور از ساعت ۰۰:۰۰ مجاز است، به شرط آن‌که فعالیت از محدودهٔ روز عبور نکند یا با خواب و فعالیت دیگری تداخل پیدا نکند. خواب به‌عنوان مرز محافظت‌شده جابه‌جا نمی‌شود.</div>'+
   '<div id="shiftPreview" class="shift-preview" aria-live="polite"></div>'+
   '<div class="row shift-footer"><button class="primary" id="applyShiftBtn" onclick="applyShiftSchedule()" disabled>اعمال شیفت گروهی</button><button onclick="closeModal()">انصراف</button></div>');
