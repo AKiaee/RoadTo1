@@ -746,13 +746,16 @@ function validClock(value){return typeof value==='string'&&/^(?:[01]\d|2[0-3]):[
 function scheduleAnchor(list){
  let sleep=list.find(x=>x?.cat==='sleep'&&validClock(x.end));
  if(sleep)return mins(sleep.end);
- let starts=list.filter(x=>x&&x.cat!=='sleep'&&validClock(x.start)).map(x=>mins(x.start));
+ let marked=list.find(x=>x&&validClock(x.anchor));
+ if(marked)return mins(marked.anchor);
+ let starts=list.filter(x=>x&&validClock(x.start)).map(x=>mins(x.start));
  return starts.length?Math.min(...starts):0
 }
 function scheduleOffset(value,anchor){return (mins(value)-anchor+1440)%1440}
-function sortActivities(list){
+function sortActivities(list,anchorOverride=null){
  if(!Array.isArray(list))return list;
- const anchor=scheduleAnchor(list);
+ const anchor=Number.isFinite(anchorOverride)?anchorOverride:scheduleAnchor(list);
+ if(!list.some(x=>x?.cat==='sleep'))list.forEach(x=>{if(x&&!validClock(x.anchor))x.anchor=modClock(anchor)});
  list.sort((a,b)=>scheduleOffset(a.start,anchor)-scheduleOffset(b.start,anchor));
  return list
 }
@@ -816,7 +819,7 @@ function calculateScheduleShift(scope,from,delta){
  });
  if(projected.some(x=>!x))return {error:'شیفت از محدودهٔ همان روز عبور می‌کند. مقدار کوچک‌تری انتخاب کن.'};
  const beforeOrder=ordered.map(x=>x.id);
- const afterOrder=sortActivities([...projected]).map(x=>x.id);
+ const afterOrder=sortActivities([...projected],anchor).map(x=>x.id);
  if(beforeOrder.some((id,i)=>afterOrder[i]!==id))return {error:'این شیفت ترتیب فعالیت‌ها را به‌هم می‌زند. مقدار کوچک‌تری انتخاب کن.'};
  const before=scheduleOverlapKeys(ordered),after=scheduleOverlapKeys(projected),added=after.filter(k=>!before.includes(k));
  if(added.length)return {error:'این جابه‌جایی '+fa(added.length)+' هم‌پوشانی تازه ایجاد می‌کند. ساعت مبدأ یا مقدار شیفت را تغییر بده.'};
