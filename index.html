@@ -709,9 +709,9 @@ function makeAuto(){
  $('#autoResult').innerHTML=autoPreview(autoDraft)
 }
 function saveAutoSettings(){
- let wake=$('#autoWake').value,bed=$('#autoBed').value,hours=+$('#autoHours').value,block=+$('#autoBlock').value,rest=+$('#autoRest').value,energy=$('#autoEnergy').value,commitments=$('#autoCommitments').value,priorities=$('#autoPriorities').value;
+ let wake=$('#autoWake').value,bed=$('#autoBed').value,hours=+$('#autoHours').value,block=+$('#autoBlock').value,rest=+$('#autoRest').value,longRest=+$('#autoLongRest').value,energy=$('#autoEnergy').value,commitments=$('#autoCommitments').value,priorities=$('#autoPriorities').value;
  if(!wake||!bed||!Number.isFinite(hours)||hours<.25||hours>15){alert('ساعت‌ها و هدف مطالعهٔ معتبر وارد کن.');return}
- autoInput={wake,bed,hours,block,rest,energy,commitments,priorities};state.autoPlanInput={...autoInput};save();showBrainAlert('تنظیمات ذخیره شد','ترجیحات برنامه‌ساز برای دفعات بعد نگه داشته شد.',false,null)
+ autoInput={wake,bed,hours,block,rest,longRest,energy,commitments,priorities};state.autoPlanInput={...autoInput};save();showBrainAlert('تنظیمات ذخیره شد','ترجیحات برنامه‌ساز برای دفعات بعد نگه داشته شد.',false,null)
 }
 function autoPreview(d){
  if(d.error)return '<div class="callout">'+esc(d.error)+'</div>';
