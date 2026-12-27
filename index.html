@@ -680,10 +680,10 @@ function buildAuto(wake,bed,wanted,block=60,opts={}){
  const occupied=reserved.slice().sort((a,b)=>a.a-b.a),merged=[];
  for(const r of occupied){let last=merged[merged.length-1];if(last&&r.a<=last.b)last.b=Math.max(last.b,r.b);else merged.push({a:r.a,b:r.b})}
  let gaps=[],cursor=start;for(const r of merged){if(r.a>cursor)gaps.push({a:cursor,b:r.a});cursor=Math.max(cursor,r.b)}if(cursor<end)gaps.push({a:cursor,b:end});
- const capacity=w=>{let left=w,total=0,sessions=0;while(left>=15){let n=Math.min(block,left);if(n<15)break;total+=n;left-=n;sessions++;let pause=sessions%2===0?longRest:rest;if(left>=pause+15)left-=pause;else break}return total};
+ const capacity=(w,sessionOffset=0)=>{let left=w,total=0,sessions=sessionOffset;while(left>=15){let n=Math.min(block,left);if(n<15)break;total+=n;left-=n;sessions++;let pause=sessions%2===0?longRest:rest;if(left>=pause+15)left-=pause;else break}return {total,sessions}};
  const score=g=>{let p=((g.a+g.b)/2-start)/awake;if(energy==='morning')return 1-Math.abs(p-.28);if(energy==='evening')return 1-Math.abs(p-.72);return 1-Math.abs(p-.5)*.18};
  gaps.sort((a,b)=>score(b)-score(a)||a.a-b.a);
- let max=gaps.reduce((sum,g)=>sum+capacity(g.b-g.a),0),remaining=Math.min(wanted,max),count=0,study=0;
+ let max=0,capacitySessions=0;for(const g of gaps){let c=capacity(g.b-g.a,capacitySessions);max+=c.total;capacitySessions=c.sessions}let remaining=Math.min(wanted,max),count=0,study=0;
  const modes=['حل مسئلهٔ عمیق','یادگیری و تمرین','پیاده‌سازی و حل مسئله','بازیابی فعال و رفع ضعف'];
  const details=['مسائل دشوار؛ پیش از حل، فرض‌ها و محدودیت پاسخ را مشخص کن.','تمرین مستقل؛ بعد از مطالعه، یک مثال تازه بدون نگاه به جزوه حل کن.','پیاده‌سازی یا مسئلهٔ ترکیبی؛ حالت‌های مرزی را هم تست کن.','بدون جزوه بازیابی کن؛ سپس خطاها و نکات فراموش‌شده را مرور کن.'];
  for(const g of gaps){
