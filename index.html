@@ -661,7 +661,34 @@ function renderReview(){
 }
 function renderSettings(){return `<div class="panel hero">${section('تنظیمات','اطلاعات به‌صورت محلی نگه‌داری می‌شوند و پس از ورود، در پایگاه‌دادهٔ ابری Supabase همگام‌سازی خواهند شد.')}<div class="grid g2">${field('هدف پیش‌فرض مطالعه برای روزهای جدید (دقیقه)',state.target,"state.target=Math.max(1,+this.value);save()",'number','min="1" max="900"')}<div class="field"><label>تم رنگی</label><div class="theme-grid">${Object.entries(themeOptions).map(([k,v])=>`<button type="button" class="theme-choice ${state.theme===k?'selected':''}" aria-pressed="${state.theme===k}" onclick="setTheme('${k}')"><i class="theme-dot" style="background:${v.swatch}"></i>${v.label}</button>`).join('')}</div></div><div class="field"><label>رفتار تایمر پس از ثبت پارت</label><select onchange="state.timerResetPreference=this.value;save()"><option value="ask" ${(state.timerResetPreference||'ask')==='ask'?'selected':''}>هر بار بپرس</option><option value="yes" ${state.timerResetPreference==='yes'?'selected':''}>همیشه ریست کن</option><option value="no" ${state.timerResetPreference==='no'?'selected':''}>ریست نکن</option></select></div></div></div><div class="panel">${section('پشتیبان‌گیری و انتقال داده')}<p>اطلاعات پس از ورود به حساب شخصی، در پایگاه‌دادهٔ ابری ذخیره و بین دستگاه‌ها همگام می‌شود. برای محافظت از داده‌ها، مرتباً پشتیبان JSON بگیر.</p><div class="row" style="margin-top:15px"><button class="primary" onclick="exportData()">دریافت پشتیبان JSON</button><button onclick="$('#importFile').click()">بازیابی پشتیبان</button><input type="file" id="importFile" accept="application/json,.json" hidden onchange="importData(this.files[0])"><button onclick="exportCSV()">دریافت CSV گزارش مطالعه</button><button onclick="window.print()">چاپ صفحه</button></div></div><div class="panel">${section('بازنشانی')}<p class="muted">این گزینه تمام داده‌های محلی، روتین‌های ویرایش‌شده و گزارش‌ها را پاک می‌کند.</p><button class="danger" style="margin-top:10px" onclick="resetAll()">پاک کردن همهٔ داده‌ها</button></div>`}
 function downloadFile(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}function exportData(){downloadFile('BrainOS-backup-'+today()+'.json',JSON.stringify(state,null,2),'application/json')}
-function validBackup(s){return s&&s.version===1&&s.templates&&s.names&&s.days&&['free','school','exam'].every(k=>Object.hasOwn(s.templates,k))&&Object.keys(s.templates).every(k=>/^(free|school|exam|custom[a-z0-9]+)$/.test(k)&&Array.isArray(s.templates[k])&&typeof s.names[k]==='string'&&s.templates[k].every(x=>x&&typeof x.id==='string'&&/^[a-z0-9]+$/.test(x.id)&&/^\d\d:\d\d$/.test(x.start)&&/^\d\d:\d\d$/.test(x.end)&&x.cat in categories))&&Array.isArray(s.week)&&s.week.length===7&&s.week.every(k=>Object.hasOwn(s.templates,k))&&Object.values(s.days).every(d=>Array.isArray(d.tasks)&&Array.isArray(d.logs)&&Array.isArray(d.goals)&&d.goals.length===3&&d.done&&d.habits&&d.tasks.every(x=>x&&typeof x.id==='string'&&/^[a-z0-9]+$/.test(x.id)&&/^\d\d:\d\d$/.test(x.start)&&/^\d\d:\d\d$/.test(x.end)&&x.cat in categories)&&d.logs.every(l=>l&&typeof l.id==='string'&&/^[a-z0-9]+$/.test(l.id)&&Number.isFinite(l.minutes)))}
+function validBackup(s){
+ if(!s||s.version!==1||!s.templates||!s.names||!s.days)return false;
+ const validList=list=>{
+  if(!Array.isArray(list))return false;
+  const ids=new Set();
+  return list.every(x=>{
+   if(!x||typeof x.id!=='string'||!/^[a-z0-9]+$/.test(x.id)||ids.has(x.id)||!validClock(x.start)||!validClock(x.end)||duration(x)<=0||!Object.hasOwn(categories,x.cat))return false;
+   ids.add(x.id);return true
+  })
+ };
+ const templateKeys=Object.keys(s.templates);
+ if(!['free','school','exam'].every(k=>Object.hasOwn(s.templates,k)))return false;
+ if(!templateKeys.every(k=>/^(free|school|exam|custom[a-z0-9]+)$/.test(k)&&typeof s.names[k]==='string'&&validList(s.templates[k])))return false;
+ if(!Array.isArray(s.week)||s.week.length!==7||!s.week.every(k=>Object.hasOwn(s.templates,k)))return false;
+ if(s.defaultType&&!Object.hasOwn(s.templates,s.defaultType))return false;
+ if(s.target!==undefined&&(!Number.isFinite(s.target)||s.target<1||s.target>900))return false;
+ if(s.theme&&!Object.hasOwn(themeOptions,s.theme))return false;
+ const dayKeys=Object.keys(s.days);
+ if(!dayKeys.every(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)))return false;
+ if(!Object.values(s.days).every(d=>{
+  if(!d||!validList(d.tasks)||!Array.isArray(d.logs)||!Array.isArray(d.goals)||d.goals.length!==3||!d.done||typeof d.done!=='object'||!d.habits||typeof d.habits!=='object')return false;
+  if(!d.logs.every(l=>l&&typeof l.id==='string'&&/^[a-z0-9]+$/.test(l.id)&&Number.isInteger(l.minutes)&&l.minutes>=1&&l.minutes<=1440&&(l.start==null||l.start===''||validClock(l.start))&&(l.focus==null||(Number.isFinite(l.focus)&&l.focus>=0&&l.focus<=10))&&(l.energy==null||(Number.isFinite(l.energy)&&l.energy>=0&&l.energy<=10))))return false;
+  return (d.phoneWins==null||(Number.isFinite(d.phoneWins)&&d.phoneWins>=0))&&(d.phoneAwayMinutes==null||(Number.isFinite(d.phoneAwayMinutes)&&d.phoneAwayMinutes>=0))
+ }))return false;
+ if(s.phonePledge!=null&&(!s.phonePledge||!dayKeys.includes(s.phonePledge.date)||!Number.isFinite(s.phonePledge.startedAt)||![25,50,90].includes(Number(s.phonePledge.targetMinutes))))return false;
+ if(s._timer!=null&&(!Number.isFinite(s._timer.left)||!Number.isFinite(s._timer.total)||s._timer.total<=0||!Number.isFinite(s._timer.end)))return false;
+ return true
+}
 async function importData(file){if(!file)return;try{let s=JSON.parse(await file.text());if(!validBackup(s))throw Error('invalid');if(confirm('داده‌های فعلی با این پشتیبان جایگزین شوند؟')){state=s;stripLegacyKinds();timer=restoreTimer();save();let ok=cloudReady?await flushCloud():true;render();alert(ok?'پشتیبان بازیابی و در فضای ابری ذخیره شد.':'پشتیبان بارگذاری شد اما همگام‌سازی کامل نشد؛ وضعیت اتصال را بررسی کن.')}}catch{alert('فایل پشتیبان معتبر نیست.')}}
 function exportCSV(){let quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"',rows=[['تاریخ','درس','دقیقه','تمرکز','انرژی','بار شناختی','حل درست','خطا','خروجی','زمان شروع']];Object.entries(state.days).sort().forEach(([k,d])=>d.logs.forEach(l=>rows.push([k,l.title,l.minutes,l.focus,l.energy,l.level,l.correct,l.errors,l.output,l.start||''])));downloadFile('BrainOS-study.csv','\ufeff'+rows.map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
 function resetAll(){if(confirm('تمام اطلاعات پاک شود؟ ابتدا پشتیبان بگیر.')){state=fresh();timer=newTimer();selected=today();save();go('today')}}
@@ -729,7 +756,7 @@ function sortActivities(list){
  list.sort((a,b)=>scheduleOffset(a.start,anchor)-scheduleOffset(b.start,anchor));
  return list
 }
-function suggestedStart(scope){let awake=sortActivities(activityList(scope).filter(x=>x.cat!=='sleep'));return awake.length?awake[awake.length-1].end:'08:00'}
+function suggestedStart(scope){let ordered=sortActivities([...activityList(scope)]),awake=ordered.filter(x=>x.cat!=='sleep');return awake.length?awake[awake.length-1].end:'08:00'}
 function quickTaskDialog(scope,copyId=''){
  const source=activityList(scope).find(x=>x.id===copyId),start=source?source.end:suggestedStart(scope),presetIndex=activityTitlePresets.findIndex(p=>p.title===source?.title);
  showModal(copyId?'کپی فعالیت':'افزودن سریع فعالیت',
@@ -768,7 +795,7 @@ function calculateScheduleShift(scope,from,delta){
  const list=activityList(scope);
  if(!Array.isArray(list)||!list.length)return {error:'برای این بخش فعالیتی وجود ندارد.'};
  if(!validClock(from))return {error:'ساعت مبدأ معتبر نیست.'};
- if(!Number.isInteger(delta)||delta===0||Math.abs(delta)>720)return {error:'میزان شیفت باید عددی بین ۵- تا ۷۲۰+ دقیقه و مضربی از ۵ باشد.'};
+ if(!Number.isInteger(delta)||delta===0||Math.abs(delta)>720)return {error:'میزان شیفت باید بین منفی ۷۲۰ و مثبت ۷۲۰ دقیقه و مضربی از ۵ باشد.'};
  if(delta%5!==0)return {error:'میزان شیفت باید مضربی از ۵ دقیقه باشد.'};
  const ids=new Set();
  for(const x of list){
@@ -845,6 +872,7 @@ function saveAutoTaskEdit(id){let x=autoDraft?.tasks.find(x=>x.id===id);if(!x)re
 function deleteAutoTask(id){if(!autoDraft||!confirm('این فعالیت از پیش‌نمایش برنامه حذف شود؟'))return;autoDraft.tasks=autoDraft.tasks.filter(x=>x.id!==id);syncAutoDraft();$('#autoResult').innerHTML=autoPreview(autoDraft)}
 function renderAuto(){
  let a=autoInput||state.autoPlanInput||{wake:'07:00',bed:'22:00',hours:7,block:60,rest:15,longRest:30,energy:'morning',commitments:'',priorities:''};
+ a={...a,block:[30,45,60,75,90].includes(Number(a.block))?Number(a.block):60,rest:[15,30].includes(Number(a.rest))?Number(a.rest):15,longRest:[30,45].includes(Number(a.longRest))?Number(a.longRest):30};
  let advancedOpen=!!(a.commitments||a.priorities||a.energy&&a.energy!=='morning'||a.rest&&a.rest!==15||a.longRest&&a.longRest!==30);
  return '<div class="panel hero planner-hero">'+section('برنامه‌ساز هوشمند','زمان خواب، هدف مطالعه و طول پارت‌ها را مشخص کن؛ زمان‌بندی به‌صورت پیوسته و منظم ساخته می‌شود.')+
  '<div class="grid g2">'+modalTimeField('ساعت بیداری','autoWake',a.wake)+modalTimeField('ساعت خواب','autoBed',a.bed)+
