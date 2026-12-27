@@ -381,6 +381,17 @@ body[data-theme="desert"] input,body[data-theme="desert"] select,body[data-theme
 .planner-advanced[open] summary:after{content:'−'}
 .planner-advanced-body{padding:0 14px 14px}
 
+
+.shift-preview{margin:12px 0;min-height:44px}
+.shift-result{display:grid;gap:7px;padding:13px;border-radius:13px;background:var(--soft);border:1px solid var(--line);font-size:12px}
+.shift-result strong{font-size:14px;color:var(--accent)}
+.shift-result small{margin-top:4px}
+.shift-presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.shift-presets button{min-width:88px}
+.shift-footer{justify-content:flex-start;margin-top:12px}
+#shiftMinutes{direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.shift-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.shift-presets button{width:100%}.shift-footer{display:grid;grid-template-columns:1fr}.shift-footer button{width:100%}}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><header><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l3-7 3 14 2-7h4" stroke-width="2"/></svg></div><div><div class="eyebrow">BRAIN OS / CLOUD WORKSPACE</div><h1>فضای مطالعهٔ من</h1><div class="subline">مینیمال، همگام‌سازی‌شده و آماده برای گوشی و لپ‌تاپ</div></div></div><div class="header-end"><small id="saveState">ذخیرهٔ محلی فعال</small><button id="themeBtn" title="تغییر پوسته">پوسته</button><button id="signOutBtn" class="small" title="خروج از حساب" onclick="authSignOut()">خروج</button></div></header><div class="shell"><aside><div class="sidebar-panel"><div class="sidebar-head"><strong>مرکز کنترل روز</strong><small>از اینجا بین برنامه، تمرکز، تحلیل و تنظیمات جابه‌جا شو.</small><div class="mini-chip-row"><span class="mini-chip">مطالعه</span><span class="mini-chip">تمرکز</span><span class="mini-chip">تحلیل</span></div></div><nav class="nav" id="nav"><button data-page="today" class=active><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>امروز</button><button data-page="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg>برنامه</button><button data-page="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="4"/></svg>برنامه‌ساز</button><button data-page="focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>تمرکز</button><button data-page="protocol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H4zM20 5h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z"/></svg>راهنما</button><button data-page="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/></svg>عملکرد</button><button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg>تنظیمات</button></nav><div class="side-note"><div class="note-card"><p>سه اصلِ هر روز:<br>۱) خروجی مشخص برای هر پارت<br>۲) استراحتِ بدون گوشی<br>۳) مرور کوتاه قبل از خواب</p></div></div></div></aside><main id="main" class="mainwrap"></main></div><div class="mobile-nav-wrap"><nav class="mobile-nav nav" id="mobileNav" aria-label="پیمایش اصلی موبایل">
 <button data-page="today" aria-label="امروز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>امروز</span></button>
 <button data-page="plan" aria-label="برنامه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg><span>برنامه</span></button>
@@ -579,11 +590,30 @@ const quoteLast=['همین اقدام، تمرین امروز توست','این�
 function dailyQuote(date=today()){let n=Math.floor(Date.parse(date+'T00:00:00Z')/86400000),k=((n*137)%8000+8000)%8000;return `${quoteFirst[k%20]}؛ ${quoteMiddle[Math.floor(k/20)%20]}؛ ${quoteLast[Math.floor(k/400)]}.`}
 setInterval(()=>{let el=$('#dailyQuote');if(el)el.textContent=dailyQuote()},30000);
 function modClock(m){m=((Math.round(m)%1440)+1440)%1440;return clockValue(Math.floor(m/60),m%60)}
-function activityList(scope){return scope==='day'?day().tasks:scope==='auto'?(autoDraft?.tasks||[]):state.templates[editType]}
+function activityList(scope){
+ if(scope==='day')return day().tasks;
+ if(scope==='auto')return autoDraft?.tasks||[];
+ if(scope==='template')return state.templates?.[editType]||[];
+ return []
+}
+function validClock(value){return typeof value==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)}
+function scheduleAnchor(list){
+ let sleep=list.find(x=>x?.cat==='sleep'&&validClock(x.end));
+ if(sleep)return mins(sleep.end);
+ let starts=list.filter(x=>x&&x.cat!=='sleep'&&validClock(x.start)).map(x=>mins(x.start));
+ return starts.length?Math.min(...starts):0
+}
+function scheduleOffset(value,anchor){return (mins(value)-anchor+1440)%1440}
+function sortActivities(list){
+ if(!Array.isArray(list))return list;
+ const anchor=scheduleAnchor(list);
+ list.sort((a,b)=>scheduleOffset(a.start,anchor)-scheduleOffset(b.start,anchor));
+ return list
+}
 function suggestedStart(scope){let list=activityList(scope),awake=list.filter(x=>x.cat!=='sleep');return awake.length?awake[awake.length-1].end:'08:00'}
 function quickTaskDialog(scope,copyId=''){let source=activityList(scope).find(x=>x.id===copyId),start=source?source.end:suggestedStart(scope);showModal(copyId?'کپی فعالیت':'افزودن سریع فعالیت',`${field('عنوان',source?.title||'','','text','id="quickTitle" placeholder="مثلاً حل تمرین احتمال"')}${modalTimeField('شروع','quickStart',start)}<div class="field"><label>مدت (دقیقه)</label><input id="quickDuration" type="number" min="1" max="1439" value="${source?duration(source):50}" oninput="quickEndPreview()"><div class="row">${[15,25,30,45,50,60,90].map(v=>`<button class="small" onclick="$('#quickDuration').value=${v};quickEndPreview()">${fa(v)}</button>`).join('')}</div><small id="quickEnd"></small></div><div class="field"><label>دسته‌بندی سیستمی</label><select id="quickCat">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${k===(source?.cat||'study')?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label>شرح / خروجی</label><textarea id="quickDetail">${esc(source?.detail||'')}</textarea></div><div class="row"><button class="primary" onclick="saveQuickTask('${scope}',false)">افزودن</button><button onclick="saveQuickTask('${scope}',true)">افزودن و فعالیت بعدی</button></div>`);quickEndPreview();$('#quickTitle').focus()}
 function quickEndPreview(){let el=$('#quickEnd');if(el)el.textContent='پایان: '+modClock(mins($('#quickStart').value)+(+$('#quickDuration').value||0))}
-const originalOpenModalTime=openModalTime;openModalTime=function(id,optional){if(id!=='quickStart')return originalOpenModalTime(id,optional);let input=$('#'+id);openTimePicker(input.value,v=>{input.value=v;$('#'+id+'Btn').textContent=v;quickEndPreview()},false,$('#'+id+'Btn'))};
+const originalOpenModalTime=openModalTime;openModalTime=function(id,optional){if(id!=='quickStart'&&id!=='shiftFrom')return originalOpenModalTime(id,optional);let input=$('#'+id);openTimePicker(input.value,v=>{input.value=v;$('#'+id+'Btn').textContent=v;if(id==='quickStart')quickEndPreview();else previewShiftSchedule()},false,$('#'+id+'Btn'))};
 function overlaps(a,b){let as=mins(a.start),bs=mins(b.start),ad=duration(a),bd=duration(b);return ad>0&&bd>0&&( ((bs-as+1440)%1440)<ad || ((as-bs+1440)%1440)<bd )}
 function saveQuickTask(scope,again){let title=$('#quickTitle').value.trim(),n=+$('#quickDuration').value,start=$('#quickStart').value;if(!title||!Number.isInteger(n)||n<1||n>1439||!start){alert('عنوان، ساعت و مدت معتبر وارد کن.');return}let x=t(start,modClock(mins(start)+n),$('#quickCat').value,title,$('#quickDetail').value);let list=activityList(scope);if(list.some(y=>overlaps(x,y))&&!confirm('این فعالیت با برنامهٔ موجود هم‌پوشانی دارد. اضافه شود؟'))return;list.push(x);list.sort((a,b)=>mins(a.start)-mins(b.start));if(scope==='auto')syncAutoDraft();save();closeModal();render();if(again){quickTaskDialog(scope);$('#quickStart').value=x.end;$('#quickStartBtn').textContent=x.end;quickEndPreview()}}
 
@@ -592,46 +622,91 @@ function moveActivityDialog(scope,id){let x=activityList(scope).find(x=>x.id===i
 function stepMove(m){let v=modClock(mins($('#moveStart').value)+m);$('#moveStart').value=v;$('#moveStartBtn').textContent=v}
 function saveMove(scope,id){let list=activityList(scope),x=list.find(x=>x.id===id),start=$('#moveStart').value,y={...x,start,end:modClock(mins(start)+duration(x))};if(list.some(z=>z.id!==id&&overlaps(y,z))&&!confirm('زمان جدید هم‌پوشانی دارد. ذخیره شود؟'))return;Object.assign(x,y);list.sort((a,b)=>mins(a.start)-mins(b.start));if(scope==='auto')syncAutoDraft();save();closeModal();render()}
 
-function scheduleOverlapKeys(list){let keys=[];for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++)if(overlaps(list[i],list[j]))keys.push([list[i].id,list[j].id].sort().join('|'));return keys}
+function scheduleOverlapKeys(list){
+ let keys=[];
+ for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++)if(overlaps(list[i],list[j]))keys.push([list[i].id,list[j].id].sort().join('|'));
+ return keys
+}
+function shiftDeltaLabel(minutes){
+ const sign=minutes>0?'+':'−',n=Math.abs(minutes),h=Math.floor(n/60),m=n%60;
+ if(!h)return sign+fa(m)+' دقیقه';
+ if(!m)return sign+fa(h)+' ساعت';
+ return sign+fa(h)+' ساعت و '+fa(m)+' دقیقه'
+}
+function calculateScheduleShift(scope,from,delta){
+ const list=activityList(scope);
+ if(!Array.isArray(list)||!list.length)return {error:'برای این بخش فعالیتی وجود ندارد.'};
+ if(!validClock(from))return {error:'ساعت مبدأ معتبر نیست.'};
+ if(!Number.isInteger(delta)||delta===0||Math.abs(delta)>720)return {error:'میزان شیفت باید عددی بین ۵- تا ۷۲۰+ دقیقه و مضربی از ۵ باشد.'};
+ if(delta%5!==0)return {error:'میزان شیفت باید مضربی از ۵ دقیقه باشد.'};
+ const ids=new Set();
+ for(const x of list){
+  if(!x||typeof x.id!=='string'||ids.has(x.id))return {error:'شناسهٔ فعالیت‌ها معتبر یا یکتا نیست.'};
+  ids.add(x.id);
+  if(!validClock(x.start)||!validClock(x.end)||duration(x)<=0)return {error:'ساعت شروع یا پایان یکی از فعالیت‌ها معتبر نیست؛ ابتدا آن فعالیت را اصلاح کن.'}
+ }
+ const anchor=scheduleAnchor(list),cutoff=scheduleOffset(from,anchor);
+ const ordered=sortActivities([...list]);
+ const affected=ordered.filter(x=>x.cat!=='sleep'&&scheduleOffset(x.start,anchor)>=cutoff);
+ if(!affected.length)return {error:'از این ساعت به بعد فعالیت قابل‌جابه‌جایی وجود ندارد.'};
+ const affectedIds=new Set(affected.map(x=>x.id));
+ const projected=ordered.map(x=>{
+  if(!affectedIds.has(x.id))return {...x};
+  const rel=scheduleOffset(x.start,anchor),nextRel=rel+delta,dur=duration(x);
+  if(nextRel<0||nextRel>=1440||nextRel+dur>1440)return null;
+  return {...x,start:modClock(mins(x.start)+delta),end:modClock(mins(x.end)+delta)}
+ });
+ if(projected.some(x=>!x))return {error:'شیفت از محدودهٔ همان روز عبور می‌کند. مقدار کوچک‌تری انتخاب کن.'};
+ const beforeOrder=ordered.map(x=>x.id);
+ const afterOrder=sortActivities([...projected]).map(x=>x.id);
+ if(beforeOrder.some((id,i)=>afterOrder[i]!==id))return {error:'این شیفت ترتیب فعالیت‌ها را به‌هم می‌زند. مقدار کوچک‌تری انتخاب کن.'};
+ const before=scheduleOverlapKeys(ordered),after=scheduleOverlapKeys(projected),added=after.filter(k=>!before.includes(k));
+ if(added.length)return {error:'این جابه‌جایی '+fa(added.length)+' هم‌پوشانی تازه ایجاد می‌کند. ساعت مبدأ یا مقدار شیفت را تغییر بده.'};
+ const projectedById=new Map(projected.map(x=>[x.id,x]));
+ return {list,ordered,affected,projected:ordered.map(x=>projectedById.get(x.id)),from,delta,anchor}
+}
 function shiftScheduleDialog(scope){
+ const list=activityList(scope);
+ if(!Array.isArray(list)||!list.length){showBrainAlert('برنامه خالی است','ابتدا حداقل یک فعالیت به این بخش اضافه کن.',false,null);return}
  window.activeShiftScope=scope;
- let title=scope==='day'?'برنامهٔ همین روز':scope==='auto'?'پیش‌نمایش برنامه‌ساز':'الگوی انتخاب‌شده';
- let presets=[-2,-1,-0.5,0.5,1,1.5,2,3];
- showModal('شیفت گروهی برنامه','<p class="muted">همهٔ فعالیت‌هایی که ساعت شروعشان از زمان انتخابی به بعد است، به‌اندازهٔ یکسان جابه‌جا می‌شوند؛ مدت و ترتیب آن‌ها حفظ می‌شود.</p>'+
- modalTimeField('از این ساعت به بعد','shiftFrom','12:00')+
- '<div class="field"><label>میزان شیفت (ساعت؛ مقدار منفی هم مجاز است)</label><input id="shiftHours" type="number" min="-12" max="12" step="0.25" value="1"></div>'+
- '<div class="row shift-presets">'+presets.map(v=>'<button class="small" onclick="setShiftDelta('+v+')">'+(v>0?'+':'')+fa(v)+' ساعت</button>').join('')+'</div>'+
- '<div class="callout note">مبدأ: '+title+'. اگر شیفت باعث عبور ساعت شروع از نیمه‌شب یا ایجاد هم‌پوشانی تازه شود، اعمال آن متوقف می‌شود تا برنامه خراب نشود.</div>'+
- '<button class="small" onclick="previewShiftSchedule()">پیش‌نمایش تغییرات</button><div id="shiftPreview" class="shift-preview"></div>'+
- '<button class="primary" id="applyShiftBtn" onclick="applyShiftSchedule()" disabled>اعمال شیفت گروهی</button>');
+ const title=scope==='day'?'برنامهٔ همین روز':scope==='auto'?'پیش‌نمایش برنامه‌ساز':'الگوی انتخاب‌شده';
+ const presets=[-180,-120,-60,-30,30,60,90,120];
+ showModal('شیفت گروهی برنامه',
+  '<p class="muted">فعالیت‌های بعد از ساعت مبدأ با هم جابه‌جا می‌شوند. ترتیب و مدت آن‌ها حفظ می‌شود؛ زمان خواب ثابت می‌ماند.</p>'+
+  modalTimeField('از این ساعت به بعد','shiftFrom','12:00')+
+  '<div class="field"><label>میزان جابه‌جایی (دقیقه؛ مقدار منفی هم مجاز است)</label><input id="shiftMinutes" type="number" min="-720" max="720" step="5" value="60" oninput="previewShiftSchedule()"></div>'+
+  '<div class="row shift-presets">'+presets.map(v=>'<button class="small" dir="ltr" onclick="setShiftDelta('+v+')">'+shiftDeltaLabel(v)+'</button>').join('')+'</div>'+
+  '<div class="callout note">عبور از ساعت ۰۰:۰۰ مجاز است، به شرط آن‌که فعالیت از محدودهٔ روز عبور نکند یا با خواب و فعالیت دیگری تداخل پیدا نکند. خواب به‌عنوان مرز محافظت‌شده جابه‌جا نمی‌شود.</div>'+
+  '<div id="shiftPreview" class="shift-preview" aria-live="polite"></div>'+
+  '<div class="row shift-footer"><button class="primary" id="applyShiftBtn" onclick="applyShiftSchedule()" disabled>اعمال شیفت گروهی</button><button onclick="closeModal()">انصراف</button></div>');
  previewShiftSchedule()
 }
-function setShiftDelta(hours){let el=$('#shiftHours');if(el){el.value=hours;previewShiftSchedule()}}
+function setShiftDelta(minutes){
+ const el=$('#shiftMinutes');if(!el)return;
+ el.value=minutes;previewShiftSchedule()
+}
 function previewShiftSchedule(){
- let scope=window.activeShiftScope,list=activityList(scope),from=$('#shiftFrom')?.value,delta=Math.round((+$('#shiftHours')?.value||0)*60),preview=$('#shiftPreview'),btn=$('#applyShiftBtn');
+ const preview=$('#shiftPreview'),btn=$('#applyShiftBtn');
  if(!preview||!btn)return;
- let affected=list.filter(x=>from&&mins(x.start)>=mins(from)),reason='';
- if(!from)reason='زمان شروع را انتخاب کن.';
- else if(!Number.isFinite(delta)||delta===0)reason='میزان شیفت باید عددی غیر از صفر باشد.';
- else if(!affected.length)reason='از این ساعت به بعد فعالیتی پیدا نشد.';
- else if(affected.some(x=>mins(x.start)+delta<0||mins(x.start)+delta>=1440))reason='این مقدار باعث عبور ساعت شروع یکی از فعالیت‌ها از نیمه‌شب می‌شود؛ شیفت کوچک‌تری انتخاب کن.';
- let projected=list.map(x=>affected.includes(x)?{...x,start:modClock(mins(x.start)+delta),end:modClock(mins(x.start)+delta+duration(x))}:x);
- let before=scheduleOverlapKeys(list),after=scheduleOverlapKeys(projected),added=after.filter(k=>!before.includes(k));
- if(!reason&&added.length)reason='این جابه‌جایی '+fa(added.length)+' هم‌پوشانی تازه ایجاد می‌کند. مقدار یا ساعت مبدأ را تغییر بده.';
- btn.disabled=!!reason;
- if(reason){preview.innerHTML='<div class="callout">'+esc(reason)+'</div>';return}
- let ordered=affected.slice().sort((a,b)=>mins(a.start)-mins(b.start)),first=ordered[0],last=ordered[ordered.length-1];
- preview.innerHTML='<div class="shift-result"><strong>'+fa(affected.length)+' فعالیت انتخاب شد</strong><span>مبدأ: '+esc(from)+'</span><span>میزان تغییر: '+(delta>0?'+':'−')+fa(Math.abs(delta))+' دقیقه</span><span>اولین فعالیت: '+esc(first.title)+' · '+esc(modClock(mins(first.start)+delta))+'</span><span>آخرین فعالیت: '+esc(last.title)+' · '+esc(modClock(mins(last.start)+delta))+'</span></div>'
+ const scope=window.activeShiftScope,from=$('#shiftFrom')?.value,delta=Number($('#shiftMinutes')?.value);
+ const result=calculateScheduleShift(scope,from,delta);
+ btn.disabled=!!result.error;
+ if(result.error){preview.innerHTML='<div class="callout">'+esc(result.error)+'</div>';return}
+ const ordered=result.affected.slice().sort((a,b)=>scheduleOffset(a.start,result.anchor)-scheduleOffset(b.start,result.anchor));
+ const projectedById=new Map(result.projected.map(x=>[x.id,x]));
+ const first=ordered[0],last=ordered[ordered.length-1];
+ preview.innerHTML='<div class="shift-result"><strong>'+fa(result.affected.length)+' فعالیت انتخاب شد</strong><span>مبدأ: '+esc(from)+'</span><span>میزان تغییر: '+esc(shiftDeltaLabel(delta))+'</span><span>اولین فعالیت: '+esc(first.title)+' · '+esc(projectedById.get(first.id).start)+'</span><span>آخرین فعالیت: '+esc(last.title)+' · '+esc(projectedById.get(last.id).start)+'</span><small>پیش‌نمایش و اعمال از یک محاسبهٔ مشترک استفاده می‌کنند.</small></div>'
 }
 function applyShiftSchedule(){
- previewShiftSchedule();let btn=$('#applyShiftBtn');if(!btn||btn.disabled)return;
- let scope=window.activeShiftScope,list=activityList(scope),from=$('#shiftFrom').value,delta=Math.round((+$('#shiftHours').value||0)*60),affected=list.filter(x=>mins(x.start)>=mins(from));
- if(!confirm('از ساعت '+from+' به بعد، '+fa(affected.length)+' فعالیت '+(delta>0?'به جلو':'به عقب')+' و به‌اندازهٔ '+fa(Math.abs(delta))+' دقیقه جابه‌جا شوند؟'))return;
- affected.forEach(x=>{let start=mins(x.start)+delta,dur=duration(x);x.start=modClock(start);x.end=modClock(start+dur)});
- list.sort((a,b)=>mins(a.start)-mins(b.start));
- if(scope==='auto'){syncAutoDraft();closeModal();$('#autoResult').innerHTML=autoPreview(autoDraft)}else{save();closeModal();render()}
+ const scope=window.activeShiftScope,from=$('#shiftFrom')?.value,delta=Number($('#shiftMinutes')?.value);
+ const result=calculateScheduleShift(scope,from,delta);
+ if(result.error){previewShiftSchedule();return}
+ if(!confirm('از ساعت '+from+' به بعد، '+fa(result.affected.length)+' فعالیت '+shiftDeltaLabel(delta)+' جابه‌جا شوند؟ زمان خواب ثابت می‌ماند.'))return;
+ result.list.splice(0,result.list.length,...result.projected);
+ sortActivities(result.list);
+ if(scope==='auto'){syncAutoDraft();closeModal();$('#autoResult').innerHTML=autoPreview(autoDraft)}
+ else{save();closeModal();render()}
 }
-
 let autoDraft=null,autoInput=null;
 function syncAutoDraft(){if(autoDraft)autoDraft.target=autoDraft.tasks.filter(x=>x.cat==='study').reduce((a,x)=>a+duration(x),0)}
 function editAutoTask(id){let x=autoDraft?.tasks.find(x=>x.id===id);if(!x)return;showModal('ویرایش فعالیت در پیش‌نمایش',`${field('عنوان',x.title,'','text','id="autoEditTitle"')}${modalTimeField('شروع','autoEditStart',x.start)}${modalTimeField('پایان','autoEditEnd',x.end)}<div class="field"><label>دسته‌بندی سیستمی</label><select id="autoEditCat">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${x.cat===k?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label>شرح / خروجی</label><textarea id="autoEditDetail">${esc(x.detail)}</textarea></div><button class="primary" onclick="saveAutoTaskEdit('${id}')">ذخیرهٔ تغییرات</button>`)}
