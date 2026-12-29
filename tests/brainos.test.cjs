@@ -3,18 +3,17 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const html = fs.readFileSync('index.html', 'utf8');
-const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-  .map(match => match[2]).filter(source => source.trim());
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].map(match => match[2]).filter(source => source.trim());
 assert.ok(scripts.length, 'Expected application JavaScript in index.html');
-const source = scripts.join('\\n');
+const source = scripts.join('\n');
 new vm.Script(source, { filename: 'BrainOS inline JavaScript' });
 
-const staticHtml = html.replace(/<script\\b[\\s\\S]*?<\\/script>/gi, '').replace(/<style\\b[\\s\\S]*?<\\/style>/gi, '');
-const ids = [...staticHtml.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const staticHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
+const ids = [...staticHtml.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 assert.deepEqual(duplicateIds, [], 'Static HTML must not contain duplicate IDs');
 assert.ok(!html.includes('مرور فلش‌کارت‌ها'), 'The study planner should not suggest flashcards');
-assert.match(source, /window\\.supabase&&typeof window\\.supabase\\.createClient/, 'Supabase must be optional so local mode can start');
+assert.match(source, /window\.supabase&&typeof window\.supabase\.createClient/, 'Supabase must be optional so local mode can start');
 
 const elements = new Map();
 function element(key = '') {
@@ -55,7 +54,7 @@ const window = {
 const context = {
   window, document, localStorage, console: { log() {}, warn() {}, error() {} },
   setInterval() { return 1; }, clearInterval() {}, setTimeout() { return 1; }, clearTimeout() {},
-  requestAnimationFrame(fn) { return 1; }, cancelAnimationFrame() {},
+  requestAnimationFrame() { return 1; }, cancelAnimationFrame() {},
   confirm() { return true; }, alert() {}, Date, Math, JSON, Intl, Number, String,
   Object, Array, Map, Set, Promise, RegExp, URL, structuredClone, Blob: class Blob {},
   navigator: { userAgent: 'Node test' }, performance: { now() { return 0; } }
@@ -73,14 +72,7 @@ assert.equal(vm.runInContext('clockValue(timeH,timeM)', context), '11:00', 'Minu
 vm.runInContext('timeH=0;timeM=0;stepTime("m",-1)', context);
 assert.equal(vm.runInContext('clockValue(timeH,timeM)', context), '23:59', 'Minute step must borrow across midnight');
 
-vm.runInContext(`
- selected=today();
- state.days[selected]={type:'free',tasks:[
-  t('06:00','07:00','study','Block A',''),
-  t('07:00','08:00','study','Block B',''),
-  t('22:00','06:00','sleep','Sleep','')
- ],done:{},logs:[],goals:['','',''],habits:{},target:420};
-`, context);
+vm.runInContext("selected=today();state.days[selected]={type:'free',tasks:[t('06:00','07:00','study','Block A',''),t('07:00','08:00','study','Block B',''),t('22:00','06:00','sleep','Sleep','')],done:{},logs:[],goals:['','',''],habits:{},target:420};", context);
 const shift = vm.runInContext('calculateScheduleShift("day","07:00",30)', context);
 assert.equal(shift.error, undefined, 'A shift at a task boundary should be valid');
 assert.equal(shift.affected.length, 1, 'Only the suffix should move');
@@ -88,11 +80,11 @@ const filled = vm.runInContext('fillScheduleGaps(shift.projected,shift.anchor)',
 assert.equal(vm.runInContext('scheduleGaps(filled,shift.anchor).length', context), 0, 'Applying a group shift must leave no unassigned gaps');
 const inside = vm.runInContext('calculateScheduleShift("day","07:30",30)', context);
 assert.match(inside.error, /داخل فعالیت/, 'A shift starting inside a task must be rejected clearly');
-vm.runInContext(`state.days[selected].tasks[1].start='06:30';state.days[selected].tasks[1].end='07:30'`, context);
+vm.runInContext("state.days[selected].tasks[1].start='06:30';state.days[selected].tasks[1].end='07:30'", context);
 const overlap = vm.runInContext('calculateScheduleShift("day","07:30",30)', context);
 assert.match(overlap.error, /هم‌پوشانی/, 'A group shift must reject a schedule that already overlaps');
 
-vm.runInContext(`state.days[selected].tasks[1].start='07:00';state.days[selected].tasks[1].end='08:00'`, context);
+vm.runInContext("state.days[selected].tasks[1].start='07:00';state.days[selected].tasks[1].end='08:00'", context);
 vm.runInContext('setD("target",1200)', context);
 assert.equal(vm.runInContext('day().target', context), 900, 'Daily target must be clamped to 900 minutes');
 vm.runInContext('state.target=1200;sanitizeState(state)', context);
