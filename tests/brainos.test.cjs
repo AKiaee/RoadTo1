@@ -76,7 +76,9 @@ vm.runInContext("selected=today();state.days[selected]={type:'free',tasks:[t('06
 const shift = vm.runInContext('calculateScheduleShift("day","07:00",30)', context);
 assert.equal(shift.error, undefined, 'A shift at a task boundary should be valid');
 assert.equal(shift.affected.length, 1, 'Only the suffix should move');
+context.shift = shift;
 const filled = vm.runInContext('fillScheduleGaps(shift.projected,shift.anchor)', context);
+context.filled = filled;
 assert.equal(vm.runInContext('scheduleGaps(filled,shift.anchor).length', context), 0, 'Applying a group shift must leave no unassigned gaps');
 const inside = vm.runInContext('calculateScheduleShift("day","07:30",30)', context);
 assert.match(inside.error, /داخل فعالیت/, 'A shift starting inside a task must be rejected clearly');
