@@ -605,7 +605,7 @@ async function finishCloudLogin(user){
   if(!remote)saveLabel(localRestored?'اطلاعات محلی برای همگام‌سازی آماده شد.':'فضای ابری آماده است؛ دادهٔ تازه ساخته شد.');
   if(cloudChannel)await cloud.removeChannel(cloudChannel);
   cloudChannel=cloud.channel('brainos-state-'+user.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'brainos_state',filter:'user_id=eq.'+user.id},payload=>{
-   const next=payload.new;if(!next||Number(next.revision)<=dbRevision)return;
+   if(!cloudReady)return;const next=payload.new;if(!next||Number(next.revision)<=dbRevision)return;
    if(cloudWriting&&Number(next.revision)===dbRevision+1)return;
    if(cloudPending||cloudWriting){cloudConflict=true;storeRecoverySnapshot('revision-conflict');saveLabel('دستگاه دیگر داده‌ها را تغییر داده؛ نسخهٔ محلی محفوظ است. پیش از بارگذاری مجدد از تنظیمات نسخهٔ بازیابی را دریافت کن.');return}
    const body=sanitizeState(next.body);
