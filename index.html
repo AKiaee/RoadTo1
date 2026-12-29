@@ -484,11 +484,28 @@ const school=()=>[t('06:15','06:45','meal','بیداری و صبحانه','آب�
 const exam=()=>[t('07:00','07:30','meal','بیداری و صبحانه','غذای آشنا، آب، بدون نوشیدنی انرژی‌زا'),t('07:30','08:00','routine','آماده‌سازی','چک وسایل؛ مرور کوتاه'),t('08:00','11:00','study','آزمون شبیه‌سازی','زمان‌دار، بدون جزوه؛ ۱۰٪ زمان برای کنترل پاسخ'),t('11:00','11:30','break','استراحت','بدون تحلیل فوری آزمون'),t('11:30','12:30','study','تحلیل آزمون','خطاهای مفهومی، محاسباتی و راهبردی'),t('12:30','13:30','meal','ناهار','ریکاوری'),t('13:30','15:00','study','رفع یک ضعف اصلی','بازسازی و تمرین انتقالی'),t('15:00','15:30','exercise','پیاده‌روی','شدت سبک تا متوسط'),t('15:30','20:00','routine','ظرفیت آزاد و ریکاوری','جبران اختیاری؛ نه مطالعهٔ اجباری'),t('20:00','22:00','routine','شام و بستن روز','آماده‌سازی خواب'),t('22:00','07:00','sleep','خواب','۹ ساعت فرصت خواب')];
 const fresh=()=>({version:1,templates:{free:free(),school:school(),exam:exam()},names:{free:'روز آزاد',school:'روز مدرسه / کلاس',exam:'روز آزمون'},days:{},defaultType:'free',target:420,theme:'light',week:['free','school','school','school','school','school','free']});
 const storageKey='olympiad-brain-os-v1';
+const recoveryKey=storageKey+'-recovery';
 const SUPABASE_URL='https://adbhdnstsslgygfocwxf.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_TKJabeJoKxGTRE4d_TEfTA_Q8E-v8nf';
-const cloud=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-let cloudUser=null,cloudReady=false,dbRevision=0,cloudSaveTimer=null,cloudQueue=Promise.resolve(),cloudPending=false,cloudWriting=false,cloudChannel=null,cloudConflict=false;
-let state;try{state=JSON.parse(localStorage.getItem(storageKey))||fresh();if(!validBackup(state))state=fresh()}catch{state=fresh()}
+const cloud=window.supabase&&typeof window.supabase.createClient==='function'?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+let cloudUser=null,cloudReady=false,dbRevision=0,cloudSaveTimer=null,cloudRetryTimer=null,cloudQueue=Promise.resolve(),cloudPending=false,cloudWriting=false,cloudChannel=null,cloudConflict=false;
+function clampNumber(value,min,max,fallback){const n=Number(value);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback}
+function sanitizeState(s){
+ if(!s||typeof s!=='object'||Array.isArray(s))return s;
+ if(s.target!==undefined)s.target=Math.round(clampNumber(s.target,1,900,420));
+ if(s.days&&typeof s.days==='object'&&!Array.isArray(s.days))Object.values(s.days).forEach(d=>{
+  if(!d||typeof d!=='object'||Array.isArray(d))return;
+  if(d.target!==undefined)d.target=Math.round(clampNumber(d.target,1,900,420));
+  if(d.sleep!==undefined)d.sleep=clampNumber(d.sleep,0,24,0);
+  if(d.phone!==undefined)d.phone=Math.round(clampNumber(d.phone,0,1440,0));
+  if(d.focus!==undefined)d.focus=clampNumber(d.focus,0,10,5);
+  if(d.energy!==undefined)d.energy=clampNumber(d.energy,0,10,5);
+  if(d.errors!==undefined)d.errors=Math.round(clampNumber(d.errors,0,100000,0));
+  if(Array.isArray(d.logs))d.logs.forEach(l=>{if(!l||typeof l!=='object')return;if(l.minutes!==undefined)l.minutes=Math.round(clampNumber(l.minutes,1,1440,1));if(l.focus!==undefined&&l.focus!==null)l.focus=clampNumber(l.focus,0,10,5);if(l.energy!==undefined&&l.energy!==null)l.energy=clampNumber(l.energy,0,10,5);if(l.correct!==undefined)l.correct=Math.round(clampNumber(l.correct,0,100000,0));if(l.errors!==undefined)l.errors=Math.round(clampNumber(l.errors,0,100000,0))});
+ });
+ return s
+}
+let state;try{const raw=localStorage.getItem(storageKey);state=raw?sanitizeState(JSON.parse(raw)):fresh();if(!validBackup(state)){if(raw)try{localStorage.setItem(storageKey+'-invalid-backup',raw)}catch{}state=fresh()}}catch{state=fresh()}
 function stripLegacyKinds(){let changed=false;const clean=list=>{if(!Array.isArray(list))return;list.forEach(x=>{if(x&&Object.prototype.hasOwnProperty.call(x,'kind')){delete x.kind;changed=true}})};Object.values(state.templates||{}).forEach(clean);Object.values(state.days||{}).forEach(d=>clean(d?.tasks));Object.values(state.templateInitial||{}).forEach(clean);return changed}
 
 function normalizeKnownDefaultSlots(){
@@ -507,13 +524,139 @@ function normalizeKnownDefaultSlots(){
 }
 if(stripLegacyKinds()|normalizeKnownDefaultSlots())try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}
 function saveLabel(message){let el=$('#saveState');if(el)el.textContent=message}
+function storeRecoverySnapshot(reason='sync-error'){
+ try{localStorage.setItem(recoveryKey,JSON.stringify({version:1,reason,savedAt:new Date().toISOString(),revision:dbRevision,state:JSON.parse(JSON.stringify(state))}));return true}
+ catch(e){saveLabel('ذخیرهٔ نسخهٔ بازیابی ناموفق بود؛ فوراً از تنظیمات پشتیبان JSON بگیر.');console.error('BrainOS recovery snapshot:',e);return false}
+}
+function recoveryPanel(){
+ let r=null;try{r=JSON.parse(localStorage.getItem(recoveryKey)||'null')}catch{}
+ if(!r||!r.state)return '';
+ return '<div class="panel"><div class="sectionhead"><div><h2>نسخهٔ بازیابی محلی</h2><small>یک نسخهٔ احتیاطی از تغییراتی که هنوز با فضای ابری تطبیق داده نشده‌اند.</small></div><span class="tag">محفوظ در این مرورگر</span></div><p class="muted">علت: '+esc(r.reason||'خطای همگام‌سازی')+' · زمان: '+esc(r.savedAt||'نامشخص')+'</p><div class="row" style="margin-top:12px"><button class="primary" onclick="exportRecovery()">دریافت نسخهٔ بازیابی</button><button class="small danger" onclick="clearRecoveryBackup()">حذف نسخهٔ بازیابی</button></div></div>'
+}
+function exportRecovery(){try{const r=JSON.parse(localStorage.getItem(recoveryKey)||'null');const s=sanitizeState(r&&r.state);if(!validBackup(s))throw new Error('نسخهٔ بازیابی معتبر نیست.');downloadFile('BrainOS-recovery-'+today()+'.json',JSON.stringify(s,null,2),'application/json')}catch(e){alert(e.message||'نسخهٔ بازیابی قابل خواندن نیست.');}}
+function clearRecoveryBackup(){if(!confirm('نسخهٔ بازیابی محلی حذف شود؟ ابتدا مطمئن شو فایل آن را دریافت کرده‌ای.'))return;try{localStorage.removeItem(recoveryKey)}catch{}render()}
 async function fetchCloudState(){let {data,error}=await cloud.from('brainos_state').select('body,revision').eq('user_id',cloudUser.id).maybeSingle();if(error)throw error;return data}
-async function flushCloud(){if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null}if(!cloudReady||!cloudUser)return false;const snapshot=JSON.parse(JSON.stringify(state));cloudPending=false;cloudWriting=true;cloudQueue=cloudQueue.then(async()=>{if(!cloudReady)return;if(dbRevision===0){let {data,error}=await cloud.from('brainos_state').insert({user_id:cloudUser.id,body:snapshot,revision:1}).select('revision').single();if(error)throw error;dbRevision=data.revision}else{let {data,error}=await cloud.from('brainos_state').update({body:snapshot,revision:dbRevision+1,updated_at:new Date().toISOString()}).eq('user_id',cloudUser.id).eq('revision',dbRevision).select('revision').maybeSingle();if(error)throw error;if(!data)throw new Error('conflict');dbRevision=data.revision}}).catch(async e=>{cloudConflict=true;saveLabel(e.message==='conflict'?'تغییر هم‌زمان در دستگاه دیگر؛ برای جلوگیری از بازنویسی، صفحه را تازه کن':'خطا در همگام‌سازی؛ اتصال اینترنت را بررسی کن');console.error('BrainOS cloud save:',e)}).finally(()=>{cloudWriting=false;if(cloudPending&&!cloudConflict)flushCloud()});await cloudQueue;if(cloudReady&&!cloudConflict&&!cloudPending&&!cloudWriting)saveLabel('✓ اطلاعات با موفقیت همگام شد');return !cloudConflict}
-function save(){state._timer={...timer};try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}if(!cloudReady){saveLabel('ذخیرهٔ محلی؛ در انتظار اتصال ابری');return true}cloudPending=true;saveLabel('در حال همگام‌سازی…');if(cloudSaveTimer)clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(()=>flushCloud(),350);return true}
-async function finishCloudLogin(user){if(!user||String(user.email||'').toLowerCase()!=='amiraliamki@gmail.com'){await cloud.auth.signOut();$('#authMessage').textContent='این حساب مجاز نیست. با ایمیل تعیین‌شده وارد شو.';return}cloudUser=user;saveLabel('در حال دریافت اطلاعات ابری…');try{let remote=await fetchCloudState(),legacyCleaned=false;if(remote){if(!validBackup(remote.body))throw new Error('ساختار دادهٔ ابری معتبر نیست');state=remote.body;legacyCleaned=stripLegacyKinds()|normalizeKnownDefaultSlots();dbRevision=Number(remote.revision)||1;try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}}else{dbRevision=0;let local=null;try{local=JSON.parse(localStorage.getItem(storageKey))}catch{}if(local&&validBackup(local))state=local;else state=fresh()}cloudReady=true;$('#authGate').hidden=true;render();saveLabel(remote?'✓ متصل به پایگاه‌دادهٔ ابری':'حساب آماده است؛ پشتیبان قبلی را از تنظیمات بازیابی کن');if(!remote||legacyCleaned)save();if(cloudChannel)await cloud.removeChannel(cloudChannel);cloudChannel=cloud.channel('brainos-state-'+user.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'brainos_state',filter:'user_id=eq.'+user.id},payload=>{let next=payload.new;if(!next||Number(next.revision)<=dbRevision)return;if(cloudWriting&&Number(next.revision)===dbRevision+1)return;if(cloudPending||cloudWriting){cloudConflict=true;saveLabel('دستگاه دیگر داده‌ها را تغییر داده؛ صفحه را تازه کن تا آخرین نسخه را ببینی.');return}if(validBackup(next.body)){state=next.body;dbRevision=Number(next.revision);const migrated=stripLegacyKinds()|normalizeKnownDefaultSlots();try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}timer=restoreTimer();render();if(migrated)save();saveLabel('✓ از دستگاه دیگر همگام شد')}}).subscribe();if(!remote)alert('حساب ابری آماده شد. برای انتقال اطلاعات قبلی، فایل پشتیبان JSON را از بخش تنظیمات وارد کن.')}catch(e){cloudReady=false;saveLabel('خطا در دریافت داده‌های ابری');$('#authMessage').textContent='اتصال برقرار نشد: '+(e.message||'خطای ناشناخته')}}
-async function authAction(mode){let email=$('#authEmail').value.trim().toLowerCase(),password=$('#authPassword').value;let msg=$('#authMessage');if(email!=='amiraliamki@gmail.com'){msg.textContent='ایمیل مجاز نیست.';return}if(password.length<10){msg.textContent='رمز عبور باید حداقل ۱۰ کاراکتر باشد.';return}$('#authLogin').disabled=$('#authSignup').disabled=true;msg.textContent=mode==='signup'?'در حال ساخت حساب…':'در حال ورود…';try{let result=mode==='signup'?await cloud.auth.signUp({email,password,options:{emailRedirectTo:'https://akiaee.github.io/RoadTo1/'}}):await cloud.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(result.data.session)await finishCloudLogin(result.data.user||result.data.session.user);else msg.textContent='حساب ایجاد شد. برای تکمیل ثبت‌نام، ایمیل تأیید را بررسی کن. اگر ایمیل نرسید، باید SMTP اختصاصی Supabase را تنظیم کنیم.'}catch(e){msg.textContent=e.message||'ورود ناموفق بود.'}finally{$('#authLogin').disabled=$('#authSignup').disabled=false}}
-async function authSignOut(){if(!confirm('از حساب Brain OS خارج شوی؟'))return;await cloud.auth.signOut();cloudReady=false;cloudUser=null;if(cloudChannel){await cloud.removeChannel(cloudChannel);cloudChannel=null}$('#authGate').hidden=false;$('#authMessage').textContent='از حساب خارج شدی.'}
-async function initCloudApp(){try{const {data,error}=await cloud.auth.getSession();if(error)throw error;if(data.session){await finishCloudLogin(data.session.user)}else{$('#authGate').hidden=false;saveLabel('برای همگام‌سازی وارد حساب شو')}}catch(e){$('#authGate').hidden=false;$('#authMessage').textContent='اتصال به سرویس ابری برقرار نشد: '+(e.message||'')}}
+async function flushCloud(){
+ if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null}
+ if(cloudRetryTimer){clearTimeout(cloudRetryTimer);cloudRetryTimer=null}
+ if(!cloudReady||!cloudUser||!cloud)return false;
+ if(cloudConflict){storeRecoverySnapshot('revision-conflict');saveLabel('تعارض همگام‌سازی؛ نسخهٔ محلی در تنظیمات قابل دریافت است.');return false}
+ if(cloudWriting){cloudPending=true;return false}
+ const snapshot=JSON.parse(JSON.stringify(state));
+ cloudPending=false;cloudWriting=true;
+ cloudQueue=cloudQueue.then(async()=>{
+  if(!cloudReady||!cloudUser)return;
+  if(dbRevision===0){
+   const {data,error}=await cloud.from('brainos_state').insert({user_id:cloudUser.id,body:snapshot,revision:1}).select('revision').single();
+   if(error)throw error;dbRevision=data.revision
+  }else{
+   const {data,error}=await cloud.from('brainos_state').update({body:snapshot,revision:dbRevision+1,updated_at:new Date().toISOString()}).eq('user_id',cloudUser.id).eq('revision',dbRevision).select('revision').maybeSingle();
+   if(error)throw error;if(!data)throw new Error('conflict');dbRevision=data.revision
+  }
+ }).catch(e=>{
+  const conflict=e.message==='conflict'||e.code==='23505';
+  if(conflict){cloudConflict=true;storeRecoverySnapshot('revision-conflict');saveLabel('تغییر هم‌زمان در دستگاه دیگر شناسایی شد؛ نسخهٔ محلی حفظ شده و برای جلوگیری از بازنویسی متوقف شد.')}
+  else{cloudPending=true;storeRecoverySnapshot('network-error');saveLabel('اتصال ابری موقتاً ناموفق است؛ اطلاعات محلی حفظ شد و تلاش مجدد انجام می‌شود.');if(!cloudRetryTimer)cloudRetryTimer=setTimeout(()=>{cloudRetryTimer=null;if(cloudReady&&!cloudConflict)flushCloud()},10000)}
+  console.error('BrainOS cloud save:',e)
+ }).finally(()=>{
+  cloudWriting=false;
+  if(cloudPending&&!cloudConflict&&!cloudRetryTimer)flushCloud()
+ });
+ await cloudQueue;
+ if(cloudReady&&!cloudConflict&&!cloudPending&&!cloudWriting)saveLabel('✓ اطلاعات با موفقیت همگام شد');
+ return !cloudConflict&&!cloudPending
+}
+function flushCloud(){if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null}if(!cloudReady||!cloudUser)return false;const snapshot=JSON.parse(JSON.stringify(state));cloudPending=false;cloudWriting=true;cloudQueue=cloudQueue.then(async()=>{if(!cloudReady)return;if(dbRevision===0){let {data,error}=await cloud.from('brainos_state').insert({user_id:cloudUser.id,body:snapshot,revision:1}).select('revision').single();if(error)throw error;dbRevision=data.revision}else{let {data,error}=await cloud.from('brainos_state').update({body:snapshot,revision:dbRevision+1,updated_at:new Date().toISOString()}).eq('user_id',cloudUser.id).eq('revision',dbRevision).select('revision').maybeSingle();if(error)throw error;if(!data)throw new Error('conflict');dbRevision=data.revision}}).catch(async e=>{cloudConflict=true;saveLabel(e.message==='conflict'?'تغییر هم‌زمان در دستگاه دیگر؛ برای جلوگیری از بازنویسی، صفحه را تازه کن':'خطا در همگام‌سازی؛ اتصال اینترنت را بررسی کن');console.error('BrainOS cloud save:',e)}).finally(()=>{cloudWriting=false;if(cloudPending&&!cloudConflict)flushCloud()});await cloudQueue;if(cloudReady&&!cloudConflict&&!cloudPending&&!cloudWriting)saveLabel('✓ اطلاعات با موفقیت همگام شد');return !cloudConflict}
+function save(){
+ state._timer={...timer};
+ let localSaved=true;
+ try{localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){localSaved=false;saveLabel('ذخیرهٔ محلی ناموفق است؛ فضای ذخیره‌سازی مرورگر را بررسی کن.');console.error('BrainOS local save:',e)}
+ if(!cloudReady){if(localSaved)saveLabel('ذخیرهٔ محلی فعال؛ همگام‌سازی ابری برقرار نیست.');return localSaved}
+ if(cloudConflict){storeRecoverySnapshot('revision-conflict');saveLabel('تعارض همگام‌سازی؛ تغییرات محلی محفوظ‌اند. از تنظیمات نسخهٔ بازیابی را دریافت کن.');return false}
+ cloudPending=true;saveLabel('در حال همگام‌سازی…');
+ if(cloudSaveTimer)clearTimeout(cloudSaveTimer);
+ cloudSaveTimer=setTimeout(()=>flushCloud(),350);
+ return localSaved
+}
+async function finishCloudLogin(user){
+ if(!cloud){$('#authGate').hidden=false;$('#authMessage').textContent='کتابخانهٔ اتصال ابری در دسترس نیست؛ می‌توانی در حالت محلی ادامه بدهی.';return}
+ if(!user||String(user.email||'').toLowerCase()!=='amiraliamki@gmail.com'){await cloud.auth.signOut();$('#authGate').hidden=false;$('#authMessage').textContent='این حساب مجاز نیست. با ایمیل تعیین‌شده وارد شو.';return}
+ if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null}
+ if(cloudRetryTimer){clearTimeout(cloudRetryTimer);cloudRetryTimer=null}
+ cloudUser=user;cloudPending=false;cloudWriting=false;cloudConflict=false;cloudQueue=Promise.resolve();
+ saveLabel('در حال دریافت اطلاعات ابری…');
+ try{
+  const remote=await fetchCloudState();let legacyCleaned=false,localRestored=false;
+  if(remote){
+   const body=sanitizeState(remote.body);
+   if(!validBackup(body))throw new Error('ساختار دادهٔ ابری معتبر نیست');
+   state=body;legacyCleaned=stripLegacyKinds()|normalizeKnownDefaultSlots();dbRevision=Number(remote.revision)||1;
+   try{localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){saveLabel('فضای ابری دریافت شد، اما ذخیرهٔ محلی مرورگر در دسترس نیست.')}
+  }else{
+   dbRevision=0;let local=null;
+   try{const raw=localStorage.getItem(storageKey);local=raw?sanitizeState(JSON.parse(raw)):null}catch{}
+   if(local&&validBackup(local)){state=local;localRestored=true}else state=fresh()
+  }
+  cloudReady=true;$('#authGate').hidden=true;$('#signOutBtn').hidden=false;render();
+  if(!remote||legacyCleaned)save();
+  if(!remote)saveLabel(localRestored?'اطلاعات محلی برای همگام‌سازی آماده شد.':'فضای ابری آماده است؛ دادهٔ تازه ساخته شد.');
+  if(cloudChannel)await cloud.removeChannel(cloudChannel);
+  cloudChannel=cloud.channel('brainos-state-'+user.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'brainos_state',filter:'user_id=eq.'+user.id},payload=>{
+   const next=payload.new;if(!next||Number(next.revision)<=dbRevision)return;
+   if(cloudWriting&&Number(next.revision)===dbRevision+1)return;
+   if(cloudPending||cloudWriting){cloudConflict=true;storeRecoverySnapshot('revision-conflict');saveLabel('دستگاه دیگر داده‌ها را تغییر داده؛ نسخهٔ محلی محفوظ است. پیش از بارگذاری مجدد از تنظیمات نسخهٔ بازیابی را دریافت کن.');return}
+   const body=sanitizeState(next.body);
+   if(validBackup(body)){state=body;dbRevision=Number(next.revision);const migrated=stripLegacyKinds()|normalizeKnownDefaultSlots();try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}timer=restoreTimer();render();if(migrated)save();saveLabel('✓ از دستگاه دیگر همگام شد')}
+   else saveLabel('دادهٔ دریافتی از فضای ابری معتبر نیست؛ نسخهٔ فعلی دست‌نخورده باقی ماند.')
+  }).subscribe();
+  if(!remote&&!localRestored)showBrainAlert('فضای ابری آماده شد','دادهٔ محلی معتبری پیدا نشد؛ یک فضای تازه ساخته شد.',false,null)
+ }catch(e){
+  cloudReady=false;$('#authGate').hidden=false;$('#signOutBtn').hidden=true;saveLabel('خطا در دریافت داده‌های ابری');$('#authMessage').textContent='اتصال برقرار نشد: '+(e.message||'خطای ناشناخته')+'؛ برای ادامه می‌توانی حالت محلی را انتخاب کنی.'
+ }
+}
+function finishCloudLogin(user){if(!user||String(user.email||'').toLowerCase()!=='amiraliamki@gmail.com'){await cloud.auth.signOut();$('#authMessage').textContent='این حساب مجاز نیست. با ایمیل تعیین‌شده وارد شو.';return}cloudUser=user;saveLabel('در حال دریافت اطلاعات ابری…');try{let remote=await fetchCloudState(),legacyCleaned=false;if(remote){if(!validBackup(remote.body))throw new Error('ساختار دادهٔ ابری معتبر نیست');state=remote.body;legacyCleaned=stripLegacyKinds()|normalizeKnownDefaultSlots();dbRevision=Number(remote.revision)||1;try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}}else{dbRevision=0;let local=null;try{local=JSON.parse(localStorage.getItem(storageKey))}catch{}if(local&&validBackup(local))state=local;else state=fresh()}cloudReady=true;$('#authGate').hidden=true;render();saveLabel(remote?'✓ متصل به پایگاه‌دادهٔ ابری':'حساب آماده است؛ پشتیبان قبلی را از تنظیمات بازیابی کن');if(!remote||legacyCleaned)save();if(cloudChannel)await cloud.removeChannel(cloudChannel);cloudChannel=cloud.channel('brainos-state-'+user.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'brainos_state',filter:'user_id=eq.'+user.id},payload=>{let next=payload.new;if(!next||Number(next.revision)<=dbRevision)return;if(cloudWriting&&Number(next.revision)===dbRevision+1)return;if(cloudPending||cloudWriting){cloudConflict=true;saveLabel('دستگاه دیگر داده‌ها را تغییر داده؛ صفحه را تازه کن تا آخرین نسخه را ببینی.');return}if(validBackup(next.body)){state=next.body;dbRevision=Number(next.revision);const migrated=stripLegacyKinds()|normalizeKnownDefaultSlots();try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}timer=restoreTimer();render();if(migrated)save();saveLabel('✓ از دستگاه دیگر همگام شد')}}).subscribe();if(!remote)alert('حساب ابری آماده شد. برای انتقال اطلاعات قبلی، فایل پشتیبان JSON را از بخش تنظیمات وارد کن.')}catch(e){cloudReady=false;saveLabel('خطا در دریافت داده‌های ابری');$('#authMessage').textContent='اتصال برقرار نشد: '+(e.message||'خطای ناشناخته')}}
+async function authAction(mode){
+ if(!cloud){$('#authMessage').textContent='اتصال ابری در دسترس نیست؛ از حالت محلی استفاده کن.';return}
+ let email=$('#authEmail').value.trim().toLowerCase(),password=$('#authPassword').value,msg=$('#authMessage');
+ if(email!=='amiraliamki@gmail.com'){msg.textContent='ایمیل مجاز نیست.';return}
+ if(password.length<10){msg.textContent='رمز عبور باید حداقل ۱۰ کاراکتر باشد.';return}
+ $('#authLogin').disabled=$('#authSignup').disabled=true;msg.textContent=mode==='signup'?'در حال ساخت حساب…':'در حال ورود…';
+ try{
+  const result=mode==='signup'?await cloud.auth.signUp({email,password,options:{emailRedirectTo:'https://akiaee.github.io/RoadTo1/'}}):await cloud.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  if(result.data.session)await finishCloudLogin(result.data.user||result.data.session.user);
+  else msg.textContent='حساب ایجاد شد. برای تکمیل ثبت‌نام، ایمیل تأیید را بررسی کن. اگر ایمیل نرسید، تنظیم SMTP اختصاصی Supabase لازم است.'
+ }catch(e){msg.textContent=e.message||'ورود ناموفق بود.'}
+ finally{$('#authLogin').disabled=$('#authSignup').disabled=false}
+}
+function authAction(mode){let email=$('#authEmail').value.trim().toLowerCase(),password=$('#authPassword').value;let msg=$('#authMessage');if(email!=='amiraliamki@gmail.com'){msg.textContent='ایمیل مجاز نیست.';return}if(password.length<10){msg.textContent='رمز عبور باید حداقل ۱۰ کاراکتر باشد.';return}$('#authLogin').disabled=$('#authSignup').disabled=true;msg.textContent=mode==='signup'?'در حال ساخت حساب…':'در حال ورود…';try{let result=mode==='signup'?await cloud.auth.signUp({email,password,options:{emailRedirectTo:'https://akiaee.github.io/RoadTo1/'}}):await cloud.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(result.data.session)await finishCloudLogin(result.data.user||result.data.session.user);else msg.textContent='حساب ایجاد شد. برای تکمیل ثبت‌نام، ایمیل تأیید را بررسی کن. اگر ایمیل نرسید، باید SMTP اختصاصی Supabase را تنظیم کنیم.'}catch(e){msg.textContent=e.message||'ورود ناموفق بود.'}finally{$('#authLogin').disabled=$('#authSignup').disabled=false}}
+async function authSignOut(){
+ if(!cloud){continueLocalMode();return}
+ if(!confirm('از حساب Brain OS خارج شوی؟'))return;
+ if(cloudReady&&(cloudPending||cloudSaveTimer)){const ok=await flushCloud();if(!ok)storeRecoverySnapshot('signout-unsynced')}
+ if(cloudConflict)storeRecoverySnapshot('signout-conflict');
+ try{await cloud.auth.signOut()}catch(e){saveLabel('خروج انجام نشد: '+(e.message||'خطای ناشناخته'));return}
+ cloudReady=false;cloudUser=null;cloudPending=false;cloudWriting=false;cloudConflict=false;dbRevision=0;cloudQueue=Promise.resolve();
+ if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null}
+ if(cloudRetryTimer){clearTimeout(cloudRetryTimer);cloudRetryTimer=null}
+ if(cloudChannel){await cloud.removeChannel(cloudChannel);cloudChannel=null}
+ $('#signOutBtn').hidden=true;$('#authGate').hidden=false;$('#authMessage').textContent='از حساب خارج شدی. می‌توانی دوباره وارد شوی یا در حالت محلی ادامه بدهی.'
+}
+function authSignOut(){if(!confirm('از حساب Brain OS خارج شوی؟'))return;await cloud.auth.signOut();cloudReady=false;cloudUser=null;if(cloudChannel){await cloud.removeChannel(cloudChannel);cloudChannel=null}$('#authGate').hidden=false;$('#authMessage').textContent='از حساب خارج شدی.'}
+async function initCloudApp(){
+ if(!cloud){$('#authGate').hidden=false;$('#authMessage').textContent='کتابخانهٔ اتصال ابری بارگذاری نشد؛ می‌توانی بدون همگام‌سازی ادامه بدهی.';saveLabel('اتصال ابری در دسترس نیست؛ حالت محلی آماده است.');return}
+ try{
+  const {data,error}=await cloud.auth.getSession();if(error)throw error;
+  if(data.session)await finishCloudLogin(data.session.user);
+  else{$('#authGate').hidden=false;$('#signOutBtn').hidden=true;saveLabel('برای همگام‌سازی وارد حساب شو یا حالت محلی را انتخاب کن.')}
+ }catch(e){$('#authGate').hidden=false;$('#signOutBtn').hidden=true;$('#authMessage').textContent='اتصال به سرویس ابری برقرار نشد: '+(e.message||'')+'؛ می‌توانی در حالت محلی ادامه بدهی.'}
+}
+function continueLocalMode(){
+ if(cloudPending||cloudWriting)storeRecoverySnapshot('offline-mode');
+ if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null}
+ cloudReady=false;cloudUser=null;cloudPending=false;cloudConflict=false;
+ $('#authGate').hidden=true;$('#signOutBtn').hidden=true;render();saveLabel('حالت محلی فعال؛ اطلاعات در همین مرورگر ذخیره می‌شود.')
+}
 const newTimer=()=>({running:false,end:0,left:3000,total:3000,task:null});
 function restoreTimer(){let x=state._timer;if(!x||!Number.isFinite(x.left)||!Number.isFinite(x.total)||x.total<=0||x.total>86400||!Number.isFinite(x.end))return newTimer();let total=Math.min(86400,Math.max(1,Math.round(x.total))),left=Math.max(0,Math.min(total,Math.round(x.left)));return {...newTimer(),...x,total,left,running:!!x.running,phoneFree:!!x.phoneFree}}
 let selected=today(),page='today',editType='free',timer=restoreTimer(),lastTick=0;let taskFilter='all',showDetails=false,openFolds=new Set(['goals','habits']),reviewRange=7;
