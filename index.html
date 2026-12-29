@@ -565,7 +565,7 @@ async function flushCloud(){
   else{cloudPending=true;storeRecoverySnapshot('network-error');saveLabel('اتصال ابری موقتاً ناموفق است؛ اطلاعات محلی حفظ شد و تلاش مجدد انجام می‌شود.');if(!cloudRetryTimer)cloudRetryTimer=setTimeout(()=>{cloudRetryTimer=null;if(cloudReady&&!cloudConflict)flushCloud()},10000)}
   console.error('BrainOS cloud save:',e)
  }).finally(()=>{
-  cloudWriting=false;
+  cloudWriting=false;queueDeferredCloudCheck();
   if(cloudPending&&!cloudConflict&&!cloudRetryTimer)flushCloud()
  });
  await cloudQueue;
@@ -693,16 +693,20 @@ function refreshTargetUI(){if(page!=='today')return;const d=day(),actual=stats(d
 function setGoal(i,v){day().goals[i]=v;save()}function refreshCompletionUI(id=null){
  if(page!=='today')return;
  const d=day(),summary=stats(d),pct=summary.progress?Math.round(summary.nonSleep/summary.progress*100):0;
- const statsBox=$('#main .inline-stats');if(statsBox){const labels=statsBox.querySelectorAll('strong');if(labels[1])labels[1].textContent=fa(pct)+'٪';if(labels[2])labels[2].textContent=fa(summary.habits)+'/'+fa(activeHabits(selected).length)}
+ const labels=$('#main .inline-stats')?.querySelectorAll('strong');
+ if(labels?.[1])labels[1].textContent=fa(pct)+'٪';
+ if(labels?.[2])labels[2].textContent=fa(summary.habits)+'/'+fa(activeHabits(selected).length);
  const habitSummary=$('#main [data-habit-count]');if(habitSummary)habitSummary.textContent=fa(summary.habits)+' از '+fa(activeHabits(selected).length);
  if(id===null)return;
  const list=$('#todayTaskList'),row=list&&Array.from(list.querySelectorAll('[data-task-id]')).find(el=>el.dataset.taskId===id);
  if(row){if(taskFilter==='remaining'&&d.done[id])row.remove();else{row.classList.toggle('done',!!d.done[id]);const check=row.querySelector('input[type="checkbox"]');if(check)check.checked=!!d.done[id]}}
+ else if(list&&taskFilter==='remaining'&&!d.done[id])list.innerHTML=taskList(d);
  if(list&&!list.querySelector('[data-task-id]'))list.innerHTML='<p class="empty">فعالیتی در این نما وجود ندارد.</p>';
- // Only replace the two derived next-action cards, leaving timer, forms and other rows intact.
- const fresh=document.createElement('template');fresh.innerHTML=renderToday();
- for(const selector of ['.daily-start-card','#todayNextTask']){const current=$('#main '+selector),next=fresh.content.querySelector(selector);if(current&&next)current.replaceWith(next)}
+ const next=d.tasks.find(x=>x.cat==='study'&&!d.done[x.id]),card=$('#main .daily-start-card'),slot=$('#todayNextTask');
+ if(card){const strong=card.querySelector('strong'),p=card.querySelector('p'),actions=card.querySelector('.daily-start-actions');if(strong)strong.textContent=next?'پارت بعدی آماده است':'شروع کوچک، برد واقعی';if(p)p.textContent=next?'اولین قدم: '+next.title+' · '+next.start+' تا '+next.end:'فقط ۱۵ دقیقه روی مهم‌ترین کار تمرکز کن.';if(actions){actions.replaceChildren();if(next){const b=document.createElement('button');b.className='primary small';b.textContent='شروع پارت بعدی';b.onclick=()=>startBlock(next.id);actions.append(b)}const b=document.createElement('button');b.className=next?'small':'primary small';b.textContent='شروع ۱۵ دقیقه‌ای';b.onclick=startMiniSprint;actions.append(b)}}
+ if(slot){slot.replaceChildren();if(next){const wrapper=document.createElement('div');wrapper.className='next-task';const info=document.createElement('div'),small=document.createElement('small'),strong=document.createElement('strong'),b=document.createElement('button');small.textContent='اولین پارت مطالعهٔ انجام‌نشده · '+next.start;strong.textContent=next.title;info.append(small,strong);b.className='primary small';b.textContent='شروع پارت';b.onclick=()=>startBlock(next.id);wrapper.append(info,b);slot.append(wrapper)}}
 }
+
 function toggleTask(id,v){const d=day();if(!d.tasks.some(x=>x.id===id))return;if(v)d.done[id]=true;else delete d.done[id];save();refreshCompletionUI(id)}
 function toggleHabit(id,v){const d=day();if(!activeHabits(selected).some(([key])=>key===id))return;if(v)d.habits[id]=true;else delete d.habits[id];save();refreshCompletionUI()}
 function applyType(type){
@@ -723,17 +727,14 @@ function addDayTask(){quickTaskDialog('day')}function removeDayTask(id){if(confi
 
 function bindSafeBackdrop(el,dismiss){
  if(!el)return;
- let pressed=false,originX=0,originY=0,pointerId=null;
- el.onpointerdown=e=>{pressed=e.target===el&&e.isPrimary!==false&&e.button===0;originX=e.clientX;originY=e.clientY;pointerId=e.pointerId};
- el.onpointercancel=()=>{pressed=false;pointerId=null};
- el.onpointerup=e=>{if(e.target!==el||e.pointerId!==pointerId||Math.hypot(e.clientX-originX,e.clientY-originY)>8)pressed=false};
- el.onclick=e=>{const close=pressed&&e.target===el&&e.detail!==0;pressed=false;pointerId=null;if(close)dismiss()};
+ el.onpointerdown=null;el.onpointerup=null;el.onpointercancel=null;el.onclick=null;
+ // Explicit close controls only: dragging and selecting cannot dismiss a dialog.
 }
 // Realtime updates are postponed while the user is editing or selecting.
 let deferredCloudRow=null,deferredCloudTimer=null,uiPointerActive=false,uiLastInteraction=0;
 function editingBrainUI(){
  const active=document.activeElement,modal=$('#modal'),picker=$('#timeOverlay'),auth=$('#authGate');
- return uiPointerActive||Date.now()-uiLastInteraction<700||!!(modal&&!modal.hidden)||!!(picker&&!picker.hidden)||!!(auth&&!auth.hidden)||!!active?.matches('input,textarea,select,[contenteditable="true"]');
+ return document.hidden||!document.hasFocus()||uiPointerActive||Date.now()-uiLastInteraction<1200||!!(window.getSelection()?.toString())||!!(modal&&!modal.hidden)||!!(picker&&!picker.hidden)||!!(auth&&!auth.hidden)||!!active?.matches('input,textarea,select,[contenteditable="true"]');
 }
 function queueDeferredCloudCheck(){
  if(!deferredCloudRow||deferredCloudTimer)return;
@@ -741,7 +742,7 @@ function queueDeferredCloudCheck(){
 }
 function receiveCloudRow(next){
  if(!cloudReady||!next||Number(next.revision)<=dbRevision)return;
- if(cloudWriting&&Number(next.revision)===dbRevision+1)return;
+ // Queue the expected next revision until the write resolves.
  if(!deferredCloudRow||Number(next.revision)>Number(deferredCloudRow.revision))deferredCloudRow=next;
  processDeferredCloud();
 }
@@ -749,7 +750,7 @@ function processDeferredCloud(){
  const next=deferredCloudRow;
  if(!next)return;
  if(!cloudReady||Number(next.revision)<=dbRevision){deferredCloudRow=null;return}
- if(cloudConflict||cloudPending||cloudWriting){deferredCloudRow=null;cloudConflict=true;storeRecoverySnapshot('revision-conflict');saveLabel('تغییر هم‌زمان در دستگاه دیگر؛ نسخهٔ محلی محفوظ است. از تنظیمات نسخهٔ بازیابی را دریافت کن.');return}
+ if(cloudWriting){queueDeferredCloudCheck();return}if(cloudConflict||cloudPending){deferredCloudRow=null;cloudConflict=true;storeRecoverySnapshot('revision-conflict');saveLabel('تغییر هم‌زمان در دستگاه دیگر؛ نسخهٔ محلی محفوظ است. از تنظیمات نسخهٔ بازیابی را دریافت کن.');return}
  if(editingBrainUI()){queueDeferredCloudCheck();return}
  deferredCloudRow=null;
  const body=sanitizeState(next.body);
@@ -765,7 +766,7 @@ function clearDeferredCloud(){
 }
 document.addEventListener('pointerdown',()=>{uiPointerActive=true;uiLastInteraction=Date.now()},true);
 for(const event of ['pointerup','pointercancel'])document.addEventListener(event,()=>{uiPointerActive=false;uiLastInteraction=Date.now();queueDeferredCloudCheck()},true);
-window.addEventListener('blur',()=>{uiPointerActive=false;queueDeferredCloudCheck()});
+window.addEventListener('blur',()=>{uiPointerActive=false;queueDeferredCloudCheck()});window.addEventListener('focus',queueDeferredCloudCheck);document.addEventListener('visibilitychange',queueDeferredCloudCheck);
 document.addEventListener('focusout',queueDeferredCloudCheck,true);
 document.addEventListener('keydown',()=>{uiLastInteraction=Date.now()},true);
 
@@ -789,9 +790,9 @@ function renderFocus(){let d=day();return `${renderPhoneShield()}<div class="pan
 function logTable(d){return d.logs.length?`${logSortControls()}<div class="tablewrap"><table><thead><tr><th>درس / فعالیت</th><th>زمان شروع</th><th>زمان واقعی</th><th>تمرکز / انرژی</th><th>خروجی / خطا</th><th></th></tr></thead><tbody>${sortedLogs(d.logs).map(l=>`<tr><td>${esc(l.title)}<br><small>${esc(l.level||'')}</small></td><td dir="ltr" title="${l.start?'':'در گزارش قدیمی ثبت نشده'}">${esc(l.start||'—')}</td><td>${fa(l.minutes)} دقیقه</td><td>${fa(l.focus)} / ${fa(l.energy)}</td><td>${esc(l.output)}<br><small>حل درست: ${fa(l.correct||0)} · خطا: ${fa(l.errors||0)}</small></td><td><button class="small" onclick="openLog(null,0,'${l.id}')">ویرایش</button> <button class="small danger" onclick="delLog('${l.id}')">حذف</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">هنوز گزارشی ثبت نشده است.</p>'}
 function startBlock(id){let x=day().tasks.find(x=>x.id===id);if(!x)return;if(!confirmTimerReplacement('تایمر یا تعهد فعلی جایگزین شود؟'))return;state.phonePledge=null;timer={running:false,end:0,left:duration(x)*60,total:duration(x)*60,task:id,date:selected,phoneFree:false};go('focus');toggleTimer()}
 function preset(m,rest=false){if(!confirmTimerReplacement('تایمر یا تعهد فعلی جایگزین شود؟'))return;state.phonePledge=null;timer={running:false,end:0,left:m*60,total:m*60,task:null,date:selected,rest,phoneFree:false};save();updateTimer()}
-function toggleTimer(){if(timer.running){timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));timer.running=false}else{if(timer.left<=0||timer.logged){timer.left=timer.total;timer.startedAt=0;timer.logged=false}let first=!timer.startedAt;if(first){timer.startedAt=Date.now();timer.date=selected}timer.end=Date.now()+timer.left*1000;timer.running=true;timer.date=timer.date||selected;if(first&&!timer.rest){let task=timer.task&&state.days[timer.date]?.tasks.find(x=>x.id===timer.task);if(task)markPartAlert(timer.date,task);showBrainAlert('شروع پارت مطالعه',task?.title||'تایمر آزاد',false,'start')}}save();updateTimer()}
+function toggleTimer(){if(timer.running){timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));timer.running=false}else{if(timer.left<=0||timer.logged){timer.left=timer.total;timer.startedAt=0;timer.logged=false}let first=!timer.startedAt;if(first){timer.startedAt=Date.now();if(!timer.task||!state.days[timer.date]?.tasks?.some(x=>x.id===timer.task)){timer.task=null;timer.date=selected}}timer.end=Date.now()+timer.left*1000;timer.running=true;timer.date=timer.date||selected;if(first&&!timer.rest){let task=timer.task&&state.days[timer.date]?.tasks.find(x=>x.id===timer.task);if(task)markPartAlert(timer.date,task);showBrainAlert('شروع پارت مطالعه',task?.title||'تایمر آزاد',false,'start')}}save();updateTimer()}
 function resetTimer(force=false){const active=timer.running||timer.left!==timer.total||!!(timer.phoneFree&&state.phonePledge);if(!force&&active&&!confirm(timer.phoneFree&&state.phonePledge?'با بازنشانی، تعهد بدون گوشی هم لغو می‌شود. ادامه؟':'تایمر فعلی بازنشانی شود؟'))return;if(timer.phoneFree){state.phonePledge=null;timer.phoneFree=false}timer.running=false;timer.left=timer.total;timer.startedAt=0;timer.logged=false;save();updateTimer()}
-function finishTimer(){if(timer.logged){showBrainAlert('این پارت قبلاً ثبت شده است','برای ثبت پارت جدید، تایمر را دوباره شروع کن.',false,null);return}if(timer.phoneFree&&state.phonePledge&&!confirm('آیا گوشی در تمام این مدت دور از دسترس بود؟ نتیجهٔ تعهد هم ثبت شود؟'))return;if(timer.running){timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));timer.running=false}if(timer.rest){resetTimer(true);return}const elapsedSeconds=Math.max(0,timer.total-timer.left);if(elapsedSeconds<60){alert('هنوز حداقل یک دقیقه مطالعه ثبت نشده است. برای ادامه، تایمر را شروع کن.');return}const elapsed=Math.max(1,Math.round(elapsedSeconds/60));if(timer.phoneFree&&state.phonePledge){finishPhonePledge(elapsed>=Number(state.phonePledge.targetMinutes),elapsed,true)}if(timer.date&&timer.date!==selected){selected=timer.date;render()}save();quickLogDialog(timer.task,elapsed,timer.startedAt?clockString(new Date(timer.startedAt)):null,true);updateTimer()}
+function finishTimer(){if(timer.logged){showBrainAlert('این پارت قبلاً ثبت شده است','برای ثبت پارت جدید، تایمر را دوباره شروع کن.',false,null);return}if($('#modal')&&!$('#modal').hidden)return;if(timer.phoneFree&&state.phonePledge&&!confirm('آیا گوشی در تمام این مدت دور از دسترس بود؟ نتیجهٔ تعهد هم ثبت شود؟'))return;if(timer.rest){resetTimer(true);return}const remaining=timer.running?Math.max(0,Math.ceil((timer.end-Date.now())/1000)):timer.left;const elapsedSeconds=Math.max(0,timer.total-remaining);if(elapsedSeconds<60){alert('هنوز حداقل یک دقیقه مطالعه ثبت نشده است. تایمر می‌تواند ادامه پیدا کند.');return}timer.left=remaining;timer.running=false;const elapsed=Math.max(1,Math.floor(elapsedSeconds/60));if(timer.phoneFree&&state.phonePledge){finishPhonePledge(elapsed>=Number(state.phonePledge.targetMinutes),elapsed,true)}if(timer.date&&timer.date!==selected){selected=timer.date;render()}save();quickLogDialog(timer.task,elapsed,timer.startedAt?clockString(new Date(timer.startedAt)):null,true);updateTimer()}
 function updateTimer(){if(timer.running){timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));if(timer.left===0){timer.running=false;const phoneWin=!!(timer.phoneFree&&state.phonePledge);save();showBrainAlert('زمان تمام شد',timer.rest?'پایان استراحت':phoneWin?'پارت کامل شد؛ نتیجهٔ دوری از گوشی را تأیید و ثبت کن.': 'پایان تایمر مطالعه',true,'end')}}let el=$('#timerText');if(!el)return;let m=Math.floor(timer.left/60),s=timer.left%60;el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('#timerToggle').textContent=timer.running?'مکث':'شروع';document.querySelectorAll('button[onclick="finishTimer()"]').forEach(b=>b.textContent=timer.rest?'پایان استراحت':'پایان و ثبت');$('#timerBar').style.width=(100*(1-timer.left/timer.total))+'%';let x=timer.task&&state.days[timer.date||selected]?.tasks?.find(x=>x.id===timer.task);$('#timerLabel').textContent=timer.rest?'استراحت':x?x.title:timer.left===0?'زمان تمام شد؛ در صورت مطالعه گزارش را ثبت کن.':'تایمر آزاد'}
 setInterval(updateTimer,250);
 setInterval(updatePhonePledgeClock,1000);
@@ -828,6 +829,7 @@ function expandQuickLog(taskId,resetAfter=false){
  const preset=$('#logTitlePreset');if(preset){const index=activityTitlePresets.findIndex(p=>p.title===draft.title);preset.value=index<0?'':String(index)}
 }
 function saveQuickLog(taskId,resetAfter=false){
+ if($('#modal').hidden||(resetAfter&&timer.logged))return;
  const title=$('#quickLogTitle').value.trim(),minutes=Number($('#quickLogMinutes').value),start=$('#quickLogStart').value;
  if(!title||!Number.isInteger(minutes)||minutes<1||minutes>1440){alert('عنوان و مدت واقعی مطالعه را درست وارد کن.');return}
  const focus=$('#quickLogFocus'),energy=$('#quickLogEnergy'),output=$('#quickLogOutput');
@@ -898,6 +900,7 @@ function updatePhonePledgeClock(){
  if(b)b.textContent=remaining?'حدود '+fmt(remaining)+' تا پایان هدف':'زمان هدف کامل شده؛ نتیجه را ثبت کن.'
 }
 function saveLog(taskId,logId,resetAfter=false){
+ if($('#modal').hidden||(resetAfter&&timer.logged&&!logId))return;
  let n=Number($('#lminutes').value);
  if(!Number.isFinite(n)||n<1||n>1440||!$('#ltitle').value.trim()){alert('عنوان و مدت واقعی معتبر وارد کن.');return}
  let d=day(),l={id:logId||uid(),title:$('#ltitle').value.trim(),minutes:Math.round(n),start:$('#lstart').value||'',level:$('#llevel').value,focus:clampNumber($('#lfocus').value,0,10,5),energy:clampNumber($('#lenergy').value,0,10,5),correct:Math.round(clampNumber($('#lcorrect').value,0,100000,0)),errors:Math.round(clampNumber($('#lerrors').value,0,100000,0)),output:$('#loutput').value,taskId:taskId||d.logs.find(x=>x.id===logId)?.taskId||''};
@@ -1095,7 +1098,7 @@ function calculateScheduleShift(scope,from,delta){
  if(delta%15!==0)return {error:'میزان شیفت باید مضربی از ۱۵ دقیقه باشد؛ از گام‌های ربع‌ساعتی استفاده کن.'};
  const ids=new Set();
  for(const x of list){if(!x||typeof x.id!=='string'||ids.has(x.id))return {error:'شناسهٔ فعالیت‌ها معتبر یا یکتا نیست.'};ids.add(x.id);if(!validClock(x.start)||!validClock(x.end)||duration(x)<=0)return {error:'ساعت شروع یا پایان یکی از فعالیت‌ها معتبر نیست؛ ابتدا آن فعالیت را اصلاح کن.'}}
- const anchor=scheduleAnchor(list),cutoff=scheduleOffset(from,anchor),ordered=sortActivities([...list]);
+ const anchor=scheduleAnchor(list),cutoff=scheduleOffset(from,anchor),ordered=sortActivities(list.map(x=>({...x})),anchor);
  if(scheduleOverlapKeys(ordered).length)return {error:'برنامهٔ فعلی هم‌پوشانی دارد؛ ابتدا هم‌پوشانی‌های موجود را برطرف کن و سپس شیفت بده.'};
  const inside=ordered.find(x=>x.cat!=='sleep'&&scheduleOffset(x.start,anchor)<cutoff&&cutoff<scheduleOffset(x.start,anchor)+duration(x));
  if(inside)return {error:'ساعت مبدأ داخل فعالیت «'+inside.title+'» است. ساعت پایان آن یا شروع فعالیت بعدی را انتخاب کن.'};
