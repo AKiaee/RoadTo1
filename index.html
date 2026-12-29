@@ -659,6 +659,7 @@ function continueLocalMode(){
  cloudReady=false;cloudUser=null;cloudPending=false;cloudConflict=false;
  $('#authGate').hidden=true;$('#signOutBtn').hidden=true;render();saveLabel('حالت محلی فعال؛ اطلاعات در همین مرورگر ذخیره می‌شود.')
 }
+const newTimer=()=>({running:false,end:0,left:3000,total:3000,task:null});
 function restoreTimer(){let x=state._timer;if(!x||!Number.isFinite(x.left)||!Number.isFinite(x.total)||x.total<=0||x.total>86400||!Number.isFinite(x.end))return newTimer();let total=Math.min(86400,Math.max(1,Math.round(x.total))),left=Math.max(0,Math.min(total,Math.round(x.left)));return {...newTimer(),...x,total,left,running:!!x.running,phoneFree:!!x.phoneFree}}
 let selected=today(),page='today',editType='free',timer=restoreTimer(),lastTick=0;let taskFilter='all',showDetails=false,openFolds=new Set(['goals','habits']),reviewRange=7;
 let planMonth=new Date(selected+'T12:00:00');
