@@ -1,0 +1,115 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const html = fs.readFileSync('index.html', 'utf8');
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].map(match => match[2]).filter(source => source.trim());
+assert.ok(scripts.length, 'Expected application JavaScript in index.html');
+const source = scripts.join('\n');
+new vm.Script(source, { filename: 'BrainOS inline JavaScript' });
+
+const staticHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
+const ids = [...staticHtml.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+assert.deepEqual(duplicateIds, [], 'Static HTML must not contain duplicate IDs');
+assert.ok(!html.includes('مرور فلش‌کارت‌ها'), 'The study planner should not suggest flashcards');
+assert.match(source, /window\.supabase&&typeof window\.supabase\.createClient/, 'Supabase must be optional so local mode can start');
+
+const elements = new Map();
+function element(key = '') {
+  if (elements.has(key)) return elements.get(key);
+  const value = {
+    value: '', textContent: '', innerHTML: '', hidden: false, disabled: false,
+    checked: false, isConnected: true, style: {}, dataset: {},
+    classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } },
+    addEventListener() {}, removeEventListener() {}, focus() {}, click() {},
+    append() {}, setAttribute() {}, getAttribute() { return null; },
+    closest() { return null; }
+  };
+  elements.set(key, value);
+  return value;
+}
+const memory = new Map();
+const localStorage = {
+  getItem(key) { return memory.has(key) ? memory.get(key) : null; },
+  setItem(key, value) { memory.set(key, String(value)); },
+  removeItem(key) { memory.delete(key); }
+};
+const document = {
+  querySelector: element,
+  querySelectorAll() { return []; },
+  addEventListener() {},
+  createElement(tag) { return element('created:' + tag + ':' + elements.size); },
+  body: element('body'),
+  documentElement: element('html'),
+  baseURI: 'https://akiaee.github.io/RoadTo1/'
+};
+document.body.append = () => {};
+document.documentElement.style.setProperty = () => {};
+const window = {
+  supabase: null, document, localStorage, location: { href: document.baseURI },
+  addEventListener() {}, removeEventListener() {}, scrollTo() {},
+  matchMedia() { return { matches: false }; }
+};
+const context = {
+  window, document, localStorage, console: { log() {}, warn() {}, error() {} },
+  setInterval() { return 1; }, clearInterval() {}, setTimeout() { return 1; }, clearTimeout() {},
+  requestAnimationFrame() { return 1; }, cancelAnimationFrame() {},
+  confirm() { return true; }, alert() {}, Date, Math, JSON, Intl, Number, String,
+  Object, Array, Map, Set, Promise, RegExp, URL, structuredClone, Blob: class Blob {},
+  navigator: { userAgent: 'Node test' }, performance: { now() { return 0; } }
+};
+window.setTimeout = context.setTimeout;
+window.clearTimeout = context.clearTimeout;
+window.setInterval = context.setInterval;
+window.clearInterval = context.clearInterval;
+vm.createContext(context);
+new vm.Script(source, { filename: 'BrainOS runtime' }).runInContext(context, { timeout: 5000 });
+
+assert.equal(vm.runInContext('validBackup(fresh())', context), true, 'Fresh state must pass backup validation');
+vm.runInContext('timeH=10;timeM=59;stepTime("m",1)', context);
+assert.equal(vm.runInContext('clockValue(timeH,timeM)', context), '11:00', 'Minute step must carry into the hour');
+vm.runInContext('timeH=0;timeM=0;stepTime("m",-1)', context);
+assert.equal(vm.runInContext('clockValue(timeH,timeM)', context), '23:59', 'Minute step must borrow across midnight');
+
+vm.runInContext("selected=today();state.days[selected]={type:'free',tasks:[t('06:00','07:00','study','Block A',''),t('07:00','08:00','study','Block B',''),t('22:00','06:00','sleep','Sleep','')],done:{},logs:[],goals:['','',''],habits:{},target:420};", context);
+const shift = vm.runInContext('calculateScheduleShift("day","07:00",30)', context);
+assert.equal(shift.error, undefined, 'A shift at a task boundary should be valid');
+assert.equal(shift.affected.length, 1, 'Only the suffix should move');
+context.shift = shift;
+const filled = vm.runInContext('fillScheduleGaps(shift.projected,shift.anchor)', context);
+context.filled = filled;
+assert.equal(vm.runInContext('scheduleGaps(filled,shift.anchor).length', context), 0, 'Applying a group shift must leave no unassigned gaps');
+const inside = vm.runInContext('calculateScheduleShift("day","07:30",30)', context);
+assert.match(inside.error, /داخل فعالیت/, 'A shift starting inside a task must be rejected clearly');
+vm.runInContext("state.days[selected].tasks[1].start='06:30';state.days[selected].tasks[1].end='07:30'", context);
+const overlap = vm.runInContext('calculateScheduleShift("day","07:30",30)', context);
+assert.match(overlap.error, /هم‌پوشانی/, 'A group shift must reject a schedule that already overlaps');
+
+vm.runInContext("state.days[selected].tasks[1].start='07:00';state.days[selected].tasks[1].end='08:00'", context);
+vm.runInContext('setD("target",1200)', context);
+assert.equal(vm.runInContext('day().target', context), 900, 'Daily target must be clamped to 900 minutes');
+vm.runInContext('state.target=1200;sanitizeState(state)', context);
+assert.equal(vm.runInContext('state.target', context), 900, 'Stored default target must be sanitized');
+
+for (const [selector, value] of [
+  ['#quickLogTitle', 'Unit test log'], ['#quickLogMinutes', '25'],
+  ['#quickLogStart', '18:00'], ['#quickLogFocus', '7'],
+  ['#quickLogEnergy', '6'], ['#quickLogOutput', 'test output']
+]) element(selector).value = value;
+let resetCalls = 0;
+context.save = () => true;
+context.closeModal = () => {};
+context.render = () => {};
+context.askTimerReset = () => { resetCalls += 1; };
+vm.runInContext('saveQuickLog(null,false)', context);
+assert.equal(resetCalls, 0, 'Manual quick logging must not reset an unrelated running timer');
+vm.runInContext('saveQuickLog(null,true)', context);
+assert.equal(resetCalls, 1, 'A log created from a finished timer may ask to reset it');
+
+context.render = () => {};
+vm.runInContext('continueLocalMode()', context);
+assert.equal(element('#authGate').hidden, true, 'Local mode must dismiss the cloud login gate');
+assert.equal(element('#signOutBtn').hidden, true, 'Local mode must not show a cloud sign-out action');
+
+console.log('BrainOS checks passed: syntax, static IDs, offline mode, time picker, target validation, logging, and group shifts.');
