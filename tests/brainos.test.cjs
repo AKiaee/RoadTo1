@@ -97,6 +97,30 @@ for (const [selector, value] of [
   ['#quickLogStart', '18:00'], ['#quickLogFocus', '7'],
   ['#quickLogEnergy', '6'], ['#quickLogOutput', 'test output']
 ]) element(selector).value = value;
+
+let dismissed=0;const backdrop=element('test-backdrop'),child=element('test-child');
+context.testBackdrop=backdrop;context.testDismiss=()=>{dismissed++};
+vm.runInContext('bindSafeBackdrop(testBackdrop,testDismiss)',context);
+const ev=(target,x,y)=>({target,clientX:x,clientY:y,pointerId:1,isPrimary:true,button:0,detail:1});
+backdrop.onpointerdown(ev(child,5,5));backdrop.onpointerup(ev(backdrop,50,50));backdrop.onclick(ev(backdrop,50,50));
+assert.equal(dismissed,0,'Dragging selection out of the dialog must not close it');
+backdrop.onpointerdown(ev(backdrop,5,5));backdrop.onpointerup(ev(backdrop,50,50));backdrop.onclick(ev(backdrop,50,50));
+assert.equal(dismissed,0,'Moving the pointer on backdrop must not dismiss');
+backdrop.onpointerdown(ev(backdrop,5,5));backdrop.onpointerup(ev(backdrop,5,5));backdrop.onclick(ev(backdrop,5,5));
+assert.equal(dismissed,1,'Intentional backdrop click may close it');
+const plans=[
+ ['07:00','23:00',360,60,{commitments:'09:00-10:01 | A\n10:07-10:45 | B',rest:15,longRest:30}],
+ ['07:00','23:00',360,60,{commitments:'09:01-09:07 | A\n09:13-09:30 | B'}],
+ ['09:00','01:00',480,75,{commitments:'12:00-16:00 | A',energy:'evening'}],
+ ['08:00','00:00',300,60,{}]
+];
+for(const p of plans){context.planArgs=p;const result=vm.runInContext('buildAuto(...planArgs)',context);assert.equal(result.error,undefined,'Planner builds valid plan: '+p[0]+' '+p[1]);context.result=result;assert.equal(vm.runInContext('scheduleOverlapKeys(result.tasks).length',context),0,'Planner produces no overlaps');assert.equal(vm.runInContext('scheduleGaps(result.tasks).length',context),0,'Planner fills all awake gaps')}
+vm.runInContext('page="focus";state.days[selected].done={};',context);
+const taskIds=vm.runInContext('day().tasks.map(x=>x.id)',context);context.taskId=taskIds[0];
+vm.runInContext('toggleTask(taskId,true)',context);assert.equal(vm.runInContext('day().done[taskId]',context),true,'Completion marks only requested task');
+assert.equal(vm.runInContext('Object.keys(day().done).length',context),1,'No unrelated task marked');
+vm.runInContext('toggleTask(taskId,false)',context);assert.equal(vm.runInContext('Object.keys(day().done).length',context),0,'Unchecking removes completion');
+
 let resetCalls = 0;
 context.save = () => true;
 context.closeModal = () => {};
