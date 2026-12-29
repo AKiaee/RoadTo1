@@ -1,0 +1,64 @@
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const http = require('node:http');
+const fs = require('node:fs');
+const html = fs.readFileSync('index.html');
+const server = http.createServer((req,res)=>{
+ if(req.url==='/favicon.svg'){res.writeHead(200,{'Content-Type':'image/svg+xml'});return res.end(fs.readFileSync('favicon.svg'))}
+ res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html)
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const url='http://127.0.0.1:'+server.address().port+'/';
+ const browser=await chromium.launch({headless:true});
+ try {
+  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+   const context=await browser.newContext({viewport});
+   await context.route('**/*',route=>route.request().url().startsWith(url)?route.continue():route.abort());
+   const page=await context.newPage(),errors=[];
+   page.on('pageerror',error=>errors.push(String(error)));
+   page.on('dialog',dialog=>dialog.accept());
+   await page.goto(url);
+   if(await page.locator('#authGate').isVisible())await page.locator('#authGate button[onclick="continueLocalMode()"]').click();
+   await page.evaluate(()=>go('today'));
+   await page.locator('#todayTaskList [data-task-id]').first().waitFor();
+   const check=page.locator('#todayTaskList [data-task-id]').first().locator('input[type=checkbox]');
+   const oldNode=await check.elementHandle(),initial=await check.isChecked();
+   await check.setChecked(!initial);
+   assert.equal(await check.isChecked(),!initial);
+   assert.equal(await oldNode.evaluate(node=>node.isConnected),true,'Task checkbox must survive completion update');
+   await check.setChecked(initial);
+   await page.evaluate(()=>quickLogDialog());
+   await page.locator('#quickLogTitle').fill('Browser regression');
+   await page.locator('#quickLogMinutes').fill('37');
+   if(viewport.width>800){
+    const box=await page.locator('#quickLogTitle').boundingBox();
+    await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+    await page.mouse.down();await page.mouse.move(5,5,{steps:10});await page.mouse.up();
+    assert.equal(await page.locator('#modal').isVisible(),true,'Dragging out of a field must preserve dialog');
+   }
+   await page.locator('#quickLogStartBtn').click();
+   await page.locator('#timeOverlay').waitFor();
+   await page.evaluate(()=>{timeH=18;timeM=15;paintTime()});
+   await page.locator('#timeOverlay button.primary').click();
+   assert.equal(await page.locator('#quickLogStart').inputValue(),'18:15');
+   assert.equal(await page.locator('#modal').isVisible(),true);
+   await page.locator('#dialog button').filter({hasText:'ثبت با جزئیات کامل'}).click();
+   assert.equal(await page.locator('#ltitle').inputValue(),'Browser regression');
+   assert.equal(await page.locator('#lminutes').inputValue(),'37');
+   assert.equal(await page.locator('#lstart').inputValue(),'18:15');
+   await page.locator('#dialog button.primary').click();
+   assert.equal(await page.evaluate(()=>day().logs.some(l=>l.title==='Browser regression'&&l.minutes===37)),true);
+   for(const name of ['plan','auto','focus','protocol','review','settings','today']){
+    await page.evaluate(p=>go(p),name);
+    assert.ok((await page.locator('#main').innerText()).trim().length>20,'Page '+name+' renders');
+   }
+   await page.reload();
+   if(await page.locator('#authGate').isVisible())await page.locator('#authGate button[onclick="continueLocalMode()"]').click();
+   assert.equal(await page.evaluate(()=>day().logs.some(l=>l.title==='Browser regression'&&l.minutes===37)),true,'Log persists across reload');
+   assert.deepEqual(errors,[],'No uncaught JavaScript errors at '+viewport.width+'px');
+   await context.close();
+   console.log('Browser smoke tests passed at '+viewport.width+'x'+viewport.height);
+  }
+ }finally{await browser.close();server.close()}
+})().catch(err=>{console.error(err);server.close();process.exitCode=1});
