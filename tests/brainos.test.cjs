@@ -14,6 +14,9 @@ const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== i
 assert.deepEqual(duplicateIds, [], 'Static HTML must not contain duplicate IDs');
 assert.ok(!html.includes('مرور فلش‌کارت‌ها'), 'The study planner should not suggest flashcards');
 assert.match(source, /window\.supabase&&typeof window\.supabase\.createClient/, 'Supabase must be optional so local mode can start');
+assert.match(source, /cloud\.auth\.verifyOtp\(\{email,token,type:'email'\}\)/, 'Signup confirmation must verify the email OTP');
+assert.match(staticHtml, /id="authOtpPanel"/, 'Signup UI must contain a hidden OTP panel');
+assert.match(staticHtml, /autocomplete="one-time-code"/, 'OTP input must support one-time-code autofill');
 
 const elements = new Map();
 function element(key = '') {
