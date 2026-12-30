@@ -104,13 +104,21 @@ for (const [selector, value] of [
 let dismissed=0;const backdrop=element('test-backdrop'),child=element('test-child');
 context.testBackdrop=backdrop;context.testDismiss=()=>{dismissed++};
 vm.runInContext('bindSafeBackdrop(testBackdrop,testDismiss)',context);
-const ev=(target,x,y)=>({target,clientX:x,clientY:y,pointerId:1,isPrimary:true,button:0,detail:1});
-backdrop.onpointerdown(ev(child,5,5));backdrop.onpointerup(ev(backdrop,50,50));backdrop.onclick(ev(backdrop,50,50));
-assert.equal(dismissed,0,'Dragging selection out of the dialog must not close it');
-backdrop.onpointerdown(ev(backdrop,5,5));backdrop.onpointerup(ev(backdrop,50,50));backdrop.onclick(ev(backdrop,50,50));
-assert.equal(dismissed,0,'Moving the pointer on backdrop must not dismiss');
-backdrop.onpointerdown(ev(backdrop,5,5));backdrop.onpointerup(ev(backdrop,5,5));backdrop.onclick(ev(backdrop,5,5));
-assert.equal(dismissed,1,'Intentional backdrop click may close it');
+// Backdrop dismissal is intentionally disabled: explicit close controls only.
+assert.equal(backdrop.onpointerdown,null,'Backdrop pointer down must not dismiss');
+assert.equal(backdrop.onpointerup,null,'Backdrop pointer up must not dismiss');
+assert.equal(backdrop.onpointercancel,null,'Backdrop pointer cancel must not dismiss');
+assert.equal(backdrop.onclick,null,'Backdrop click must not dismiss');
+assert.equal(dismissed,0,'Backdrop does not dismiss the dialog');
+// Private coaching must never render in local mode or across accounts.
+vm.runInContext("coachingCards=[{group:'test',title:'Private test card',action:'<img src=x onerror=alert(1)>'}];coachingAccount='owner';cloudUser={id:'other'};cloudReady=true",context);
+assert.equal(vm.runInContext('renderPrivateCoach()',context),'','Other accounts must not see cards');
+vm.runInContext("cloudUser={id:'owner'}",context);
+const privateHtml=vm.runInContext('renderPrivateCoach()',context);
+assert.ok(privateHtml.includes('Private test card'),'Owner can see coaching cards');
+assert.ok(!privateHtml.includes('<img src=x onerror=alert(1)>'),'Coaching content must be escaped');
+vm.runInContext("cloudReady=false;cloudUser=null;coachingAccount=null;coachingCards=[]",context);
+assert.equal(vm.runInContext('renderPrivateCoach()',context),'','Local mode must not show private coaching');
 const plans=[
  ['07:00','23:00',360,60,{commitments:'09:00-10:01 | A\n10:07-10:45 | B',rest:15,longRest:30}],
  ['07:00','23:00',360,60,{commitments:'09:01-09:07 | A\n09:13-09:30 | B'}],
