@@ -43,6 +43,11 @@ body:not([data-theme="dark"]) input,body:not([data-theme="dark"]) select,body:no
 .auth-card{width:min(460px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
 .auth-card h2{margin:0 0 6px}.auth-card .auth-mark{width:54px;height:54px;border-radius:16px;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-size:25px;font-weight:900;margin-bottom:16px}
 .auth-card .auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.auth-card .auth-message{min-height:24px;margin-top:12px;color:var(--gold);font-size:12px;overflow-wrap:anywhere}
+.auth-card .auth-otp-panel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.auth-card .auth-otp-panel label{display:block;font-weight:700;margin-bottom:5px}
+.auth-card .auth-otp-panel p{font-size:12px;color:var(--muted);margin:0 0 10px;overflow-wrap:anywhere}
+.auth-card .auth-otp-panel input{text-align:center;letter-spacing:.45em;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr}
+.auth-card .auth-otp-panel button{width:100%;margin-top:10px}
 .auth-card .auth-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 @media(max-width:480px){.auth-card{padding:20px}.auth-card .auth-actions{grid-template-columns:1fr}}
 
@@ -488,7 +493,7 @@ body[data-theme="desert"] input,body[data-theme="desert"] select,body[data-theme
   <p class="muted" style="margin:8px 0 20px">برای همگام‌سازی اطلاعات بین گوشی و لپ‌تاپ وارد حساب شخصی خودت شو.</p>
   <div class="field"><label for="authEmail">ایمیل حساب</label><input id="authEmail" name="brainos-account-email" type="email" placeholder="name@example.com" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="email" required dir="ltr"><div class="auth-email-tools"><span>برای حساب جدید، ایمیل دلخواهت را وارد کن.</span><button type="button" class="small" id="authNewEmail" onclick="clearAuthEmail()">ایمیل دیگری وارد کن</button></div></div>
   <div class="field"><label for="authPassword">رمز عبور</label><input id="authPassword" type="password" minlength="10" autocomplete="current-password" placeholder="حداقل ۱۰ کاراکتر" dir="ltr"></div>
-  <div class="auth-actions"><button class="primary" id="authLogin" onclick="authAction('login')">ورود</button><button id="authSignup" onclick="authAction('signup')">ساخت حساب</button></div>
+  <div class="auth-actions" id="authActions"><button class="primary" id="authLogin" onclick="authAction('login')">ورود</button><button id="authSignup" onclick="authAction('signup')">ساخت حساب</button></div><div id="authOtpPanel" class="auth-otp-panel" hidden><label for="authOtpCode">کد تأیید ایمیل</label><p id="authOtpHint">کد شش‌رقمی ارسال‌شده به ایمیلت را وارد کن.</p><input id="authOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" dir="ltr" aria-label="کد شش‌رقمی تأیید ایمیل"><button type="button" class="primary" id="authVerifyOtp" onclick="verifyBrainSignupOtp()">تأیید کد و ورود</button></div>
   <div id="authMessage" class="auth-message" role="status"></div><button type="button" id="authResend" class="small" style="width:100%;margin-top:8px" onclick="resendBrainConfirmation()">ارسال مجدد ایمیل تأیید</button>
   <div class="auth-foot">هر حساب فضای مطالعهٔ مستقل دارد. برای ساخت حساب، ایمیل خودت را وارد کن و روی «ساخت حساب» بزن. رمز عبور را فقط در همین صفحه وارد کن.</div><div style="margin-top:12px"><button type="button" class="small" style="width:100%" id="authLocal" onclick="continueLocalMode()">ادامه بدون همگام‌سازی · حالت محلی</button></div>
  </div>
@@ -554,9 +559,9 @@ function useAccountStorage(user){
  }catch(e){console.error('BrainOS legacy migration:',e)}
  state=readAccountState();timer=restoreTimer();autoDraft=null;autoInput=null;const notices=$('#brainNotices');if(notices)notices.replaceChildren();const previousAlert=$('#brainAlert');if(previousAlert)previousAlert.hidden=true;
 }
-function setAuthBusy(b){authBusy=b;for(const id of ['authLogin','authSignup','authLocal','authEmail','authPassword','authResend','authNewEmail']){const el=$('#'+id);if(el)el.disabled=b}}
+function setAuthBusy(b){authBusy=b;for(const id of ['authLogin','authSignup','authLocal','authEmail','authPassword','authResend','authNewEmail','authOtpCode','authVerifyOtp']){const el=$('#'+id);if(el)el.disabled=b}const panel=$('#authOtpPanel');if(!b&&panel&&!panel.hidden)$('#authOtpCode')?.focus()}
 function setAuthMessage(message='',kind='info'){const el=$('#authMessage');el.textContent=message;el.dataset.kind=kind;el.setAttribute('role',kind==='error'?'alert':'status')}
-function friendlyAuthError(e){const c=e?.code||'',m=String(e?.message||'').toLowerCase();if(c==='invalid_credentials'||m.includes('invalid login'))return 'ایمیل یا رمز عبور درست نیست. اطلاعات ورود را دوباره بررسی کن.';if(c==='email_not_confirmed'||m.includes('email not confirmed'))return 'ابتدا ایمیل تأیید حساب را باز کن. پوشهٔ Spam را هم بررسی کن.';if(c==='over_email_send_rate_limit'||c==='over_request_rate_limit'||e?.status===429)return 'تعداد درخواست‌ها زیاد است. کمی بعد دوباره امتحان کن.';if(c==='signup_disabled')return 'ثبت‌نام در سرویس حساب‌ها غیرفعال است.';if(c==='email_address_not_authorized'||m.includes('not authorized'))return 'ایمیل واردشده قابل ثبت‌نام است، اما سرویس ایمیل پیش‌فرض Supabase فقط به اعضای تیم ایمیل می‌فرستد. برای ساخت حساب عمومی باید SMTP اختصاصی فعال شود.';if(m.includes('smtp')||c==='unexpected_failure')return 'ارسال ایمیل تأیید ممکن نشد. تنظیمات سرویس ایمیل باید بررسی شود.';if(c==='user_already_exists'||m.includes('already registered'))return 'این ایمیل قبلاً ثبت شده است. از گزینهٔ ورود استفاده کن.';if(c==='weak_password')return 'رمز عبور قوی‌تری انتخاب کن.';if(m.includes('fetch')||m.includes('network')||m.includes('timeout'))return 'ارتباط با سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.';return 'عملیات کامل نشد. دوباره تلاش کن یا از حالت محلی استفاده کن.'}
+function friendlyAuthError(e){const c=e?.code||'',m=String(e?.message||'').toLowerCase();if(c==='invalid_credentials'||m.includes('invalid login'))return 'ایمیل یا رمز عبور درست نیست. اطلاعات ورود را دوباره بررسی کن.';if(c==='email_not_confirmed'||m.includes('email not confirmed'))return 'ابتدا ایمیل تأیید حساب را باز کن یا کد شش‌رقمی را در همین صفحه وارد کن.';if(c==='otp_expired'||m.includes('otp expired')||m.includes('token has expired'))return 'کد تأیید منقضی شده است. کد تازه را با دکمهٔ ارسال مجدد بگیر.';if(c==='invalid_otp'||c==='bad_code'||m.includes('invalid otp')||m.includes('invalid token'))return 'کد واردشده درست نیست. ارقام ایمیل را دوباره بررسی کن.';if(c==='over_email_send_rate_limit'||c==='over_request_rate_limit'||e?.status===429)return 'تعداد درخواست‌ها زیاد است. کمی بعد دوباره امتحان کن.';if(c==='signup_disabled')return 'ثبت‌نام در سرویس حساب‌ها غیرفعال است.';if(c==='email_address_not_authorized'||m.includes('not authorized'))return 'ایمیل واردشده قابل ثبت‌نام است، اما سرویس ایمیل پیش‌فرض Supabase فقط به اعضای تیم ایمیل می‌فرستد. برای ساخت حساب عمومی باید SMTP اختصاصی فعال شود.';if(m.includes('smtp')||c==='unexpected_failure')return 'ارسال ایمیل تأیید ممکن نشد. تنظیمات سرویس ایمیل باید بررسی شود.';if(c==='user_already_exists'||m.includes('already registered'))return 'این ایمیل قبلاً ثبت شده است. از گزینهٔ ورود استفاده کن.';if(c==='weak_password')return 'رمز عبور قوی‌تری انتخاب کن.';if(m.includes('fetch')||m.includes('network')||m.includes('timeout'))return 'ارتباط با سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.';return 'عملیات کامل نشد. دوباره تلاش کن یا از حالت محلی استفاده کن.'}
 const SUPABASE_URL='https://adbhdnstsslgygfocwxf.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_TKJabeJoKxGTRE4d_TEfTA_Q8E-v8nf';
 const cloud=window.supabase&&typeof window.supabase.createClient==='function'?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
@@ -606,7 +611,9 @@ function recoveryPanel(){
  return '<div class="panel"><div class="sectionhead"><div><h2>نسخهٔ بازیابی محلی</h2><small>یک نسخهٔ احتیاطی از تغییراتی که هنوز با فضای ابری تطبیق داده نشده‌اند.</small></div><span class="tag">محفوظ در این مرورگر</span></div><p class="muted">علت: '+esc(r.reason||'خطای همگام‌سازی')+' · زمان: '+esc(r.savedAt||'نامشخص')+'</p><div class="row" style="margin-top:12px"><button class="primary" onclick="exportRecovery()">دریافت نسخهٔ بازیابی</button><button class="small danger" onclick="clearRecoveryBackup()">حذف نسخهٔ بازیابی</button></div></div>'
 }
 function exportRecovery(){try{const r=JSON.parse(localStorage.getItem(recoveryKey)||'null');const s=sanitizeState(r&&r.state);if(!validBackup(s))throw new Error('نسخهٔ بازیابی معتبر نیست.');downloadFile('BrainOS-recovery-'+today()+'.json',JSON.stringify(s,null,2),'application/json')}catch(e){brainFeedback(e.message||'نسخهٔ بازیابی قابل خواندن نیست.');}}
-function clearAuthEmail(){if(authBusy)return;const email=$('#authEmail'),password=$('#authPassword');if(email)email.value='';if(password)password.value='';setAuthMessage('ایمیل جدید را وارد کن؛ سپس «ساخت حساب» را بزن.','info');email?.focus()}
+function showAuthOtp(email){const panel=$('#authOtpPanel'),actions=$('#authActions'),input=$('#authEmail'),hint=$('#authOtpHint'),code=$('#authOtpCode');if(!panel||!actions)return;panel.hidden=false;actions.hidden=true;if(input)input.readOnly=true;if(hint)hint.textContent='کد شش‌رقمی ارسال‌شده به '+email+' را وارد کن. اگر ایمیل به‌جای کد لینک تأیید دارد، روی همان لینک بزن.';if(code)code.value=''}
+function hideAuthOtp(){const panel=$('#authOtpPanel'),actions=$('#authActions'),input=$('#authEmail'),code=$('#authOtpCode');if(panel)panel.hidden=true;if(actions)actions.hidden=false;if(input)input.readOnly=false;if(code)code.value=''}
+function clearAuthEmail(){if(authBusy)return;const email=$('#authEmail'),password=$('#authPassword');hideAuthOtp();if(email)email.value='';if(password)password.value='';setAuthMessage('ایمیل جدید را وارد کن؛ سپس «ساخت حساب» را بزن.','info');email?.focus()}
 function openCloudLogin(){if(!cloud){brainFeedback('کتابخانهٔ اتصال ابری در دسترس نیست؛ فعلاً از حالت محلی استفاده کن.');return}setAuthMessage();$('#authGate').hidden=false;$('#authEmail').focus()}
 function cloudStatusPanel(){return cloudReady?'<div class="panel"><div class="sectionhead"><div><h2>حساب ابری</h2><small dir="ltr">'+esc(cloudUser?.email||'')+'</small></div><span class="tag">متصل</span></div><button style="margin-top:10px" onclick="authSignOut()">خروج / ورود با حساب دیگر</button></div>':'<div class="panel"><div class="sectionhead"><div><h2>همگام‌سازی ابری</h2><small>در حال حاضر اطلاعات فقط در همین مرورگر ذخیره می‌شوند.</small></div><span class="tag">حالت محلی</span></div><button class="primary" style="margin-top:10px" onclick="openCloudLogin()">اتصال به حساب و همگام‌سازی</button></div>'}
 async function clearRecoveryBackup(){if(!await brainConfirm('نسخهٔ بازیابی محلی حذف شود؟ ابتدا مطمئن شو فایل آن را دریافت کرده‌ای.'))return;try{localStorage.removeItem(recoveryKey)}catch{}render()}
@@ -697,9 +704,25 @@ async function authAction(mode){
   const result=mode==='signup'?await cloud.auth.signUp({email,password,options:{emailRedirectTo:'https://akiaee.github.io/RoadTo1/'}}):await cloud.auth.signInWithPassword({email,password});
   if(result.error)throw result.error;
   $('#authPassword').value='';
-  if(result.data.session)await finishCloudLogin(result.data.user||result.data.session.user);
-  else setAuthMessage('اگر ثبت‌نام امکان‌پذیر باشد، لینک تأیید به ایمیل ارسال می‌شود. صندوق ورودی و Spam را بررسی کن؛ اگر حساب داری، وارد شو.','success');
+  if(result.data.session){hideAuthOtp();await finishCloudLogin(result.data.user||result.data.session.user)}
+  else if(mode==='signup'){showAuthOtp(email);setAuthMessage('درخواست ثبت‌نام پذیرفته شد. کد شش‌رقمی را از ایمیل بردار و در کادر بالا وارد کن. پوشهٔ Spam را هم بررسی کن.','success')}
+  else setAuthMessage('ورود انجام نشد؛ اگر حساب تازه ساخته‌ای، ابتدا ایمیل را تأیید کن.','info');
  }catch(e){const message=friendlyAuthError(e);setAuthMessage(message,'error');brainDialog(mode==='signup'?'ثبت‌نام ناموفق':'ورود ناموفق',message,'error');console.error('BrainOS authentication:',e?.code||e?.message)}
+ finally{setAuthBusy(false)}
+}
+async function verifyBrainSignupOtp(){
+ if(authBusy||!cloud)return;
+ const email=$('#authEmail').value.trim().toLowerCase(),token=$('#authOtpCode').value.trim();
+ if(!email||!$('#authEmail').validity.valid){setAuthMessage('ایمیل حساب معتبر نیست.','error');return}
+ if(!/^\d{6}$/.test(token)){setAuthMessage('کد تأیید باید دقیقاً ۶ رقم باشد.','error');$('#authOtpCode').focus();return}
+ setAuthBusy(true);setAuthMessage('در حال بررسی کد تأیید…','loading');
+ try{
+  const {data,error}=await cloud.auth.verifyOtp({email,token,type:'email'});
+  if(error)throw error;
+  const user=data?.user||data?.session?.user;
+  if(!data?.session||!user)throw new Error('Verification succeeded without an active session');
+  $('#authPassword').value='';hideAuthOtp();await finishCloudLogin(user);
+ }catch(e){const message=friendlyAuthError(e);setAuthMessage(message,'error');console.error('BrainOS email verification:',e?.code||e?.message)}
  finally{setAuthBusy(false)}
 }
 async function resendBrainConfirmation(){
@@ -707,7 +730,7 @@ async function resendBrainConfirmation(){
  const input=$('#authEmail'),email=input.value.trim().toLowerCase();
  if(!email||!input.validity.valid){setAuthMessage('ایمیل معتبر وارد کن.','error');input.focus();return}
  setAuthBusy(true);setAuthMessage('در حال ارسال درخواست…','loading');
- try{const {error}=await cloud.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://akiaee.github.io/RoadTo1/'}});if(error)throw error;setAuthMessage('درخواست ارسال مجدد ثبت شد. در صورت وجود حساب تأییدنشده، صندوق ایمیل و Spam را بررسی کن.','success')}
+ try{const {error}=await cloud.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://akiaee.github.io/RoadTo1/'}});if(error)throw error;showAuthOtp(email);setAuthMessage('کد تأیید دوباره ارسال شد. کد جدید را وارد کن؛ پوشهٔ Spam را هم بررسی کن.','success')}
  catch(e){const message=friendlyAuthError(e);setAuthMessage(message,'error');brainDialog('ارسال ایمیل ناموفق',message,'error')}
  finally{setAuthBusy(false)}
 }
@@ -1460,5 +1483,5 @@ protocols.push(
 ['15','منابع و حدود کاربرد','پژوهش‌ها پشتوانهٔ کلی‌اند؛ اعداد و پروتکل‌های اجرایی پیشنهادی‌اند',[['یادگیری','<span class="guide-source"><a target="_blank" rel="noopener" href="https://doi.org/10.1177/1529100612453266">Dunlosky و همکاران (۲۰۱۳)</a>؛ <a target="_blank" rel="noopener" href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full">فراتحلیل تکنیک‌های یادگیری (۲۰۲۱)</a></span>؛ بازیابی و تمرین توزیع‌شده پشتوانهٔ قوی دارند.'],['استراحت','<span class="guide-source"><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/36044424/">Albulescu و همکاران (۲۰۲۲)</a></span>؛ کاهش خستگی و افزایش سرزندگی، بدون اثر قطعی کلی بر عملکرد.'],['خواب','<span class="guide-source"><a target="_blank" rel="noopener" href="https://www.cdc.gov/sleep/about/">راهنمای خواب CDC</a></span>؛ نیاز خواب به سن وابسته است.'],['الگوی عملیاتی','جزوهٔ مهندسی سوخت و سیستم‌عامل مغز المپیادی و گفت‌وگوهای قبلی؛ نمونهٔ ساختار راهنما، نه تأیید همهٔ ادعاهای علمی آن.'],['توجه','این راهنما جایگزین ارزیابی پزشکی نیست. خستگی مداوم، سرگیجه یا مشکلات خواب را با متخصص بررسی کن.']]]
 );
 
-$('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});if($('#mobileNav'))$('#mobileNav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});$('#themeBtn').onclick=cycleTheme;bindSafeBackdrop($('#modal'),closeModal);document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();toggleMobileMore(false)}});document.addEventListener('click',e=>{if(!e.target.closest('#mobileMorePanel')&&!e.target.closest('#mobileMoreBtn'))toggleMobileMore(false)});$('#authPassword').addEventListener('keydown',e=>{if(e.key==='Enter')authAction('login')});if(cloud)cloud.auth.onAuthStateChange((event,session)=>{if(authBusy)return;if(cloudUser&&(event==='SIGNED_OUT'||(session&&session.user.id!==cloudUser.id))){$('#authGate').hidden=false;cloudReady=false;setTimeout(()=>location.reload(),0)}});initCloudApp();
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});if($('#mobileNav'))$('#mobileNav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});$('#themeBtn').onclick=cycleTheme;bindSafeBackdrop($('#modal'),closeModal);document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();toggleMobileMore(false)}});document.addEventListener('click',e=>{if(!e.target.closest('#mobileMorePanel')&&!e.target.closest('#mobileMoreBtn'))toggleMobileMore(false)});$('#authPassword').addEventListener('keydown',e=>{if(e.key==='Enter')authAction('login')});$('#authOtpCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,6)});$('#authOtpCode').addEventListener('keydown',e=>{if(e.key==='Enter')verifyBrainSignupOtp()});if(cloud)cloud.auth.onAuthStateChange((event,session)=>{if(authBusy)return;if(cloudUser&&(event==='SIGNED_OUT'||(session&&session.user.id!==cloudUser.id))){$('#authGate').hidden=false;cloudReady=false;setTimeout(()=>location.reload(),0)}});initCloudApp();
 </script></body></html>
