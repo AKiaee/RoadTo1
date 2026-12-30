@@ -19,6 +19,15 @@ const server = http.createServer((req,res)=>{
    page.on('pageerror',error=>errors.push(String(error)));
    page.on('dialog',dialog=>{errors.push('Unexpected native dialog: '+dialog.type());dialog.dismiss()});
    await page.goto(url);
+   const authEmail=page.locator('#authEmail');
+   assert.equal(await authEmail.getAttribute('readonly'),null,'Account email must be editable');
+   assert.equal(await authEmail.getAttribute('autocomplete'),'off','Browser should not autofill the previous email by default');
+   assert.equal(await authEmail.getAttribute('name'),'brainos-account-email');
+   await authEmail.fill('old@example.com');
+   await page.locator('#authNewEmail').click();
+   assert.equal(await authEmail.inputValue(),'','Use another email clears the saved value');
+   await authEmail.fill('new@example.com');
+   assert.equal(await authEmail.inputValue(),'new@example.com','A different email can be entered');
    if(await page.locator('#authGate').isVisible())await page.locator('#authGate button[onclick="continueLocalMode()"]').click();
    await page.evaluate(()=>go('today'));
    await page.evaluate(()=>{brainFeedback('نام الگو را وارد کن.')});
