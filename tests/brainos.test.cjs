@@ -23,7 +23,7 @@ function element(key = '') {
     checked: false, isConnected: true, style: {}, dataset: {},
     classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } },
     addEventListener() {}, removeEventListener() {}, focus() {}, click() {},
-    append() {}, setAttribute() {}, getAttribute() { return null; },
+    append() {}, replaceChildren() {}, setAttribute() {}, getAttribute() { return null; },
     closest() { return null; }
   };
   elements.set(key, value);
@@ -136,4 +136,16 @@ vm.runInContext('continueLocalMode()', context);
 assert.equal(element('#authGate').hidden, true, 'Local mode must dismiss the cloud login gate');
 assert.equal(element('#signOutBtn').hidden, true, 'Local mode must not show a cloud sign-out action');
 
+
+assert.equal(vm.runInContext("friendlyAuthError({code:'invalid_credentials'}).includes('درست نیست')",context),true,'Authentication errors are localized');
+vm.runInContext("useAccountStorage({id:'test-account-a'});state.target=321;localStorage.setItem(storageKey,JSON.stringify(state));localStorage.setItem(recoveryKey,'account-a-recovery')",context);
+vm.runInContext("useAccountStorage({id:'test-account-b'})",context);
+assert.equal(vm.runInContext('state.target',context),420,'New accounts begin with a fresh state');
+assert.equal(vm.runInContext('localStorage.getItem(recoveryKey)',context),null,'Recovery snapshot is account-specific');
+vm.runInContext("useAccountStorage({id:'test-account-a'})",context);
+assert.equal(vm.runInContext('state.target',context),321,'Returning account retains its own local state');
+assert.equal(vm.runInContext('localStorage.getItem(recoveryKey)',context),'account-a-recovery','Returning account retains its own recovery');
+vm.runInContext('useAccountStorage(null)',context);
+assert.equal(vm.runInContext("storageKey.endsWith('-guest')",context),true,'Guest mode is separate from signed-in accounts');
+assert.doesNotMatch(source,/\balert\(/,'Native error alerts should be replaced with themed feedback');
 console.log('BrainOS checks passed: syntax, static IDs, offline mode, time picker, target validation, logging, and group shifts.');
