@@ -514,15 +514,16 @@ const exam=()=>[t('07:00','07:30','meal','بیداری و صبحانه','غذا�
 const fresh=()=>({version:1,templates:{free:free(),school:school(),exam:exam()},names:{free:'روز آزاد',school:'روز مدرسه / کلاس',exam:'روز آزمون'},days:{},defaultType:'free',target:420,theme:'light',week:['free','school','school','school','school','school','free']});
 const legacyStorageKey='olympiad-brain-os-v1';
 let storageKey=legacyStorageKey+'-guest',recoveryKey=storageKey+'-recovery',authBusy=false;
+let autoDraft=null,autoInput=null;
 function readAccountState(){try{const raw=localStorage.getItem(storageKey);const v=raw?sanitizeState(JSON.parse(raw)):null;return validBackup(v)?v:fresh()}catch{return fresh()}}
 function useAccountStorage(user){
  storageKey=legacyStorageKey+(user?'-user-'+user.id:'-guest');recoveryKey=storageKey+'-recovery';
  if(user?.id==='5ebfcc04-df83-4521-95fd-c0d3170272e0')try{
   for(const suffix of ['', '-recovery','-invalid-backup']){const raw=localStorage.getItem(legacyStorageKey+suffix);if(raw!==null&&localStorage.getItem(storageKey+suffix)===null)localStorage.setItem(storageKey+suffix,raw)}
  }catch(e){console.error('BrainOS legacy migration:',e)}
- state=readAccountState();timer=restoreTimer();
+ state=readAccountState();timer=restoreTimer();autoDraft=null;autoInput=null;const notices=$('#brainNotices');if(notices)notices.replaceChildren();const previousAlert=$('#brainAlert');if(previousAlert)previousAlert.hidden=true;
 }
-function setAuthBusy(b){authBusy=b;for(const id of ['authLogin','authSignup','authLocal','authEmail','authPassword']){const el=document.getElementById(id);if(el)el.disabled=b}}
+function setAuthBusy(b){authBusy=b;for(const id of ['authLogin','authSignup','authLocal','authEmail','authPassword']){const el=$('#'+id);if(el)el.disabled=b}}
 function setAuthMessage(message='',kind='info'){const el=$('#authMessage');el.textContent=message;el.dataset.kind=kind;el.setAttribute('role',kind==='error'?'alert':'status')}
 function friendlyAuthError(e){const c=e?.code||'',m=String(e?.message||'').toLowerCase();if(c==='invalid_credentials'||m.includes('invalid login'))return 'ایمیل یا رمز عبور درست نیست. اطلاعات ورود را دوباره بررسی کن.';if(c==='email_not_confirmed'||m.includes('email not confirmed'))return 'ابتدا ایمیل تأیید حساب را باز کن. پوشهٔ Spam را هم بررسی کن.';if(c==='over_email_send_rate_limit'||c==='over_request_rate_limit'||e?.status===429)return 'تعداد درخواست‌ها زیاد است. کمی بعد دوباره امتحان کن.';if(c==='signup_disabled')return 'ثبت‌نام در سرویس حساب‌ها غیرفعال است.';if(c==='email_address_not_authorized'||m.includes('not authorized')||m.includes('smtp')||c==='unexpected_failure')return 'ارسال ایمیل تأیید ممکن نشد. تنظیمات سرویس ایمیل باید بررسی شود.';if(c==='user_already_exists'||m.includes('already registered'))return 'این ایمیل قبلاً ثبت شده است. از گزینهٔ ورود استفاده کن.';if(c==='weak_password')return 'رمز عبور قوی‌تری انتخاب کن.';if(m.includes('fetch')||m.includes('network')||m.includes('timeout'))return 'ارتباط با سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.';return 'عملیات کامل نشد. دوباره تلاش کن یا از حالت محلی استفاده کن.'}
 const SUPABASE_URL='https://adbhdnstsslgygfocwxf.supabase.co';
@@ -671,7 +672,8 @@ async function authAction(mode){
 }
 async function leaveAccount(localMode){
  if(authBusy)return;
- setAuthBusy(true);
+ const wasHidden=$('#authGate').hidden;$('#authGate').hidden=false;
+ setAuthBusy(true);setAuthMessage('در حال خروج…','loading');
  try{
   if(cloudWriting)await cloudQueue;
   if(cloudReady&&(cloudPending||cloudSaveTimer)){const ok=await flushCloud();if(!ok)storeRecoverySnapshot('signout-unsynced')}
@@ -683,12 +685,12 @@ async function leaveAccount(localMode){
   if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null}
   if(cloudRetryTimer){clearTimeout(cloudRetryTimer);cloudRetryTimer=null}
   if(cloudChannel){await cloud.removeChannel(cloudChannel);cloudChannel=null}
-  useAccountStorage(null);selected=today();page='today';editType='free';autoDraft=null;
+  useAccountStorage(null);selected=today();page='today';editType='free';
   $('#signOutBtn').hidden=true;$('#authPassword').value='';$('#authEmail').value='';
   $('#authGate').hidden=localMode;render();
   if(localMode)saveLabel('حالت محلی فعال؛ اطلاعات مهمان مستقل از حساب‌ها است.');
   else setAuthMessage('از حساب خارج شدی. می‌توانی با ایمیل دیگری وارد شوی.','success');
- }catch(e){setAuthMessage('خروج کامل نشد. اتصال را بررسی کن و دوباره تلاش کن.','error');brainNotice('خروج کامل نشد','دوباره تلاش کن.','error')}
+ }catch(e){$('#authGate').hidden=wasHidden;setAuthMessage('خروج کامل نشد. اتصال را بررسی کن و دوباره تلاش کن.','error');brainNotice('خروج کامل نشد','دوباره تلاش کن.','error')}
  finally{setAuthBusy(false)}
 }
 async function authSignOut(){if(authBusy)return;if(!confirm('از حساب Brain OS خارج شوی؟'))return;await leaveAccount(false)}
