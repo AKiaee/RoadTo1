@@ -43,6 +43,7 @@ body:not([data-theme="dark"]) input,body:not([data-theme="dark"]) select,body:no
 .auth-card{width:min(460px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
 .auth-card h2{margin:0 0 6px}.auth-card .auth-mark{width:54px;height:54px;border-radius:16px;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-size:25px;font-weight:900;margin-bottom:16px}
 .auth-card .auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.auth-card .auth-message{min-height:24px;margin-top:12px;color:var(--gold);font-size:12px;overflow-wrap:anywhere}
+.auth-card .auth-actions[hidden],.auth-card .auth-otp-panel[hidden]{display:none!important}
 .auth-card .auth-otp-panel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
 .auth-card .auth-otp-panel label{display:block;font-weight:700;margin-bottom:5px}
 .auth-card .auth-otp-panel p{font-size:12px;color:var(--muted);margin:0 0 10px;overflow-wrap:anywhere}
