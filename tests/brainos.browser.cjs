@@ -33,8 +33,10 @@ const server = http.createServer((req,res)=>{
    assert.equal(await page.locator('#authActions').isVisible(),false,'Signup actions stay hidden while verifying the code');
    assert.equal(await authEmail.getAttribute('readonly'),'true','The verified email stays fixed while its code is pending');
    assert.equal(await page.locator('#authOtpCode').getAttribute('autocomplete'),'one-time-code');
-   await page.locator('#authOtpCode').fill('12a34567');
-   assert.equal(await page.locator('#authOtpCode').inputValue(),'123456','OTP field accepts six digits only');
+   await page.locator('#authOtpCode').fill('12a345');
+   assert.equal(await page.locator('#authOtpCode').inputValue(),'12345','OTP field strips non-numeric characters');
+   await page.locator('#authOtpCode').fill('123456');
+   assert.equal(await page.locator('#authOtpCode').inputValue(),'123456','OTP field accepts six digits');
    await page.locator('#authNewEmail').click();
    assert.equal(await page.locator('#authOtpPanel').isVisible(),false,'Choosing another email closes the verification panel');
    assert.equal(await page.locator('#authActions').isVisible(),true,'Choosing another email restores signup actions');
