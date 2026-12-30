@@ -31,7 +31,7 @@ const server = http.createServer((req,res)=>{
    await page.evaluate(()=>showAuthOtp('new@example.com'));
    assert.equal(await page.locator('#authOtpPanel').isVisible(),true,'Signup must reveal the email verification code field');
    assert.equal(await page.locator('#authActions').isVisible(),false,'Signup actions stay hidden while verifying the code');
-   assert.equal(await authEmail.getAttribute('readonly'),'true','The verified email stays fixed while its code is pending');
+   assert.equal(await authEmail.evaluate(el=>el.readOnly),true,'The verified email stays fixed while its code is pending');
    assert.equal(await page.locator('#authOtpCode').getAttribute('autocomplete'),'one-time-code');
    await page.locator('#authOtpCode').fill('12a345');
    assert.equal(await page.locator('#authOtpCode').inputValue(),'12345','OTP field strips non-numeric characters');
@@ -40,7 +40,7 @@ const server = http.createServer((req,res)=>{
    await page.locator('#authNewEmail').click();
    assert.equal(await page.locator('#authOtpPanel').isVisible(),false,'Choosing another email closes the verification panel');
    assert.equal(await page.locator('#authActions').isVisible(),true,'Choosing another email restores signup actions');
-   assert.equal(await authEmail.getAttribute('readonly'),null,'A different email can be entered after clearing');
+   assert.equal(await authEmail.evaluate(el=>el.readOnly),false,'A different email can be entered after clearing');
    if(await page.locator('#authGate').isVisible())await page.locator('#authGate button[onclick="continueLocalMode()"]').click();
    await page.evaluate(()=>go('today'));
    await page.evaluate(()=>{brainFeedback('نام الگو را وارد کن.')});
