@@ -13,6 +13,11 @@ const ids = [...staticHtml.matchAll(/\bid=["']([^"']+)["']/g)].map(match => matc
 const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 assert.deepEqual(duplicateIds, [], 'Static HTML must not contain duplicate IDs');
 assert.ok(!html.includes('مرور فلش‌کارت‌ها'), 'The study planner should not suggest flashcards');
+// Removed dashboard panels must stay absent from every page renderer.
+assert.ok(!source.includes('${renderPrivateCoach()}'), 'Private coaching must not mount in the UI');
+assert.ok(!source.includes('${renderPhoneShield()}'), 'Phone challenge must not mount in the UI');
+assert.ok(!source.includes('${esc(dailyQuote())}'), 'Daily quote must not mount in the UI');
+assert.ok(!source.includes('void loadPrivateCoach(user);'), 'Sign-in must not fetch retired coaching cards');
 assert.match(source, /window\.supabase&&typeof window\.supabase\.createClient/, 'Supabase must be optional so local mode can start');
 assert.match(source, /cloud\.auth\.verifyOtp\(\{email,token,type:'email'\}\)/, 'Signup confirmation must verify the email OTP');
 assert.match(staticHtml, /id="authOtpPanel"/, 'Signup UI must contain a hidden OTP panel');
