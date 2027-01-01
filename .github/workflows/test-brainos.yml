@@ -27,6 +27,11 @@ jobs:
           python -m pip install numpy
           node tests/road-code.test.cjs
 
+      - name: Verify multi-task transfer learning labs on CPU
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          node tests/road-transfer.test.cjs
+
       - name: Install browser test runner
         run: npm install --no-save --no-package-lock playwright
       - name: Install Chromium
