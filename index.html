@@ -480,7 +480,8 @@ body[data-theme="desert"] input,body[data-theme="desert"] select,body[data-theme
 .coach-feature{max-width:760px;margin:0 auto 15px;text-align:right}.coach-feature h2{color:var(--coach-ink);font-size:clamp(23px,3vw,34px);line-height:1.55;letter-spacing:-.7px;font-weight:800;margin:0 0 7px;overflow-wrap:anywhere}.coach-insight{font-size:14px;color:var(--coach-muted);line-height:1.9;margin:0 0 18px}.coach-step{padding:11px 15px;border-inline-start:2px solid var(--coach-gold);border-radius:8px;background:#e7cd9909;color:var(--coach-ink);font-size:14px;line-height:1.9}.coach-step-label{font-size:10px;font-weight:800;color:var(--coach-gold);display:block;letter-spacing:.4px;margin-bottom:3px}
 .coach-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0 3px;border-top:1px solid #e7cd9926}.coach-deck .coach-note{font-size:11px;color:var(--coach-muted);line-height:1.8}.coach-deck a{color:var(--coach-gold);text-decoration:underline;text-underline-offset:3px;font-size:11px}.coach-deck details{border-top:1px solid #e7cd9926;padding:8px 0}.coach-deck summary{cursor:pointer;color:var(--coach-muted);font-size:12px;font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}.coach-deck summary::-webkit-details-marker{display:none}.coach-deck summary:after{content:"+";font-size:15px;color:var(--coach-gold);font-weight:400}.coach-deck details[open]>summary:after{content:"−"}.coach-deck summary:focus-visible{outline:2px solid var(--coach-gold);outline-offset:3px}.coach-archive{margin:0}.coach-archive[open]>.coach-archive-body{margin:10px 0 0}.coach-archive-body details{border-top:1px solid #e7cd9917}.coach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.coach-card{padding:11px 13px;border:1px solid #e7cd9922;border-radius:10px;background:#ffffff05;min-width:0;overflow-wrap:anywhere}.coach-card small{font-size:10px;color:var(--coach-gold)}.coach-card h3{font-size:13px;color:var(--coach-ink);line-height:1.7;margin:4px 0}.coach-card p{font-size:12px;color:var(--coach-muted);line-height:1.9}.coach-card a{display:inline-block;margin-top:8px}.coach-rescue p{font-size:12px;color:var(--coach-muted);margin:8px 0 4px;line-height:1.9}.coach-detail p{font-size:12px;color:var(--coach-muted);margin:8px 0;line-height:1.9}
 @media(max-width:800px){.coach-deck{padding:17px 15px 10px;border-radius:14px}.coach-top{margin-bottom:13px}.coach-mark{width:32px;height:32px}.coach-mark svg{width:20px;height:20px}.coach-kicker{font-size:8px;letter-spacing:1.2px}.coach-feature h2{font-size:23px;line-height:1.55;margin-bottom:5px}.coach-insight{font-size:12px;margin-bottom:13px}.coach-step{font-size:13px;padding:9px 11px}.coach-feature{margin-bottom:12px}.coach-foot{gap:7px;flex-wrap:wrap}.coach-grid{grid-template-columns:minmax(0,1fr)}}
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><header><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l3-7 3 14 2-7h4" stroke-width="2"/></svg></div><div><div class="eyebrow">BRAIN OS / CLOUD WORKSPACE</div><h1>فضای مطالعهٔ من</h1><div class="subline">مینیمال، همگام‌سازی‌شده و آماده برای گوشی و لپ‌تاپ</div></div></div><div class="header-end"><small id="saveState">ذخیرهٔ محلی فعال</small><button class="small" onclick="go('settings')" id="offlineBadge">آفلاین / نصب</button><button id="themeBtn" title="تغییر پوسته">پوسته</button><button id="signOutBtn" class="small" title="خروج از حساب" onclick="authSignOut()" hidden>خروج</button></div></header><div class="shell"><aside><div class="sidebar-panel"><div class="sidebar-head"><strong>مرکز کنترل روز</strong><small>از اینجا بین برنامه، تمرکز، تحلیل و تنظیمات جابه‌جا شو.</small><div class="mini-chip-row"><span class="mini-chip">مطالعه</span><span class="mini-chip">تمرکز</span><span class="mini-chip">تحلیل</span></div></div><nav class="nav" id="nav"><button data-page="today" class=active><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>امروز</button><button data-page="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg>برنامه</button><button data-page="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="4"/></svg>برنامه‌ساز</button><button data-page="focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>تمرکز</button><button data-page="protocol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H4zM20 5h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z"/></svg>راهنما</button><button data-page="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/></svg>عملکرد</button><button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg>تنظیمات</button></nav><div class="side-note"><div class="note-card"><p>سه اصلِ هر روز:<br>۱) خروجی مشخص برای هر پارت<br>۲) استراحتِ بدون گوشی<br>۳) مرور کوتاه قبل از خواب</p></div></div></div></aside><main id="main" class="mainwrap"></main></div><div class="mobile-nav-wrap"><nav class="mobile-nav nav" id="mobileNav" aria-label="پیمایش اصلی موبایل">
+.road-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-inline-start:4px solid var(--accent)}.road-kicker{display:block;color:var(--accent);font-weight:800;letter-spacing:1px;font-size:12px;margin-bottom:8px}.road-hero h2{font-size:clamp(23px,3vw,34px);margin-bottom:10px}.road-hero .row,.road-tabs{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}.road-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:15px 0}.road-form label,.road-study label{display:grid;gap:4px}.road-preview{margin-top:15px}.road-plan-row,.road-library-row{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;flex-wrap:wrap}.road-plan-row span,.road-library-row>div:first-child{flex:1;min-width:120px}.road-plan-row b{min-width:105px;font-variant-numeric:tabular-nums}.road-study{line-height:2.05;overflow-wrap:anywhere}.road-study h3{margin:14px 0 6px}.road-study p{white-space:pre-wrap}.road-question{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;white-space:pre-wrap}.road-study details{padding:10px;border-bottom:1px solid var(--line)}.road-study summary{cursor:pointer;color:var(--accent);font-weight:bold}.road-study textarea{min-height:110px}.road-library-row h3{font-size:14px}.road-study input[type=number]{max-width:100px}@media(max-width:600px){.road-plan-row{gap:5px}.road-plan-row small{display:none}.road-tabs button{flex:1 1 43%}.road-library-row .row{width:100%}.road-library-row .row button{flex:1}.road-banner .row{width:100%}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><header><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l3-7 3 14 2-7h4" stroke-width="2"/></svg></div><div><div class="eyebrow">BRAIN OS / CLOUD WORKSPACE</div><h1>فضای مطالعهٔ من</h1><div class="subline">مینیمال، همگام‌سازی‌شده و آماده برای گوشی و لپ‌تاپ</div></div></div><div class="header-end"><small id="saveState">ذخیرهٔ محلی فعال</small><button class="small" onclick="go('settings')" id="offlineBadge">آفلاین / نصب</button><button id="themeBtn" title="تغییر پوسته">پوسته</button><button id="signOutBtn" class="small" title="خروج از حساب" onclick="authSignOut()" hidden>خروج</button></div></header><div class="shell"><aside><div class="sidebar-panel"><div class="sidebar-head"><strong>مرکز کنترل روز</strong><small>از اینجا بین برنامه، تمرکز، تحلیل و تنظیمات جابه‌جا شو.</small><div class="mini-chip-row"><span class="mini-chip">مطالعه</span><span class="mini-chip">تمرکز</span><span class="mini-chip">تحلیل</span></div></div><nav class="nav" id="nav"><button data-page="road">مسیر طلا · ۳۰ روز</button><button data-page="today" class=active><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>امروز</button><button data-page="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg>برنامه</button><button data-page="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="4"/></svg>برنامه‌ساز</button><button data-page="focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>تمرکز</button><button data-page="protocol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H4zM20 5h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z"/></svg>راهنما</button><button data-page="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/></svg>عملکرد</button><button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg>تنظیمات</button></nav><div class="side-note"><div class="note-card"><p>سه اصلِ هر روز:<br>۱) خروجی مشخص برای هر پارت<br>۲) استراحتِ بدون گوشی<br>۳) مرور کوتاه قبل از خواب</p></div></div></div></aside><main id="main" class="mainwrap"></main></div><div class="mobile-nav-wrap"><nav class="mobile-nav nav" id="mobileNav" aria-label="پیمایش اصلی موبایل">
 <button data-page="today" aria-label="امروز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>امروز</span></button>
 <button data-page="plan" aria-label="برنامه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg><span>برنامه</span></button>
 <button data-page="focus" aria-label="تمرکز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>تمرکز</span></button>
@@ -489,7 +490,7 @@ body[data-theme="desert"] input,body[data-theme="desert"] select,body[data-theme
 </nav></div>
 <div id="mobileMorePanel" class="mobile-more-panel hidden" role="dialog" aria-label="بخش‌های بیشتر">
 <div class="mobile-more-head"><strong>بخش‌های بیشتر</strong><button type="button" class="small" aria-label="بستن" onclick="toggleMobileMore(false)">×</button></div>
-<div class="mobile-more-grid">
+<div class="mobile-more-grid"><button type="button" class="mobile-more-item" data-page="road" onclick="go('road');toggleMobileMore(false)"><span>مسیر طلا · ۳۰ روز</span></button>
 <button type="button" class="mobile-more-item" data-page="auto" onclick="go('auto');toggleMobileMore(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="4"/></svg><span>برنامه‌ساز</span></button>
 <button type="button" class="mobile-more-item" data-page="protocol" onclick="go('protocol');toggleMobileMore(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H4zM20 5h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z"/></svg><span>راهنمای روتین</span></button>
 <button type="button" class="mobile-more-item" data-page="settings" onclick="go('settings');toggleMobileMore(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg><span>تنظیمات</span></button>
@@ -574,7 +575,7 @@ function setAuthMessage(message='',kind='info'){const el=$('#authMessage');el.te
 function friendlyAuthError(e){const c=e?.code||'',m=String(e?.message||'').toLowerCase();if(c==='invalid_credentials'||m.includes('invalid login'))return 'ایمیل یا رمز عبور درست نیست. اطلاعات ورود را دوباره بررسی کن.';if(c==='email_not_confirmed'||m.includes('email not confirmed'))return 'ابتدا ایمیل تأیید حساب را باز کن یا کد شش‌رقمی را در همین صفحه وارد کن.';if(c==='otp_expired'||m.includes('otp expired')||m.includes('token has expired'))return 'کد تأیید منقضی شده است. کد تازه را با دکمهٔ ارسال مجدد بگیر.';if(c==='invalid_otp'||c==='bad_code'||m.includes('invalid otp')||m.includes('invalid token'))return 'کد واردشده درست نیست. ارقام ایمیل را دوباره بررسی کن.';if(c==='over_email_send_rate_limit'||c==='over_request_rate_limit'||e?.status===429)return 'تعداد درخواست‌ها زیاد است. کمی بعد دوباره امتحان کن.';if(c==='signup_disabled')return 'ثبت‌نام در سرویس حساب‌ها غیرفعال است.';if(c==='email_address_not_authorized'||m.includes('not authorized'))return 'ایمیل واردشده قابل ثبت‌نام است، اما سرویس ایمیل پیش‌فرض Supabase فقط به اعضای تیم ایمیل می‌فرستد. برای ساخت حساب عمومی باید SMTP اختصاصی فعال شود.';if(m.includes('smtp')||c==='unexpected_failure')return 'ارسال ایمیل تأیید ممکن نشد. تنظیمات سرویس ایمیل باید بررسی شود.';if(c==='user_already_exists'||m.includes('already registered'))return 'این ایمیل قبلاً ثبت شده است. از گزینهٔ ورود استفاده کن.';if(c==='weak_password')return 'رمز عبور قوی‌تری انتخاب کن.';if(m.includes('fetch')||m.includes('network')||m.includes('timeout'))return 'ارتباط با سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.';return 'عملیات کامل نشد. دوباره تلاش کن یا از حالت محلی استفاده کن.'}
 const SUPABASE_URL='https://adbhdnstsslgygfocwxf.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_TKJabeJoKxGTRE4d_TEfTA_Q8E-v8nf';
-const cloud=window.supabase&&typeof window.supabase.createClient==='function'?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+const cloud=window.supabase&&typeof window.supabase.createClient==='function'?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:(input,init={})=>{const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),12000),sig=init.signal;const abort=()=>ctrl.abort();if(sig?.aborted)abort();else sig?.addEventListener('abort',abort,{once:true});return fetch(input,{...init,signal:ctrl.signal}).finally(()=>{clearTimeout(timeout);sig?.removeEventListener('abort',abort)})}}}):null;
 let cloudUser=null,cloudReady=false,dbRevision=0,cloudSaveTimer=null,cloudRetryTimer=null,cloudQueue=Promise.resolve(),cloudPending=false,cloudWriting=false,cloudChannel=null,cloudConflict=false;
 function clampNumber(value,min,max,fallback){const n=Number(value);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback}
 function sanitizeState(s){
@@ -638,7 +639,7 @@ async function flushCloud(){
  const syncKey=storageKey;
  cloudPending=false;cloudWriting=true;
  cloudQueue=cloudQueue.then(async()=>{
-  if(!cloudReady||!cloudUser)return;
+  if(!cloudReady||!cloudUser||storageKey!==syncKey)return;
   if(dbRevision===0){
    const {data,error}=await cloud.from('brainos_state').insert({user_id:cloudUser.id,body:snapshot,revision:1}).select('revision').single();
    if(error)throw error;dbRevision=data.revision;offlineRememberBase(snapshot,dbRevision,syncKey)
@@ -692,7 +693,7 @@ saveLabel('در حال دریافت اطلاعات ابری…');
     const merged=meta.revision===dbRevision?{ok:true,value:localBefore}:offlineMerge(meta.base,localBefore,body);
     if(merged.ok&&validBackup(merged.value)){state=merged.value;offlineWriteMeta({revision:dbRevision,base:body,dirty:true});localRestored=true}
     else{state=localBefore;cloudConflict=true;storeRecoverySnapshot('revision-conflict');offlineWriteMeta({...meta,dirty:true});}
-   }else{if(localBefore&&validBackup(localBefore)&&JSON.stringify(localBefore)!==JSON.stringify(body))storeRecoverySnapshot('local-cloud-divergence');state=body;offlineRememberBase(body,dbRevision)}
+   }else{if(localBefore&&validBackup(localBefore)&&JSON.stringify(localBefore)!==JSON.stringify(body))storeRecoverySnapshot('local-cloud-divergence');state=body;offlineWriteMeta({base:body,revision:dbRevision,dirty:false})}
    legacyCleaned=stripLegacyKinds()|normalizeKnownDefaultSlots();
    try{localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){saveLabel('فضای ابری دریافت شد، اما ذخیرهٔ محلی مرورگر در دسترس نیست.')}
   }else{
@@ -793,7 +794,7 @@ function restoreTimer(){let x=state._timer;if(!x||!Number.isFinite(x.left)||!Num
 let selected=today(),page='today',editType='free',timer=restoreTimer(),lastTick=0;let taskFilter='all',showDetails=false,openFolds=new Set(['goals','habits']),reviewRange=7;
 let planMonth=new Date(selected+'T12:00:00');
 
-function day(d=selected){if(!state.days[d]){let wd=(new Date(d+'T12:00:00').getDay()+1)%7,type=state.week?.[wd]||state.defaultType||'free';state.days[d]={type,tasks:structuredClone(state.templates[type]),done:{},habits:{},logs:[],goals:['','',''],dump:'',night:'',sleep:0,phone:0,focus:5,energy:5,errors:0,notes:'',next:'',target:state.target||420};save()}if(Array.isArray(state.days[d].tasks))sortActivities(state.days[d].tasks);return state.days[d]}
+function day(d=selected){if(!state.days[d]&&roadInRange(d)){const plan=roadBuild(d,roadDefaults(d));if(!plan.error){state.days[d]=roadDay(d,plan);save()}}if(!state.days[d]){let wd=(new Date(d+'T12:00:00').getDay()+1)%7,type=state.week?.[wd]||state.defaultType||'free';state.days[d]={type,tasks:structuredClone(state.templates[type]),done:{},habits:{},logs:[],goals:['','',''],dump:'',night:'',sleep:0,phone:0,focus:5,energy:5,errors:0,notes:'',next:'',target:state.target||420};save()}if(Array.isArray(state.days[d].tasks))sortActivities(state.days[d].tasks);return state.days[d]}
 function stats(d,date=selected){let tasks=d.tasks||[],plan=tasks.filter(x=>x.cat==='study').reduce((a,x)=>a+duration(x),0),actual=(d.logs||[]).reduce((a,x)=>a+Number(x.minutes||0),0),checked=tasks.filter(x=>d.done[x.id]).length,progress=tasks.filter(x=>x.cat!=='sleep').length,nonSleep=tasks.filter(x=>x.cat!=='sleep'&&d.done[x.id]).length;return {plan,actual,checked,progress,nonSleep,habits:activeHabits(date).filter(([id])=>d.habits[id]).length}}
 const section=(title,sub='',extra='')=>`<div class="sectionhead"><div><h2>${title}</h2>${sub?`<small>${sub}</small>`:''}</div>${extra}</div>`;
 const field=(label,value,handler,type='text',extra='')=>`<div class="field"><label>${label}</label><input type="${type}" value="${esc(value)}" ${extra} ${handler?`oninput="${handler}"`: ''}></div>`;
@@ -834,9 +835,9 @@ async function loadPrivateCoach(user){
  }catch(e){console.warn('Private coaching load:',e?.message||e)}
 }
 
-function render(){if(!themeOptions[state.theme])state.theme='light';let dark=darkThemes.has(state.theme);document.body.classList.toggle('light',!dark);document.body.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light';document.body.dataset.theme=state.theme;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const mobileMore=document.getElementById('mobileMoreBtn');if(mobileMore)mobileMore.classList.toggle('active',['auto','protocol','settings'].includes(page));document.querySelectorAll('.mobile-more-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#main').innerHTML=({today:renderToday,plan:renderPlan,auto:renderAuto,focus:renderFocus,protocol:renderProtocol,review:renderReview,settings:renderSettings}[page])();updateTimer()}
+function render(){if(!themeOptions[state.theme])state.theme='light';let dark=darkThemes.has(state.theme);document.body.classList.toggle('light',!dark);document.body.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light';document.body.dataset.theme=state.theme;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const mobileMore=document.getElementById('mobileMoreBtn');if(mobileMore)mobileMore.classList.toggle('active',['auto','protocol','settings','road'].includes(page));document.querySelectorAll('.mobile-more-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#main').innerHTML=({today:renderToday,plan:renderPlan,auto:renderAuto,focus:renderFocus,protocol:renderProtocol,review:renderReview,settings:renderSettings,road:renderRoad}[page])();updateTimer()}
 
-function toggleMobileMore(force){const panel=document.getElementById('mobileMorePanel'),btn=document.getElementById('mobileMoreBtn');if(!panel||!btn)return;const open=typeof force==='boolean'?force:panel.classList.contains('hidden');panel.classList.toggle('hidden',!open);btn.setAttribute('aria-expanded',String(open));btn.classList.toggle('active',open||['auto','protocol','settings'].includes(page))}
+function toggleMobileMore(force){const panel=document.getElementById('mobileMorePanel'),btn=document.getElementById('mobileMoreBtn');if(!panel||!btn)return;const open=typeof force==='boolean'?force:panel.classList.contains('hidden');panel.classList.toggle('hidden',!open);btn.setAttribute('aria-expanded',String(open));btn.classList.toggle('active',open||['auto','protocol','settings','road'].includes(page))}
 function go(p){if(p==='plan'&&page!=='plan')planMonth=jalaliMonthStart(new Date(selected+'T12:00:00'));page=p;render();toggleMobileMore(false);window.scrollTo({top:0,behavior:'smooth'})}
 function setDate(v){if(v){selected=v;render()}}function shiftDate(n){let d=new Date(selected+'T12:00:00');d.setDate(d.getDate()+n);selected=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;render()}
 function setD(k,v){
@@ -879,7 +880,7 @@ function taskList(d){return d.tasks.filter(x=>taskFilter==='all'||(taskFilter===
 function fold(id,title,sub,body){return `<details class="panel fold" ${openFolds.has(id)?'open':''} ontoggle="rememberFold('${id}',this.open)"><summary>${title}<small ${id==='habits'?'data-habit-count':''}>${sub||''}</small></summary><div class="fold-body">${body}</div></details>`}
 function rememberFold(id,v){if(v)openFolds.add(id);else openFolds.delete(id)}
 function compactTimer(){return `<div class="panel timer-card">${section('تایمر تمرکز','',`<button class="small" onclick="go('focus')">تنظیم زمان</button>`)}<div class="timer" id="timerText">50:00</div><p id="timerLabel" class="muted" style="text-align:center"></p><div class="bar"><i id="timerBar" style="width:0%"></i></div>${timerAdjustControls()}<div class="timer-actions"><button class="primary" id="timerToggle" onclick="toggleTimer()">شروع</button><button onclick="finishTimer()">پایان و ثبت</button><button title="بازنشانی تایمر" onclick="resetTimer()">↺</button></div></div>`}
-function renderToday(){let d=day(),s=stats(d),pct=s.progress?Math.round(s.nonSleep/s.progress*100):0,studyPct=Math.min(100,Math.round(s.actual/(d.target||420)*100)),next=d.tasks.find(x=>!d.done[x.id]&&x.cat==='study');return `<div class="page-head"><div><small>${dateLabel(selected)}</small><h2>روز من</h2></div><div class="date-tools"><button class="small" aria-label="روز قبل" onclick="shiftDate(-1)">‹</button><input aria-label="تاریخ" type="date" value="${selected}" onchange="setDate(this.value)"><button class="small" aria-label="روز بعد" onclick="shiftDate(1)">›</button><button class="small" onclick="setDate(today())">امروز</button></div></div><div class="panel daily-start-card"><div><strong>${next?'پارت بعدی آماده است':'شروع کوچک، برد واقعی'}</strong><p>${next?'اولین قدم: '+esc(next.title)+' · '+esc(next.start)+' تا '+esc(next.end):'لازم نیست کل روز را یک‌باره فتح کنی؛ فقط ۱۵ دقیقه روی مهم‌ترین کار تمرکز کن.'}</p></div><div class="row daily-start-actions">${next?'<button class="primary small" onclick="startBlock(&quot;'+next.id+'&quot;)">شروع پارت بعدی</button><button class="small" onclick="startMiniSprint()">شروع ۱۵ دقیقه‌ای</button>':'<button class="primary small" onclick="startMiniSprint()">شروع ۱۵ دقیقه‌ای</button>'}</div></div><div class="dashboard-top"><div class="panel"><div class="overview"><div><h2>مطالعهٔ مفید امروز</h2><div class="big-number">${fa(s.actual/60)} <small>ساعت از ${fa(d.target/60)}</small></div><small>${fmt(Math.max(0,d.target-s.actual))} تا هدف</small></div><div class="ring" style="--pct:${studyPct}%"><span>${fa(studyPct)}٪</span></div></div><div class="inline-stats"><div><small>برنامه</small><strong>${fa(s.plan/60)} ساعت</strong></div><div><small>اجرای روتین</small><strong>${fa(pct)}٪</strong></div><div><small>عادت‌ها</small><strong>${fa(s.habits)}/${fa(activeHabits(selected).length)}</strong></div></div></div>${compactTimer()}</div><div class="dash-body"><div class="panel timeline">${section('برنامهٔ روز','',`<div class="row"><button class="small" onclick="quickTaskDialog('day')">+ فعالیت</button><button class="small" onclick="shiftScheduleDialog('day')">↔ شیفت از این ساعت</button></div>`)}<div class="row between" style="margin-bottom:12px"><select style="max-width:180px" aria-label="نوع روز" onchange="applyType(this.value)">${Object.entries(state.names).map(([k,v])=>`<option value="${k}" ${d.type===k?'selected':''}>${esc(v)}</option>`).join('')}</select><button class="small" onclick="go('plan')">ویرایش الگو</button></div><div id="todayNextTask">${next?`<div class="next-task"><div><small>اولین پارت مطالعهٔ انجام‌نشده · ${esc(next.start)}</small><strong>${esc(next.title)}</strong></div><button class="primary small" onclick="startBlock('${next.id}')">شروع پارت</button></div>`:''}</div><div class="row between"><div class="filter-row">${[['all','همه'],['remaining','باقی‌مانده'],['study','مطالعه']].map(([k,v])=>`<button class="${taskFilter===k?'selected':''}" onclick="taskFilter='${k}';render()">${v}</button>`).join('')}</div><button class="small" onclick="showDetails=!showDetails;render()">${showDetails?'نمایش خلاصه':'جزئیات'}</button></div><div id="todayTaskList" class="${showDetails?'':'compact'}">${taskList(d)||'<p class="empty">فعالیتی در این نما وجود ندارد.</p>'}</div></div><div class="dash-side">${fold('goals','سه خروجی امروز','هدف روز',d.goals.map((g,i)=>field('خروجی '+fa(i+1),g,`setGoal(${i},this.value)`,'text','placeholder="مثلاً حل ۳ مسئله"')).join('')+dayTargetField(d.target))}${fold('habits','عادت‌های کلیدی',fa(s.habits)+' از '+fa(activeHabits(selected).length),activeHabits(selected).map(([id,name])=>`<label class="habit"><input type="checkbox" ${d.habits[id]?'checked':''} onchange="toggleHabit('${id}',this.checked)">${esc(name)}</label>`).join('')+`<button class="small" style="margin-top:8px" onclick="habitDialog()">+ عادت کلیدی جدید</button>`)}${fold('mind','آماده‌سازی ذهن','تخلیه و بازگشت',area('تخلیهٔ ذهن',d.dump,"setD('dump',this.value)",'فکر مزاحم ← اقدام ← زمان')+area('نقطهٔ بازگشت',d.next,"setD('next',this.value)",'تا کجا رسیدم؟ قدم بعدی؟'))}${fold('night','بستن روز','ثبت و بازخورد',field('خواب واقعی (ساعت)',d.sleep,"setD('sleep',+this.value)",'number','min="0" max="24" step="0.25"')+field('زمان استفاده از گوشی (دقیقه)',d.phone,"setD('phone',+this.value)",'number','min="0" max="1440"')+field('تمرکز کلی (۰ تا ۱۰)',d.focus,"setD('focus',Math.min(10,Math.max(0,+this.value)))",'number','min="0" max="10"')+field('انرژی کلی (۰ تا ۱۰)',d.energy,"setD('energy',Math.min(10,Math.max(0,+this.value)))",'number','min="0" max="10"')+field('خطاهای تکراری',d.errors,"setD('errors',+this.value)",'number','min="0"')+area('تحلیل شبانه',d.night,"setD('night',this.value)",'مانع اصلی چه بود؟ فردا چه تغییری بدهم؟'))}<div class="panel" style="padding:14px"><div class="row between"><small>گزارش پارت‌ها · ${fa(d.logs.length)}</small><button class="small" onclick="quickLogDialog()">+ ثبت سریع</button><button class="small" onclick="openLog()">ثبت کامل</button><button class="small" onclick="go('focus')">مشاهده</button></div></div></div></div>`}
+function renderToday(){let d=day(),s=stats(d),pct=s.progress?Math.round(s.nonSleep/s.progress*100):0,studyPct=Math.min(100,Math.round(s.actual/(d.target||420)*100)),next=d.tasks.find(x=>!d.done[x.id]&&x.cat==='study');return `<div class="page-head"><div><small>${dateLabel(selected)}</small><h2>روز من</h2></div><div class="date-tools"><button class="small" aria-label="روز قبل" onclick="shiftDate(-1)">‹</button><input aria-label="تاریخ" type="date" value="${selected}" onchange="setDate(this.value)"><button class="small" aria-label="روز بعد" onclick="shiftDate(1)">›</button><button class="small" onclick="setDate(today())">امروز</button></div></div>${roadTodayCard()}<div class="panel daily-start-card"><div><strong>${next?'پارت بعدی آماده است':'شروع کوچک، برد واقعی'}</strong><p>${next?'اولین قدم: '+esc(next.title)+' · '+esc(next.start)+' تا '+esc(next.end):'لازم نیست کل روز را یک‌باره فتح کنی؛ فقط ۱۵ دقیقه روی مهم‌ترین کار تمرکز کن.'}</p></div><div class="row daily-start-actions">${next?'<button class="primary small" onclick="startBlock(&quot;'+next.id+'&quot;)">شروع پارت بعدی</button><button class="small" onclick="startMiniSprint()">شروع ۱۵ دقیقه‌ای</button>':'<button class="primary small" onclick="startMiniSprint()">شروع ۱۵ دقیقه‌ای</button>'}</div></div><div class="dashboard-top"><div class="panel"><div class="overview"><div><h2>مطالعهٔ مفید امروز</h2><div class="big-number">${fa(s.actual/60)} <small>ساعت از ${fa(d.target/60)}</small></div><small>${fmt(Math.max(0,d.target-s.actual))} تا هدف</small></div><div class="ring" style="--pct:${studyPct}%"><span>${fa(studyPct)}٪</span></div></div><div class="inline-stats"><div><small>برنامه</small><strong>${fa(s.plan/60)} ساعت</strong></div><div><small>اجرای روتین</small><strong>${fa(pct)}٪</strong></div><div><small>عادت‌ها</small><strong>${fa(s.habits)}/${fa(activeHabits(selected).length)}</strong></div></div></div>${compactTimer()}</div><div class="dash-body"><div class="panel timeline">${section('برنامهٔ روز','',`<div class="row"><button class="small" onclick="quickTaskDialog('day')">+ فعالیت</button><button class="small" onclick="shiftScheduleDialog('day')">↔ شیفت از این ساعت</button></div>`)}<div class="row between" style="margin-bottom:12px"><select style="max-width:180px" aria-label="نوع روز" onchange="applyType(this.value)">${Object.entries(state.names).map(([k,v])=>`<option value="${k}" ${d.type===k?'selected':''}>${esc(v)}</option>`).join('')}</select><button class="small" onclick="go('plan')">ویرایش الگو</button></div><div id="todayNextTask">${next?`<div class="next-task"><div><small>اولین پارت مطالعهٔ انجام‌نشده · ${esc(next.start)}</small><strong>${esc(next.title)}</strong></div><button class="primary small" onclick="startBlock('${next.id}')">شروع پارت</button></div>`:''}</div><div class="row between"><div class="filter-row">${[['all','همه'],['remaining','باقی‌مانده'],['study','مطالعه']].map(([k,v])=>`<button class="${taskFilter===k?'selected':''}" onclick="taskFilter='${k}';render()">${v}</button>`).join('')}</div><button class="small" onclick="showDetails=!showDetails;render()">${showDetails?'نمایش خلاصه':'جزئیات'}</button></div><div id="todayTaskList" class="${showDetails?'':'compact'}">${taskList(d)||'<p class="empty">فعالیتی در این نما وجود ندارد.</p>'}</div></div><div class="dash-side">${fold('goals','سه خروجی امروز','هدف روز',d.goals.map((g,i)=>field('خروجی '+fa(i+1),g,`setGoal(${i},this.value)`,'text','placeholder="مثلاً حل ۳ مسئله"')).join('')+dayTargetField(d.target))}${fold('habits','عادت‌های کلیدی',fa(s.habits)+' از '+fa(activeHabits(selected).length),activeHabits(selected).map(([id,name])=>`<label class="habit"><input type="checkbox" ${d.habits[id]?'checked':''} onchange="toggleHabit('${id}',this.checked)">${esc(name)}</label>`).join('')+`<button class="small" style="margin-top:8px" onclick="habitDialog()">+ عادت کلیدی جدید</button>`)}${fold('mind','آماده‌سازی ذهن','تخلیه و بازگشت',area('تخلیهٔ ذهن',d.dump,"setD('dump',this.value)",'فکر مزاحم ← اقدام ← زمان')+area('نقطهٔ بازگشت',d.next,"setD('next',this.value)",'تا کجا رسیدم؟ قدم بعدی؟'))}${fold('night','بستن روز','ثبت و بازخورد',field('خواب واقعی (ساعت)',d.sleep,"setD('sleep',+this.value)",'number','min="0" max="24" step="0.25"')+field('زمان استفاده از گوشی (دقیقه)',d.phone,"setD('phone',+this.value)",'number','min="0" max="1440"')+field('تمرکز کلی (۰ تا ۱۰)',d.focus,"setD('focus',Math.min(10,Math.max(0,+this.value)))",'number','min="0" max="10"')+field('انرژی کلی (۰ تا ۱۰)',d.energy,"setD('energy',Math.min(10,Math.max(0,+this.value)))",'number','min="0" max="10"')+field('خطاهای تکراری',d.errors,"setD('errors',+this.value)",'number','min="0"')+area('تحلیل شبانه',d.night,"setD('night',this.value)",'مانع اصلی چه بود؟ فردا چه تغییری بدهم؟'))}<div class="panel" style="padding:14px"><div class="row between"><small>گزارش پارت‌ها · ${fa(d.logs.length)}</small><button class="small" onclick="quickLogDialog()">+ ثبت سریع</button><button class="small" onclick="openLog()">ثبت کامل</button><button class="small" onclick="go('focus')">مشاهده</button></div></div></div></div>`}
 function editTask(id){let x=day().tasks.find(x=>x.id===id);if(!x)return;showModal('ویرایش فعالیت',`${field('عنوان',x.title,'','text','id="mtitle"')}${modalTimeField('شروع','mstart',x.start)}${modalTimeField('پایان','mend',x.end)}<div class="field"><label>دسته‌بندی سیستمی</label><select id="mcat">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${x.cat===k?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label>شرح / خروجی</label><textarea id="mdetail">${esc(x.detail)}</textarea></div><div class="row between" style="margin-top:10px"><button class="danger" onclick="removeDayTask('${id}')">حذف فعالیت</button><button class="primary" onclick="saveDayTask('${id}')">ذخیره</button></div>`)}
 function addDayTask(){quickTaskDialog('day')}async function removeDayTask(id){if(await brainConfirm('فعالیت حذف شود؟')){day().tasks=day().tasks.filter(x=>x.id!==id);delete day().done[id];save();closeModal();render()}}async function saveDayTask(id){let list=day().tasks,x=list.find(x=>x.id===id);if(!x)return;let title=$('#mtitle').value.trim()||'فعالیت',start=$('#mstart').value,end=$('#mend').value,cat=$('#mcat').value;if(!validClock(start)||!validClock(end)||duration({start,end})<=0||!Object.hasOwn(categories,cat)){brainFeedback('عنوان، ساعت، دسته‌بندی و مدت معتبر وارد کن.');return}let y={...x,title,start,end,cat,detail:$('#mdetail').value};if(list.some(z=>z.id!==id&&overlaps(y,z))&&!await brainConfirm('این تغییر با فعالیت دیگری هم‌پوشانی ایجاد می‌کند. ذخیره شود؟'))return;Object.assign(x,y);sortActivities(list);save();closeModal();render()}
 
@@ -915,7 +916,7 @@ function processDeferredCloud(){
  deferredCloudRow=null;
  const body=sanitizeState(next.body);
  if(!validBackup(body)){saveLabel('دادهٔ دریافتی معتبر نیست؛ نسخهٔ فعلی حفظ شد.');return}
- state=body;dbRevision=Number(next.revision);offlineRememberBase(body,dbRevision);
+ state=body;dbRevision=Number(next.revision);offlineWriteMeta({base:body,revision:dbRevision,dirty:false});
  const migrated=stripLegacyKinds()|normalizeKnownDefaultSlots();
  try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}
  timer=restoreTimer();render();
@@ -1187,11 +1188,11 @@ function brainDialog(title,message,kind='error',choice=false){
  return new Promise(resolve=>{
   let accepted=false,done=false;
   function finish(){if(done)return;done=true;feedbackPending=false;dialog.oncancel=dialog.onclose=dialog.onkeydown=null;ok.onclick=cancel.onclick=close.onclick=null;try{if(previous?.isConnected)previous.focus({preventScroll:true})}catch{}queueDeferredCloudCheck();resolve(accepted&&scope===storageKey&&account===cloudUser?.id)}
-  function dismiss(value){accepted=value;if(dialog.open)dialog.close();else finish()}
+  function dismiss(value){accepted=value;if(dialog.open)dialog.close();finish()}
   ok.onclick=()=>dismiss(true);cancel.onclick=close.onclick=()=>dismiss(false);
   dialog.oncancel=e=>{e.preventDefault();dismiss(false)};
   dialog.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss(false)}};
-  dialog.onclose=finish;
+  dialog.onclose=()=>{if(!dialog.open)finish()};
   try{dialog.showModal();(choice?cancel:ok).focus()}catch(e){console.error('BrainOS dialog:',e);finish()}
  });
 }
@@ -1531,12 +1532,13 @@ protocols.push(
 
 
 const offlineUserKey=legacyStorageKey+'-last-account';
+function offlineCanonical(v){if(Array.isArray(v))return '['+v.map(offlineCanonical).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+offlineCanonical(v[k])).join(',')+'}';return JSON.stringify(v)}
 function offlineReadMeta(key=storageKey){try{return JSON.parse(localStorage.getItem(key+'-syncmeta')||'{}')}catch{return {}}}
 function offlineWriteMeta(meta,key=storageKey){try{localStorage.setItem(key+'-syncmeta',JSON.stringify(meta))}catch(e){saveLabel('فضای ذخیره کم است؛ پشتیبان JSON بگیر.');console.error(e)}}
 function offlineMarkDirty(){const m=offlineReadMeta();offlineWriteMeta({...m,revision:m.revision??dbRevision,dirty:true})}
 function offlineRememberBase(base,revision,key=storageKey){
  let local=null;try{local=JSON.parse(localStorage.getItem(key)||'null')}catch{}
- offlineWriteMeta({revision,base,dirty:!!local&&JSON.stringify(local)!==JSON.stringify(base)},key);
+ offlineWriteMeta({revision,base,dirty:!!local&&offlineCanonical(local)!==offlineCanonical(base)},key);
 }
 function offlineRememberUser(user){try{localStorage.setItem(offlineUserKey,JSON.stringify({id:user.id,email:user.email}))}catch{}}
 function offlineOpenCached(user){
@@ -1552,7 +1554,7 @@ function offlineOpenCached(user){
 // Three-way merge: concurrent edits to the same field stop; logs and tasks merge by stable id.
 function offlineMerge(base,local,remote){
  if(!base)return {ok:false};
- const missing=Symbol('missing'),eq=(a,b)=>a===b||(a!==missing&&b!==missing&&JSON.stringify(a)===JSON.stringify(b)),obj=v=>v!==missing&&v!==null&&typeof v==='object'&&!Array.isArray(v);
+ const missing=Symbol('missing'),eq=(a,b)=>a===b||(a!==missing&&b!==missing&&offlineCanonical(a)===offlineCanonical(b)),obj=v=>v!==missing&&v!==null&&typeof v==='object'&&!Array.isArray(v);
  let conflict=false;
  function merge(b,l,r,path){
   if(eq(l,r))return l;if(eq(l,b))return r;if(eq(r,b))return l;
@@ -1569,7 +1571,7 @@ async function offlineReconnect(manual=false){
  offlineReconnectBusy=true;
  try{
   if(cloudReady&&!cloudConflict){if(cloudPending||offlineReadMeta().dirty)await flushCloud();else{const row=await fetchCloudState();if(row&&Number(row.revision)>dbRevision)receiveCloudRow({...row,user_id:cloudUser.id})}return}
-  if(cloudConflict){if(manual){const remote=await fetchCloudState(),meta=offlineReadMeta();if(!remote)return;const body=sanitizeState(remote.body),merged=offlineMerge(meta.base,state,body);if(merged.ok&&validBackup(merged.value)){state=merged.value;dbRevision=Number(remote.revision);cloudConflict=false;cloudReady=true;offlineWriteMeta({base:body,revision:dbRevision,dirty:true});timer=restoreTimer();save();render();await flushCloud()}else brainFeedback('تغییرهای مشترک قابل ادغام خودکار نیستند. نسخهٔ محلی را خروجی بگیر؛ سپس نسخهٔ ابری را جداگانه دریافت کن.')}return}
+  if(cloudConflict){if(true){const remote=await fetchCloudState(),meta=offlineReadMeta();if(!remote)return;const body=sanitizeState(remote.body),merged=offlineMerge(meta.base,state,body);if(merged.ok&&validBackup(merged.value)){state=merged.value;dbRevision=Number(remote.revision);cloudConflict=false;cloudReady=true;offlineWriteMeta({base:body,revision:dbRevision,dirty:true});timer=restoreTimer();save();render();await flushCloud()}else if(manual)brainFeedback('تغییرهای مشترک قابل ادغام خودکار نیستند. نسخهٔ محلی را خروجی بگیر؛ سپس نسخهٔ ابری را جداگانه دریافت کن.')}return}
   const {data,error}=await cloud.auth.getSession();if(error)throw error;
   if(data.session?.user?.id===cloudUser.id)await finishCloudLogin(data.session.user);
   else if(manual)openCloudLogin();
@@ -1582,12 +1584,511 @@ function offlinePanel(){return '<div class="panel">'+section('حالت آفلا�
 async function offlineInstall(){if(offlineInstallPrompt){await offlineInstallPrompt.prompt();offlineInstallPrompt=null}else brainFeedback('در Chrome یا Edge از منوی نصب برنامه استفاده کن. در iPhone: Safari ← Share ← Add to Home Screen.')}
 async function offlinePrepare(){
  let msg='این مرورگر از Service Worker پشتیبانی نمی‌کند.';
- try{if(navigator.serviceWorker){const reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;const cache=await caches.open('brainos-shell-v1');const shell=await cache.match(new URL('./index.html',location.href).href),sdk=await cache.match('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');if(navigator.storage?.persist)await navigator.storage.persist();msg=shell&&sdk?'پوسته و کتابخانهٔ همگام‌سازی ذخیره شده‌اند؛ یک بار با اینترنت قطع، سایت را بازآزمایی کن.':'بسته آفلاین هنوز کامل نیست؛ با اینترنت سالم دوباره بررسی کن.'}}catch{msg='آماده‌سازی آفلاین ناموفق بود؛ فضای ذخیره و اتصال را بررسی کن.'}
+ try{if(navigator.serviceWorker){const reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;const cache=await caches.open('brainos-shell-v2');const shell=await cache.match(new URL('./index.html',location.href).href),sdk=await cache.match('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');if(navigator.storage?.persist)await navigator.storage.persist();msg=shell&&sdk?'پوسته و کتابخانهٔ همگام‌سازی ذخیره شده‌اند؛ یک بار با اینترنت قطع، سایت را بازآزمایی کن.':'بسته آفلاین هنوز کامل نیست؛ با اینترنت سالم دوباره بررسی کن.'}}catch{msg='آماده‌سازی آفلاین ناموفق بود؛ فضای ذخیره و اتصال را بررسی کن.'}
  const el=$('#offlineReadyText');if(el)el.textContent=msg;else brainFeedback(msg);
 }
 if(typeof navigator!=='undefined'&&navigator.serviceWorker){navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA',e));window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();offlineInstallPrompt=e});}
-window.addEventListener('online',()=>offlineReconnect(true));window.addEventListener('offline',()=>{if(cloudUser)saveLabel('آفلاین · داده‌ها محلی ذخیره می‌شوند')});
+window.addEventListener('online',()=>offlineReconnect());window.addEventListener('offline',()=>{if(cloudUser)saveLabel('آفلاین · داده‌ها محلی ذخیره می‌شوند')});
 setInterval(()=>offlineReconnect(),30000);
+
+/* Original Road to Gold curriculum, Jan 2027. */
+const ROAD_ML = [
+  [
+    "Linear Regression / OLS",
+    "مدل ŷ=Xw+b؛ SSE=||Xw−y||². گرادیان 2Xᵀ(Xw−y) و معادله نرمال XᵀXw=Xᵀy. ستون‌های وابسته باعث عدم یکتایی می‌شوند؛ lstsq یا pinv بهتر از وارون مستقیم است. برای بایاس ستون یک اضافه کن.",
+    "x=(1,2), y=(2,5)، بدون بایاس: w=(2+10)/(1+4)=12/5.",
+    "برای x=(1,3)، y=(2,4) بدون بایاس w و SSE کمینه را حساب کن.",
+    "w=14/10=1.4؛ باقیمانده‌ها −0.6 و0.2؛ SSE=.4.",
+    "fit_ols(X,y) با lstsq؛ ستون تکراری، بایاس و پیش‌بینی را تست کن.",
+    "X دو ستون برابر u≠0 و y=u دارد. همه جواب‌های OLS و جواب کم‌نرم؟",
+    "w₁+w₂=1؛ جواب کم‌نرم (1/2,1/2)."
+  ],
+  [
+    "Ridge / Lasso / Elastic Net",
+    "Ridge: SSE+λ||w||²؛ جواب (XᵀX+λI)⁻¹Xᵀy. Lasso: SSE+λ||w||₁؛ جریمه L1 جواب تنک می‌دهد و در صفر زیرگرادیان دارد. Elastic Net ترکیب L1 و L2 است. مقیاس ویژگی و بایاس بدون جریمه مهم‌اند.",
+    "هدف (w−3)²+2|w| → soft threshold=1 → w=2.",
+    "کمینه (w−4)²+2w² و (w−4)²+6|w|؟",
+    "Ridge:4/3؛ Lasso:1.",
+    "Ridge بسته و Lasso با proximal gradient؛ λ صفر، بزرگ و ستون وابسته.",
+    "کمینه (w−2)²+6|w| چیست و چرا؟",
+    "threshold=3 بزرگ‌تر از 2؛ صفر با زیرگرادیان شامل صفر."
+  ],
+  [
+    "Logistic Regression / Softmax",
+    "p=σ(z)=1/(1+exp(−z))، برای y∈{0,1} گرادیان BCE نسبت به z برابر p−y. چندکلاسه: softmax و CE، گرادیان p−onehot. از logsumexp برای پایداری استفاده کن؛ داده کاملاً جداشدنی ممکن است کمینه متناهی نداشته باشد.",
+    "z=0,y=1 → p=.5 و dL/dz=−.5.",
+    "x=(2,−1)، w=0، y=0، نرخ .1؛ یک گام GD.",
+    "p=.5؛ ∇w=(1,−.5)؛ w'=(-.1,.05).",
+    "Logistic و softmax پایدار؛ logits=±1000 و مجموع احتمال‌ها.",
+    "دو نمونه یکسان x=1 با برچسب‌های 0 و1. w بهینه بدون بایاس؟",
+    "گرادیان 2σ(w)−1؛ صفر در w=0 و مشتق دوم مثبت."
+  ],
+  [
+    "KNN / Nearest Centroid",
+    "KNN با فاصله، k همسایه و رأی‌گیری یا میانگین پیش‌بینی می‌کند؛ fit پارامتری ندارد. استانداردسازی، k، معیار فاصله و تساوی مهم‌اند. Nearest Centroid فاصله تا میانگین کلاس را مقایسه می‌کند.",
+    "x=[0,2,3], y=[0,1,1], q=1.8؛ k=1 →1.",
+    "x=[0,1,4,8], y=[0,0,1,1], q=3؛ k=1 و3؟",
+    "نزدیک‌ترین4 →1؛ سه نزدیک4،1،0 →0.",
+    "predict_knn برداری؛ tie کلاس کوچک‌تر و k=n را تست کن.",
+    "چرا ضرب یک ویژگی در1000 می‌تواند KNN را عوض کند ولی تک‌بعد نه؟",
+    "در چند بعد وزن نسبی ویژگی تغییر می‌کند؛ در یک بعد همه فاصله‌ها ضریب مشترک مثبت دارند."
+  ],
+  [
+    "Naive Bayes / Bernoulli / Multinomial / Gaussian",
+    "P(c|x)∝P(c)∏P(xⱼ|c). استقلال شرطی فرض مدل است. Bernoulli برای حضور، Multinomial برای شمارش، Gaussian برای ویژگی پیوسته. در فضای log جمع کن؛ smoothing از احتمال صفر جلوگیری می‌کند.",
+    "prior برابر؛ P(x|A)=.8 و P(x|B)=.2 → P(A|x)=.8.",
+    "prior(A)=1/3؛ P(x|A)=3/4، P(x|B)=1/4؛ posterior؟",
+    "(1/4)/(1/4+1/6)=3/5.",
+    "Multinomial NB با add-one smoothing و log prior؛ واژه جدید و سند خالی.",
+    "در کلاس A شمارش دو واژه (3,1) است. α=1، احتمال واژه دوم؟",
+    "(1+1)/(4+2)=1/3."
+  ],
+  [
+    "LDA / QDA (Gaussian classifiers)",
+    "مدل مولد Gaussian برای هر کلاس: μc، prior و کوواریانس. LDA کوواریانس مشترک دارد و مرز خطی؛ QDA کوواریانس جدا و مرز درجه دوم. کوواریانس تکین به منظم‌سازی نیاز دارد.",
+    "در یک بعد μA=0، μB=4، واریانس مشترک و prior برابر؛ مرز2.",
+    "μA=1، μB=5، واریانس یکسان، prior برابر؛ x=2.8 کدام کلاس؟",
+    "فاصله‌ها1.8 و2.2 → A؛ مرز3.",
+    "LDA با covariance pooled و solve؛ QDA با slogdet و regularization.",
+    "چرا با Σ مشترک جمله xᵀΣ⁻¹x در اختلاف log likelihood حذف می‌شود؟",
+    "در هر دو کلاس یکسان است؛ تنها جمله خطی و ثابت می‌ماند."
+  ],
+  [
+    "Decision Tree / CART",
+    "در هر گره تقسیم دودویی با بیشترین کاهش impurity: Gini=1−∑p² یا entropy=−∑p log p. در رگرسیون کاهش SSE. رشد بی‌حد overfit می‌کند؛ min_samples_leaf و max_depth یا pruning.",
+    "گره (2,2) Gini=.5؛ دو برگ خالص کاهش .5.",
+    "گره (3 مثبت,1 منفی) را به (2,0) و (1,1) تقسیم کن؛ gain Gini؟",
+    "والد3/8؛ وزن برگ‌ها0 و1/4؛ gain=1/8.",
+    "best_split روی نقاط میانی ویژگی یکتا، وزن فرزندان و min leaf.",
+    "اگر split همه نمونه‌ها را یک طرف بفرستد، چرا نامعتبر است؟",
+    "برگ خالی دارد و کاهش impurity اطلاعاتی ایجاد نمی‌کند."
+  ],
+  [
+    "Bagging / Random Forest / Extra Trees",
+    "Bagging روی bootstrap آموزش و میانگین می‌گیرد؛ کاهش واریانس وابسته به هم‌بستگی مدل‌هاست. Random Forest زیرمجموعه تصادفی ویژگی در هر split؛ Extra Trees آستانه تصادفی‌تر. OOB برای نمونه‌های خارج bootstrap.",
+    "M مدل مستقل با واریانس σ² → واریانس میانگین σ²/M.",
+    "M=4، واریانس هر مدل2 و covariance هر جفت1؛ واریانس میانگین؟",
+    "(4×2+12×1)/16=1.25.",
+    "bootstrap با RNG، رأی forest و OOB prediction.",
+    "اگر همه مدل‌ها دقیقاً یک پیش‌بینی کنند، میانگین چه تغییری در واریانس می‌دهد؟",
+    "هیچ؛ خروجی میانگین همان مدل است."
+  ],
+  [
+    "AdaBoost",
+    "y,h∈{−1,+1}؛ خطای وزنی ε، وزن مدل α=.5 log((1−ε)/ε). وزن نمونه exp(−αyh) ضرب و نرمال می‌شود. در مدل ضعیف ε<.5 لازم است؛ نویز برچسب ممکن است وزن زیادی بگیرد.",
+    "ε=1/4 → α=.5 ln3؛ نسبت ضریب وزن غلط به درست3.",
+    "۴ نمونه وزن برابر؛ یک خطا. وزن جدید نمونه غلط و هر درست؟",
+    "غلط1/2؛ هر درست1/6.",
+    "stump وزنی، update توزیع و رأی sign(∑αh)؛ ε صفر و .5.",
+    "اگر ε=.5 باشد α چند است؟",
+    "α=0؛ مدل سهمی ندارد."
+  ],
+  [
+    "Gradient Boosting / XGBoost / LightGBM / CatBoost",
+    "F←F+ηh، h روی گرادیان منفی loss برازش می‌شود. برای MSE با ضریب1/2، residual=y−F. XGBoost مشتق دوم و جریمه برگ؛ LightGBM رشد برگ‌محور؛ CatBoost روش‌های ویژه ویژگی دسته‌ای.",
+    "y=(2,4)، F=(1,1)، residual=(1,3)؛ h=residual و η=.5 →F'=(1.5,2.5).",
+    "y=(1,5)، F=2؛ h بهترین ثابت residual؛ η=.25؛ F'؟",
+    "residual=(-1,3)، mean=1؛ F'=2.25.",
+    "boosting با stump رگرسیون؛ train/val و shrinkage.",
+    "چرا افزایش تعداد درخت با η بزرگ ممکن است خطای validation را افزایش دهد؟",
+    "ظرفیت بیشتر و گام‌های بزرگ‌تر ممکن است overfit کنند؛ validation برای توقف."
+  ],
+  [
+    "SVM / Hinge / Kernel",
+    "Hard-margin: min ||w||²/2 با yᵢ(wᵀxᵢ+b)≥1. Soft-margin: +C∑max(0,1−margin). پهنای حاشیه2/||w||. Kernel ضرب داخلی فضای ویژگی را بدون ساخت صریح آن محاسبه می‌کند؛ RBF با γ.",
+    "نقاط −1 و+1 با برچسب متناظر؛ w=1,b=0، پهنا2.",
+    "برای y=−1,z=.5 hinge loss و مشتق نسبت به z؟",
+    "margin=−.5، loss=1.5، مشتق=1.",
+    "SGD linear SVM با hinge و L2؛ داخل/خارج حاشیه.",
+    "K(x,z)=(1+xz)² در تک بعد، نگاشت ویژگی معتبر؟",
+    "φ(x)=(1,√2 x,x²)."
+  ],
+  [
+    "SVR / Huber / robust regression",
+    "SVR: ε-insensitive loss=max(0,|y−ŷ|−ε) و regularization. MAE نسبت به داده پرت خطی است؛ Huber نزدیک صفر مربعی و دور خطی. انتخاب ε/δ با validation.",
+    "خطای e=3، ε=1 → loss=2.",
+    "Huber δ=2، H=e²/2 اگر |e|≤2، و 2(|e|−1) در غیر این صورت. H(1),H(4)؟",
+    ".5 و6.",
+    "gradient Huber و ε-insensitive؛ بررسی مشتق دو ناحیه.",
+    "e=−.4 و ε=.5؛ گرادیان SVR نسبت به ŷ؟",
+    "درون لوله، صفر."
+  ],
+  [
+    "K-Means / K-Means++ / MiniBatch",
+    "کمینه ∑||xᵢ−μcᵢ||²؛ assign نزدیک‌ترین مرکز، سپس update میانگین. هر مرحله هدف را زیاد نمی‌کند؛ کمینه محلی ممکن است. K-Means++ انتخاب مرکز بعدی متناسب D²؛ MiniBatch تقریب سریع‌تر.",
+    "x=[0,2,10,12] با مراکز0 و10؛ پس از یک iteration مراکز1 و11.",
+    "x=[0,3,7,10] و مراکز0 و10؛ assign و مراکز جدید و SSE؟",
+    "گروه‌ها [0,3] و[7,10]، مراکز1.5 و8.5؛ SSE=9.",
+    "KMeans بدون حلقه نمونه‌ها؛ چند initialization، empty cluster و inertia.",
+    "چرا میانگین بهترین مرکز برای SSE است؟",
+    "مشتق 2∑(μ−xᵢ)=0؛ Hessian مثبت."
+  ],
+  [
+    "Hierarchical Clustering / linkage",
+    "Agglomerative هر نمونه را خوشه مستقل می‌گیرد و نزدیک‌ترین خوشه‌ها را ادغام می‌کند. single=min، complete=max، average=میانگین فاصله جفت‌ها؛ Ward افزایش SSE را کمینه می‌کند. dendrogram امکان cut دارد.",
+    "A={0,2}، B={6}؛ single=4، complete=6، average=5.",
+    "A={1,3},B={7,9}؛ single و complete و average؟",
+    "فاصله‌ها6،8،4،6؛ min4 max8 mean6.",
+    "ماتریس فاصله و agglomerative ساده برای n کوچک.",
+    "چرا single linkage در داده دارای زنجیره نقاط ممکن است خوشه‌های دور را وصل کند؟",
+    "فقط یک جفت نزدیک کافی است؛ زنجیره پل می‌سازد."
+  ],
+  [
+    "DBSCAN / OPTICS / HDBSCAN",
+    "DBSCAN: core اگر در ε-neighborhood حداقل min_samples با خود نقطه باشد؛ border قابل دسترسی از core، noise سایر نقاط. OPTICS ترتیب دسترسی در مقیاس‌ها؛ HDBSCAN سلسله‌مراتب چگالی. چگالی متغیر چالش DBSCAN است.",
+    "نقاط0,1,2,10؛ ε=1، min_samples=3؛1 core،0 و2 border،10 noise.",
+    "0,1,2,3,20؛ ε=1، min_samples=2؛ خوشه و نویز؟",
+    "0 تا3 یک خوشه (همه core)،20 noise.",
+    "DBSCAN روی ماتریس فاصله؛ BFS از core و noise/border.",
+    "چرا افزایش ε تعداد coreها را کاهش نمی‌دهد؟",
+    "همسایگی فقط بزرگ‌تر می‌شود."
+  ],
+  [
+    "Gaussian Mixture / EM",
+    "GMM: p(x)=∑πk N(x|μk,Σk). E-step مسئولیت rᵢk نرمال‌شده؛ M-step π=Nk/n، μ=∑r x/Nk و کوواریانس وزنی. EM likelihood را کاهش نمی‌دهد؛ کوواریانس تکین نیاز به regularization.",
+    "π برابر و چگالی3 و1 در x؛ r=(.75,.25).",
+    "دو نقطه0 و4؛ مسئولیت component1 برابر .25,.75. μ1 و π1؟",
+    "Nk=1؛ μ1=3؛ π1=.5.",
+    "EM تک‌بعد با logsumexp، حداقل واریانس و پایش log likelihood.",
+    "اگر مسئولیت همه نقاط برای component k صفر شود؟",
+    "Nk=0 و تقسیم بر صفر؛ reinitialize یا حذف component."
+  ],
+  [
+    "PCA / SVD / Low Rank",
+    "مرکزسازی X؛ covariance=XᵀX/(n−1). eigenvectorهای بزرگ جهت بیشترین واریانس؛ SVD X=UΣVᵀ، ستون V جهت‌ها. بازسازی رتبه k، خطای فروبنیوس مربعی ∑σᵢ² حذف‌شده. مقیاس و leakage مهم‌اند.",
+    "cov=diag(9,1)، PC1=(1,0) و نسبت واریانس .9.",
+    "σ=(5,3,1)، رتبه1؛ خطای مربعی و نسبت واریانس حفظ‌شده؟",
+    "10؛25/35=5/7.",
+    "PCA با SVD؛ fit فقط train، transform و inverse_transform.",
+    "اگر داده را مرکز نکنیم، جهت اول الزاماً بیشترین واریانس حول میانگین است؟",
+    "نه؛ جهت میانگین ممکن است غالب شود."
+  ],
+  [
+    "Fisher LDA / supervised dimensionality reduction",
+    "Fisher LDA نسبت پراکندگی بین کلاس به درون کلاس را زیاد می‌کند: J(w)=wᵀS_Bw/(wᵀS_Ww). برای دو کلاس w∝S_W⁻¹(μ1−μ2). حداکثر C−1 بعد؛ برخلاف PCA برچسب استفاده می‌شود.",
+    "S_W=I و اختلاف میانگین (2,1)؛ جهت (2,1).",
+    "S_W=diag(4,1)، Δμ=(4,2)؛ جهت؟",
+    "w∝(1,2).",
+    "محاسبه S_W و S_B؛ whiten و eig؛ مقایسه PCA.",
+    "برای۴ کلاس حداکثر چند محور Fisher غیرصفر داریم؟",
+    "حداکثر3 چون rank(S_B)≤C−1."
+  ],
+  [
+    "ICA / NMF / Sparse coding",
+    "ICA مؤلفه‌های مستقل غیرGaussian را جدا می‌کند؛ whiten فقط بی‌هم‌بستگی می‌دهد نه استقلال. NMF: X≈WH، W,H≥0 برای داده نامنفی؛ alternating optimization. Sparse coding ضرایب تنک با L1.",
+    "X=[[2,4],[1,2]]=WH با W=(2,1) و H=(1,2).",
+    "X=[[3,6],[2,4]]، فاکتور نامنفی rank1 بده و ابهام مقیاس.",
+    "W=(3,2) و H=(1,2)؛ Wc و H/c برای c>0 همان حاصل.",
+    "NMF update: H←H⊙WᵀX/(WᵀWH+eps)، W مشابه؛ خطا را پایش کن.",
+    "آیا covariance صفر حتماً استقلال می‌دهد؟ مثال.",
+    "خیر؛ X متقارن و Y=X²، cov=0 اما وابسته."
+  ],
+  [
+    "Isomap / t-SNE / UMAP / manifold",
+    "Isomap فاصله ژئودزیک تقریبی گراف kNN و MDS؛ t-SNE احتمال همسایگی و KL(P||Q) با دنباله سنگین؛ UMAP گراف همسایگی fuzzy و embedding. نمودار برای مشاهده است، نه اثبات وجود خوشه؛ فاصله جهانی ممکن است تحریف شود.",
+    "گراف خطی A-B-C با یال2 و3، فاصله A,C=5.",
+    "A-B=1,B-C=2,A-C=5؛ کوتاه‌ترین A,C؟",
+    "3 از مسیر B.",
+    "گراف kNN + Floyd–Warshall برای n کوچک؛ MDS از B=−.5 J D² J.",
+    "چرا اندازه خوشه t-SNE لزوماً واریانس اصلی نیست؟",
+    "هدف بیشتر حفظ همسایگی محلی است؛ چگالی و مقیاس embedding تغییر می‌کنند."
+  ],
+  [
+    "Anomaly detection / Isolation Forest / LOF / One-class SVM",
+    "Isolation Forest با تقسیم تصادفی نقاط پرت را معمولاً زودتر جدا می‌کند. LOF چگالی محلی را با همسایه‌ها مقایسه می‌کند؛ One-class SVM مرز ناحیه عادی در فضای ویژگی. threshold را روی validation تعیین کن.",
+    "LRD نقطه1 و متوسط LRD همسایه‌ها4؛ LOF≈4.",
+    "LRD نقطه2 و LRD دو همسایه4 و6؛ LOF؟",
+    "(4/2+6/2)/2=2.5.",
+    "امتیاز فاصله kNN و LOF ساده؛ نقطه دور و خوشه کم‌چگالی طبیعی.",
+    "چرا accuracy برای99 عادی و یک anomaly معیار ضعیفی است؟",
+    "همه عادی accuracy=99% اما recall anomaly صفر."
+  ],
+  [
+    "Semi-supervised / Label Propagation / Self-training",
+    "Label propagation برچسب روی گراف شباهت پخش می‌شود؛ labeled clamp می‌شوند. Self-training pseudo-label با اطمینان بالا؛ خطای اولیه می‌تواند تقویت شود. split و class imbalance مهم است.",
+    "وزن3 به A و1 به B؛ احتمال A=.75.",
+    "وزن به A برابر2+1 و B برابر4؛ پیش‌بینی و احتمال A؟",
+    "A=3/7، B=4/7؛ کلاس B.",
+    "گراف kNN، ماتریس انتقال سطرنرمال F←PF؛ clamp labeled و توقف.",
+    "چرا نباید برای pseudo-label از برچسب test استفاده کرد؟",
+    "leakage؛ test دیگر ارزیابی مستقل نیست."
+  ],
+  [
+    "Feature engineering / preprocessing / selection",
+    "StandardScaler با μ و σ فقط train؛ impute، categorical encoding، polynomial features. Filter (MI/correlation)، wrapper (RFE)، embedded (Lasso/tree). Pipeline از leakage در CV جلوگیری می‌کند.",
+    "train=[2,4,6]؛ μ=4؛ مرکز x=8 برابر4؛ σ جمعیتی √(8/3).",
+    "train=[1,3]، σ جمعیتی1؛ test x=5 را استاندارد کن. اگر test جدا fit شود؟",
+    "μ=2 →3؛ fit روی test اطلاعات توزیع test را وارد می‌کند.",
+    "StandardScaler با eps برای ستون ثابت، one-hot با unknown و pipeline.",
+    "ویژگی حاصل از target آینده در پیش‌بینی زمان حال چرا بد است؟",
+    "در زمان پیش‌بینی در دسترس نیست؛ leakage."
+  ],
+  [
+    "Validation / cross-validation / hyperparameter search",
+    "Train برای fit، validation برای انتخاب، test فقط ارزیابی نهایی. K-fold، stratified، group split و time split. Grid/random search، nested CV برای کاهش bias انتخاب. bias–variance و منحنی یادگیری.",
+    "۵-fold با n=100، هر بار80 train و20 validation.",
+    "سه fold با scores .7,.8,.9؛ mean و std جمعیتی؟",
+    ".8 و √(.02/3)≈.08165.",
+    "KFold بدون leakage با RNG و stratified split؛ معیار validation.",
+    "اگر از test برای انتخاب بین100 مدل استفاده کنیم؟",
+    "مدل بر noise test انتخاب می‌شود؛ عملکرد خوش‌بینانه و test دیگر مستقل نیست."
+  ],
+  [
+    "Metrics / imbalance / calibration",
+    "precision=TP/(TP+FP)، recall=TP/(TP+FN)، F1=2PR/(P+R). ROC/PR-AUC، threshold و هزینه خطا. class_weight، oversampling فقط train. Calibration: probability با فراوانی واقعی سازگار؛ Brier و reliability.",
+    "TP=3 FP=1 FN=2؛ P=.75 R=.6، F1=2/3.",
+    "TP=8,FP=2,FN=12,TN=78؛ accuracy، precision، recall، F1؟",
+    ".86؛.8؛.4؛ F1=8/15.",
+    "confusion matrix برداری و sweep threshold؛ PR curve و Brier روی test جدا.",
+    "برای p=.8 و y=0، Brier تک نمونه؟",
+    ".64."
+  ],
+  [
+    "Recommender Systems / Matrix Factorization",
+    "Collaborative filtering از تعامل کاربران/آیتم‌ها؛ content-based از ویژگی. MF: R≈UVᵀ، loss فقط روی تعامل‌های مشاهده‌شده + regularization؛ negative sampling برای implicit. cold-start و split زمانی مهم‌اند.",
+    "u=(1,2)، v=(3,1) → امتیاز5.",
+    "u=(2,−1)، vA=(1,1)، vB=(0,−2)؛ رتبه‌بندی؟",
+    "A=1، B=2؛ B اول.",
+    "SGD برای MF روی triples (u,i,r)؛ regularization، cold-start و RMSE.",
+    "چرا صفر کردن همه خانه‌های نامشخص به‌عنوان rating واقعی مدل را منحرف می‌کند؟",
+    "عدم مشاهده لزوماً عدم علاقه نیست؛ missing با صفر واقعی متفاوت است."
+  ],
+  [
+    "Time Series / forecasting",
+    "ترتیب زمان را حفظ کن؛ lag features، moving average، trend/seasonality، exponential smoothing و ARIMA در حد شهود. forecast horizon و walk-forward validation. هیچ ویژگی‌ای از آینده نباید استفاده شود.",
+    "EMA α=.5، s_old=4، x=10 → s_new=7.",
+    "x=[2,5,8,11]، پیش‌بینی بعد با mean آخر3 و آخرین اختلاف ثابت؟",
+    "mean=8؛ روند اختلاف3 →14.",
+    "lag matrix و walk-forward؛ مقایسه naive last، moving average و linear regression.",
+    "چرا shuffle split روی سری زمانی معمولاً مناسب نیست؟",
+    "ممکن است آینده در train و گذشته در test باشد؛ leakage زمانی."
+  ],
+  [
+    "Reinforcement Learning / bandits / Q-learning",
+    "MDP حالت، عمل، انتقال و پاداش؛ بازده discounted ∑γᵗr. Bellman؛ Q←Q+α(r+γmax Q(s',a')−Q). ε-greedy تعادل exploration/exploitation؛ terminal مقدار آینده صفر.",
+    "Q=2,r=1,γ=.9,maxQ'=4,α=.5 → Q'=3.3.",
+    "Q=0,r=2,γ=.5,maxQ'=6,α=.2؛ Q جدید؟",
+    "هدف5؛ Q'=1.",
+    "ε-greedy bandit و tabular Q-learning در grid؛ terminal و seed.",
+    "اگر γ=0 باشد عامل در Q-learning چه چیزی یاد می‌گیرد؟",
+    "فقط پاداش فوری مورد انتظار."
+  ],
+  [
+    "Ensemble stacking / voting / blending",
+    "Voting میانگین احتمال یا رأی برچسب؛ stacking مدل meta را روی out-of-fold predictions آموزش می‌دهد، نه train prediction پایه‌ها. Blending از holdout استفاده می‌کند. کالیبراسیون و تنوع خطا مهم‌اند.",
+    "سه احتمال .2,.7,.9 با وزن برابر → .6؛ threshold .5 →1.",
+    "وزن‌های .2,.3,.5 و احتمال‌های .1,.6,.8؛ پیش‌بینی؟",
+    ".02+.18+.4=.60 →1.",
+    "OOF predictions از دو مدل و logistic meta؛ test محفوظ.",
+    "چرا meta-model روی پیش‌بینی train پایه‌ها ممکن است overfit کند؟",
+    "in-sample خوش‌بینانه است؛ OOF شبیه داده ندیده است."
+  ],
+  [
+    "پروژه جامع ML / انتخاب مدل",
+    "مسئله را از داده و معیار تعریف کن: baseline، split، pipeline، مدل‌های مقایسه‌ای، ablation، تحلیل خطا. برای داده جدولی Logistic/Ridge و tree ensemble؛ برای فاصله KNN/SVM، برای بدون برچسب clustering/PCA. هیچ الگوریتمی همیشه بهترین نیست.",
+    "baseline F1=.50 و مدل A=.65 با test دست‌نخورده، بهبود validation .15 است.",
+    "داده1000 نمونه با5% مثبت و افراد تکراری؛ طراحی split و معیار و سه baseline.",
+    "group split بر فرد، در صورت امکان حفظ توزیع؛ PR-AUC/F1/recall هزینه‌محور؛ majority، Logistic وزنی، tree ensemble؛ threshold فقط validation.",
+    "synthetic data با seed؛ pipeline حداقل۳ مدل، CV، confusion matrix و تحلیل۵ خطا.",
+    "مدل A train=.99 val=.70 و B train=.85 val=.83؛ انتخاب اولیه؟",
+    "B بر اساس validation؛ A نشانه overfit دارد؛ test هنوز محفوظ."
+  ]
+];
+
+const ROAD_MATH=[["احتمال شرطی و بیز","P(A|B)=P(A∩B)/P(B). با تقسیم فضای نمونه به حالت‌های ناسازگار، P(B)=∑P(B|Aᵢ)P(Aᵢ). برای استقلال، شرطی باید برابر حاشیه‌ای باشد.","فضای ستونی، کرنل و رتبه","Col(A) تصویر تبدیل و Null(A) بردارهایی است که Ax=0. rank+nullity=n. ستون‌های pivot از ماتریس اصلی پایه Col هستند."],["شمارش و ترکیب","در نمونه‌گیری بدون جایگذاری، تعداد حالت‌های هم‌احتمال را با ترکیب بشمار. ترتیب وقتی مهم است که آزمایش مرتب باشد.","دترمینان","تعویض سطر علامت det را عوض می‌کند؛ ضرب سطر در c آن را c برابر می‌کند؛ افزودن مضرب یک سطر به سطر دیگر det را تغییر نمی‌دهد."],["توزیع گسسته و PMF","PMF نامنفی و مجموع آن ۱ است. E[g(X)]=∑g(x)p(x). Var=E[X²]−E[X]²؛ گشتاور دوم به‌تنهایی واریانس نیست.","معکوس و ماتریس‌های خاص","B وارون A است اگر AB=I. اگر N²=0، (I+N)(I−N)=I. برای ماتریس مربعی وارون یک‌طرفه کافی است."],["برنولی، دوجمله‌ای و مجموع","X=sum indicators؛ E[X]=∑p. در استقلال Var=∑p(1−p). دوجمله‌ای با n آزمون مستقل و p ثابت.","پروژکشن و عمود بودن","proj_u x=(uᵀx/uᵀu)u. باقیمانده بر u عمود؛ P=uuᵀ/(uᵀu) متقارن و idempotent است."],["هندسی و انتظار","در آزمایش مستقل تا اولین موفقیت، P(X=k)=(1−p)^(k−1)p و E[X]=1/p؛ حافظه‌ناپذیری.","ویژه‌مقدار و ویژه‌بردار","Av=λv، v≠0. برای مثلثی، λها روی قطر؛ trace مجموع ویژه‌مقدارها و det حاصل‌ضرب آنهاست."],["چگالی پیوسته","∫f=1، احتمال بازه با انتگرال؛ E[X]=∫xf(x)dx. برای پیوسته P(X=a)=0.","پایه و استقلال خطی","ترکیب خطی صفر تنها با ضرایب صفر یعنی استقلال؛ تعداد بردار مستقل حداکثر بعد فضاست."],["امید و واریانس کل","E[X]=E[E[X|Z]]. Var(X)=E[Var(X|Z)]+Var(E[X|Z]). تفاوت پراکندگی درون و بین گروه.","کمترین مربعات","باقیمانده y−Xw بر Col(X) عمود است؛ XᵀXw=Xᵀy. در رتبه ناقص، pinv جواب کم‌نرم را می‌دهد."],["اجتماع رویدادها","P(A∪B)=P(A)+P(B)−P(A∩B). استقلال با ناسازگاری فرق دارد.","ماتریس متقارن و PSD","A متقارن PSD اگر xᵀAx≥0 برای همه x؛ همه ویژه‌مقدارها نامنفی. BᵀB همیشه PSD است."],["کوواریانس و هم‌بستگی","Cov(X,Y)=E[XY]−E[X]E[Y]. Var(X+Y)=VarX+VarY+2Cov. استقلال کوواریانس صفر می‌دهد نه بالعکس.","SVD و رتبه","A=UΣVᵀ. rank تعداد σ مثبت. ||A||F²=∑σ². جهت‌های راست ستون‌های V هستند."],["متغیرهای شاخص","I_A یک اگر A رخ دهد. E[I_A]=P(A). خطی بودن امید به استقلال نیاز ندارد؛ برای واریانس کوواریانس‌ها را لحاظ کن.","رد و دترمینان تبدیل","trace(AB)=trace(BA) برای ابعاد مناسب؛ det(AB)=det A det B. مشابهت A و S⁻¹AS طیف را حفظ می‌کند."]];
+const ROAD_DEEP=[["Tensor و broadcasting","ابعاد از راست هم‌تراز می‌شوند؛ برابر یا یکی باید ۱ باشد. reshape تعداد عناصر را حفظ می‌کند؛ permute ترتیب محورها را عوض می‌کند."],["Autograd و گراف","requires_grad برای متغیر قابل مشتق؛ backward گرادیان loss اسکالر را جمع می‌کند. grad.zero_ یا optimizer.zero_grad قبل گام بعد؛ detach مسیر را قطع می‌کند."],["Linear / MSE","برای X(n,d) و W(d,c)، Ŷ=XW+b. L=||Ŷ−Y||²/n؛ ∇W=2Xᵀ(Ŷ−Y)/n."],["Activation و Backprop","ReLU مشتق ۱ در مثبت و ۰ در منفی دارد؛ sigmoid'=p(1−p)، tanh'=1−tanh². گرادیان مسیرهای مشترک جمع می‌شود."],["Loss و optimizer","CrossEntropyLoss logits خام می‌گیرد؛ MSE برای رگرسیون. SGD w←w−ηg؛ momentum میانگین نمایی سرعت، Adam ممان اول و دوم با اصلاح bias."],["Dataset / DataLoader","Dataset نمونه و برچسب می‌دهد؛ DataLoader batch و shuffle. validation/test بدون shuffle اجباری نیست ولی eval و no_grad لازم‌اند."],["CNN / convolution","برای ورودی H، kernel k، padding p، stride s، dilation=1: Hout=floor((H+2p−k)/s)+1. کانال خروجی تعداد فیلترهاست."],["Pooling / feature maps","Max pooling بزرگ‌ترین پنجره و average میانگین را می‌گیرد. کاهش ابعاد مکانی؛ کانال‌ها معمولاً ثابت."],["BatchNorm و Dropout","BN در train با آمار batch و در eval با running stats؛ dropout در train ماسک و مقیاس 1/(1−p)، در eval هویت."],["Transfer learning","فریز backbone، آموزش head، سپس fine-tune با LR کم؛ model.eval و requires_grad دو مفهوم جدا."],["Image patches / unfold","unfold(dim,size,step) بعد پنجره را آخر اضافه می‌کند؛ تعداد پنجره floor((L−size)/step)+1. ترتیب محورها قبل reshape مهم است."],["Image regression / counting","برای شمارش می‌توان مقدار مستقیم یا density map آموخت؛ مجموع density باید شمارش باشد. split بر تصویر/صحنه برای جلوگیری leakage."],["RNN / sequence","h_t=f(W_h h_{t−1}+W_x x_t+b). وزن‌های مشترک در زمان؛ BPTT، vanishing/exploding gradients؛ clipping کمک می‌کند."],["LSTM / GRU","گیت‌ها مسیر حافظه را کنترل می‌کنند؛ LSTM cell و input/forget/output gate دارد. GRU reset/update؛ مشکل گرادیان کاملاً حذف نمی‌شود."],["Attention / Transformer","Q,K,V؛ softmax(QKᵀ/√d)V. mask مانع نگاه به آینده؛ multi-head و residual و normalization. خروجی توکن‌ها وزن‌دار است."],["Autoencoder","encoder z=f(x)، decoder x̂=g(z)، reconstruction loss. bottleneck از بازسازی بی‌معنا جلوگیری می‌کند؛ anomaly با خطای بازسازی قابل بررسی است."],["GAN / VAE","GAN بازی generator و discriminator؛ VAE reconstruction+KL و reparameterization z=μ+σ⊙ε. آموزش GAN ممکن است ناپایدار باشد."],["Regularization / augmentation","weight decay، dropout، early stopping و augmentation روی train؛ transformation باید label را حفظ کند."],["Optimization / initialization","He برای ReLU، Xavier برای فعال‌سازهای متقارن در شروع. بررسی gradient norm، LR و overfit یک batch."],["Segmentation","خروجی logits پیکسلی (N,C,H,W). Cross entropy و Dice/IoU. mask و تصویر با تبدیل هندسی یکسان تغییر کنند."],["Object detection","box regression و classification؛ IoU=intersection/union؛ NMS حذف boxهای هم‌پوشان با score کمتر. mAP معیار ارزیابی."],["Embedding / metric learning","embedding بردار ویژگی؛ cosine و L2. Contrastive/triplet loss فاصله positive را کم و negative را زیاد می‌کند."],["Graph neural networks","جمع پیام همسایه‌ها و update ویژگی؛ permutation equivariance؛ oversmoothing در عمق بالا."],["Training diagnostics","مقایسه train/validation، baseline و overfit batch کوچک؛ داده/label/shape/NaN و گرادیان را بررسی کن."],["Mixed precision / GPU","device یکسان، dtype درست؛ autocast و GradScaler برای کاهش underflow در FP16. صحت عددی را با FP32 مقایسه کن."],["Numerical stability","softmax: کم کردن max؛ logsumexp؛ BCEWithLogits؛ مراقب exp overflow و division by zero باش."],["Model evaluation","eval() رفتار dropout/BN؛ no_grad() محاسبه گرادیان را غیرفعال می‌کند. metric روی تمام batchها با وزن تعداد نمونه."],["Reproducibility","seed برای random/NumPy/Torch، split ثابت، ذخیره config و state_dict؛ همه عملیات GPU الزاماً deterministic نیستند."],["Deployment / inference","پیش‌پردازش training را حفظ کن؛ batch و latency؛ model.eval و inference_mode؛ ذخیره وزن و نسخه معماری."],["پروژه عملی DL","با داده مصنوعی آفلاین یک مدل کوچک بساز؛ baseline، train/val، نمودار loss، تحلیل shape، تست inference و ثبت نتیجه."]];
+let roadDate='2027-01-02',roadTab='plan',roadDraft=null;
+function roadProb(i){
+ const v=2+Math.floor(i/10),n=4+v;
+ switch(i%10){
+ case 0:return ["دو جعبه با احتمال برابر انتخاب می‌شوند؛ در اولی "+v+" قرمز و ۱ آبی، در دومی ۱ قرمز و "+v+" آبی است. با دیدن قرمز، احتمال انتخاب جعبه اول و استقلال رنگ و جعبه را مشخص کن.","P(R)=1/2؛ P(A|R)="+v+"/"+(v+1)+"؛ با 1/2 برابر نیست، مستقل نیستند."];
+ case 1:return ["از جعبه "+v+" قرمز و ۳ آبی، دو توپ بدون جایگذاری بردار. احتمال هر دو قرمز و دقیقاً یک قرمز؟","تعداد کل C("+ (v+3)+",2). هر دو C("+v+",2)/C("+ (v+3)+",2)؛ یک قرمز "+(v*3)+"/C("+ (v+3)+",2)."];
+ case 2:return ["دو عدد مستقل یکنواخت از ۱ تا "+n+" بردار و M=max آن‌ها. PMF و P(M="+n+")؟","P(M≤k)=k²/"+n+"²؛ P(M=k)=(2k−1)/"+n+"²؛ در k="+n+" برابر "+(2*n-1)+"/"+(n*n)+"."];
+ case 3:return ["X مجموع "+n+" برنولی مستقل با p=1/3 است. E[X] و Var(X) را بیاب.","E="+n+"/3؛ Var="+(2*n)+"/9."];
+ case 4:return ["هر آزمایش مستقل با p=1/"+n+" موفق است. T شماره اولین موفقیت. P(T>2) و E[T]؟","P=(1−1/"+n+")²؛ E="+n+"."];
+ case 5:return ["چگالی X روی [0,"+n+"] برابر c x و خارج صفر است. c و E[X] و Var را بیاب.","c=2/"+(n*n)+"؛ E=2×"+n+"/3؛ E[X²]="+(n*n)+"/2؛ Var="+(n*n)+"/18."];
+ case 6:return ["Z با دو حالت هم‌احتمال؛ میانگین X|Z به ترتیب 0 و "+n+"، واریانس شرطی هر دو 2 است. E[X] و Var(X)؟","E="+n+"/2؛ Var=2+"+(n*n)+"/4 از واریانس کل."];
+ case 7:return ["P(A)=1/2 و P(B)=1/"+n+" مستقل‌اند. P(A∪B) و P(A|A∪B)؟","اجتماع=("+n+"+1)/(2×"+n+")؛ شرطی="+n+"/"+(n+1)+"."];
+ case 8:return ["U,V مستقل با Var(U)="+n+" و Var(V)=2. X=U+V و Y=U−V. Cov(X,Y) و Var(X)؟","Cov="+n+"−2="+(n-2)+"؛ Var(X)="+(n+2)+"."];
+ default:return ["از "+n+" کارت شماره‌دار، ۳ کارت بدون جایگذاری بردار. X تعداد کارت‌های شماره ۱ و ۲ در نمونه. E[X] و P(X=2)؟","E=2×3/"+n+"؛ P(X=2)=C("+(n-2)+",1)/C("+n+",3)."];
+ }
+}
+function roadLA(i){
+ const a=2+Math.floor(i/10);
+ switch(i%10){
+ case 0:return ["A=[[1,"+a+",0],[0,0,1],[0,0,0]]. رتبه، پایه Null و پایه Col؟","rank=2؛ Null=span{(−"+a+",1,0)}؛ Col=span{(1,0,0),(0,1,0)}."];
+ case 1:return ["A=[[1,"+a+"],[2,"+(2*a+1)+"]]. det A؛ اگر سطر دوم را با R₂−2R₁ و سپس جابه‌جایی سطرها تغییر دهیم det؟","det A=1؛ افزودن مضرب سطر آن را ثابت نگه می‌دارد؛ تعویض →−1."];
+ case 2:return ["N=[[0,"+a+"],[0,0]]. ثابت کن I+N وارون‌پذیر است و وارون را صریح بنویس.","N²=0؛ (I+N)(I−N)=I؛ وارون [[1,−"+a+"],[0,1]]."];
+ case 3:return ["x=("+a+",1), u=(1,1). تصویر x روی span(u) و باقیمانده را بده.","p=(("+a+"+1)/2,("+a+"+1)/2)؛ r=(("+a+"−1)/2,(1−"+a+")/2) و uᵀr=0."];
+ case 4:return ["A=[["+a+",1],[0,1]]. ویژه‌مقدارها و یک ویژه‌بردار برای هر کدام؟","λ="+a+": (1,0)؛ λ=1: (1,−"+(a-1)+")."];
+ case 5:return ["v1=(1,0,1),v2=(0,1,1),v3=("+a+",1,"+(a+1)+"). استقلال و بعد span؟","v3="+a+"v1+v2؛ وابسته؛ v1,v2 مستقل، بعد2."];
+ case 6:return ["X=(1,1,"+a+")ᵀ و y=(1,2,"+a+")ᵀ. کمترین مربعات تک پارامتر w و شرط عمودی باقیمانده؟","w=(3+"+(a*a)+")/(2+"+(a*a)+")؛ Xᵀ(y−Xw)=0."];
+ case 7:return ["B=[[1,"+a+"],[0,1]]. اثبات کن BᵀB مثبت معین است و det آن را بده.","xᵀBᵀBx=||Bx||²>0 برای x≠0 چون det B=1؛ det BᵀB=1."];
+ case 8:return ["A=diag("+(a+2)+","+a+",0). rank و خطای فروبنیوس مربعی بهترین تقریب رتبه ۱؟","rank=2؛ خطا="+(a*a)+"."];
+ default:return ["A=[[1,"+a+"],[0,2]], B=[[0,1],[1,0]]. trace(AB) و trace(BA) و det(AB)؟","هر دو trace="+a+"؛ det(AB)=2×(−1)=−2."];
+ }
+}
+function roadDL(i){
+ const a=2+Math.floor(i/10),k=a+2;
+ switch(i%10){
+ case 0:return ["x="+a+", w=1, h=ReLU(wx), ŷ=wh، L=(ŷ−0)²/2. dL/dw با وزن مشترک؟","برای w>0، ŷ="+a+"w²؛ L="+(a*a)+"w⁴/2؛ dL/dw=2×"+(a*a)+"w³؛ در1 برابر "+(2*a*a)+"."];
+ case 1:return ["z=wx، x="+a+"، w=0، y=1، BCE با sigmoid. گرادیان w و یک گام GD با η=.1؟","p=.5؛ g=(p−y)x=−"+a+"/2؛ w'="+a+"/20."];
+ case 2:return ["X=(1,"+a+")ᵀ، y=(1,0)ᵀ، w=1. L=||Xw−y||²/2. گرادیان و Hessian؟","g=Xᵀ(Xw−y)="+(a*a)+"؛ Hessian="+(1+a*a)+"."];
+ case 3:return ["دو مسیر loss: L=(w+1)²+(2w−"+a+")². در w=0 گرادیان؟","2(w+1)+4(2w−"+a+")؛ در0 = "+(2-4*a)+"."];
+ case 4:return ["logits=(1000,1000,1000). softmax و CE برای کلاس اول و روش پایدار؟","هرکدام1/3؛ CE=ln3؛ کم کردن max قبل exp."];
+ case 5:return ["تصویر "+(2*k)+"×"+(2*k)+"، conv k=3,p=1,s=2، Cin=3,Cout="+a+". شکل خروجی و تعداد وزن بدون bias؟",k+"×"+k+" با "+a+" کانال؛ "+(a*3*9)+" وزن."];
+ case 6:return ["max pooling روی [["+a+",1],[0,"+(a+1)+"]] با پنجره2؛ خروجی و گرادیان نسبت به ورودی اگر گرادیان خروجی1 باشد؟","خروجی "+(a+1)+"؛ گرادیان فقط خانه پایین راست1 و بقیه0."];
+ case 7:return ["Dropout با p=.25 و x="+a+". خروجی هنگام نگه‌داری و امید خروجی در train (inverted dropout)؟","نگه‌داری="+a+"/.75؛ امید="+a+"؛ eval همان x."];
+ case 8:return ["z=w×"+a+"، h=tanh(z)، L=h. در w=0 گرادیان؟","dL/dw=(1−tanh²(0))×"+a+"="+a+"."];
+ default:return ["یک کانال با مقادیر batch (0,"+(2*a)+") و BN بدون eps و affine. mean و variance جمعیتی و خروجی؟","μ="+a+"؛ var="+(a*a)+"؛ خروجی (−1,+1)."];
+ }
+}
+function roadTorch(i){
+ const a=2+Math.floor(i/10),b=a+1;
+ switch(i%10){
+ case 0:return ["X شکل ("+a+",3,8,8). X.unfold(2,4,4).unfold(3,4,4) چه شکلی دارد؟ پچ بالا-راست نمونه اول را استخراج کن.","("+a+",3,2,2,4,4)؛ B[0,:,0,1,:,:] شکل (3,4,4)."];
+ case 1:return ["X شکل ("+a+",1,4)، Y شکل (1,"+b+",4). شکل X+Y و X.add(Y).sum(-1)؟","("+a+","+b+",4)؛ ("+a+","+b+")."];
+ case 2:return ["X شکل ("+a+",5)، W شکل (5,"+b+")، b شکل ("+b+",). Y=X@W+b؛ شکل Y و Y.mean(0,keepdim=True)؟","("+a+","+b+")؛ (1,"+b+")."];
+ case 3:return ["x=torch.tensor("+a+".,requires_grad=True); y=x*x; y.backward(); z=3*x; z.backward(). مقدار x.grad؟","گرادیان‌ها جمع می‌شوند: 2×"+a+"+3="+(2*a+3)+"؛ صفر کردن قبل از backward مستقل."];
+ case 4:return ["X شکل ("+a+",3,4) و X.transpose(1,2).reshape("+a+",-1)؛ شکل و ترتیب محورها؟","پس از transpose ("+a+",4,3)؛ reshape ("+a+",12)، ترتیب عناصر مطابق transpose."];
+ case 5:return ["X شکل ("+a+",4)، Q شکل ("+b+",4). یک خط کد برای فاصله مربعی جفتی و شکل؟","((X[:,None,:]-Q[None,:,:])**2).sum(-1)؛ ("+a+","+b+")."];
+ case 6:return ["logits شکل ("+a+",5) و target با labelهای صحیح. شکل و dtype target برای CrossEntropyLoss؟","("+a+",)، torch.long، label در [0,4]؛ logits بدون softmax."];
+ case 7:return ["X شکل ("+a+",3,8,8)، Conv2d(3,5,kernel_size=3,padding=1,stride=2). شکل خروجی؟","("+a+",5,4,4)."];
+ case 8:return ["x=torch.tensor("+a+".,requires_grad=True); y=x.detach()*2; آیا y.requires_grad؟ آیا y.backward() بدون تغییر ممکن است؟","False؛ گراف قطع شده و backward روی y به‌تنهایی خطا می‌دهد."];
+ default:return ["X شکل ("+a+",6)، idx شکل ("+a+",2) با index معتبر. X.gather(1,idx) چه شکلی؟ آیا هر سطر مستقل انتخاب می‌شود؟","("+a+",2)؛ بله، اندیس‌ها برای محور1 در هر سطر اعمال می‌شوند."];
+ }
+}
+function roadInRange(date){return typeof date==='string'&&date>='2027-01-02'&&date<='2027-01-31'&&/^\d{4}-\d{2}-\d{2}$/.test(date)}
+function roadIndex(date){return Math.floor((Date.parse(date+'T00:00:00Z')-Date.UTC(2027,0,2))/86400000)}
+function roadDateAt(i){return new Date(Date.UTC(2027,0,2+i)).toISOString().slice(0,10)}
+function roadNext(date){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function roadDefaults(date){
+ const weekday=new Date(date+'T12:00:00').getDay();
+ const defaults={0:['08:00','22:15','',''],1:['06:30','23:00','08:00','11:00'],2:['08:00','22:00','',''],3:['06:00','22:00','07:15','10:05'],4:['06:00','22:30','07:30','14:00'],5:['09:00','00:00','11:10','15:00'],6:['08:00','23:00','','']};
+ const [wake,bed,cls,ce]=defaults[weekday];return {wake,bed,cls,ce,target:cls?360:540,...(state.roadSettings?.[date]||{})};
+}
+function roadBuild(date,cfg){
+ if(!roadInRange(date)||!validClock(cfg.wake)||!validClock(cfg.bed)||!Number.isInteger(Number(cfg.target))||cfg.target<60||cfg.target>600)return {error:'ساعت‌ها و هدف ۶۰ تا ۶۰۰ دقیقه را بررسی کن.'};
+ const w=mins(cfg.wake),raw=mins(cfg.bed),bed=raw<=w?raw+1440:raw,target=Number(cfg.target),i=roadIndex(date),math=ROAD_MATH[i%10],deep=ROAD_DEEP[i],ml=ROAD_ML[i];
+ if(bed-w>960||bed-w<300)return {error:'برنامه باید دست‌کم ۸ ساعت فرصت خواب داشته باشد.'};
+ const fixed=[];const add=(a,b,cat,title,detail)=>fixed.push({a,b,cat,title,detail});
+ add(w,w+20,'routine','بیداری و صبحانه','آب، نور و صبحانه؛ آماده‌سازی آزمون.');
+ add(bed-30,bed,'routine','گزارش و آمادگی خواب','زمان واقعی را ثبت کن؛ خواب را عقب نینداز.');
+ const school=!!cfg.cls||!!cfg.ce;
+ let cs=0,ce=0;
+ if(school){
+  if(!validClock(cfg.cls)||!validClock(cfg.ce))return {error:'ساعت شروع و پایان کلاس را کامل کن.'};
+  cs=mins(cfg.cls);ce=mins(cfg.ce);if(ce<=cs||cs-40<w+20||ce+45>bed-30)return {error:'کلاس و رفت‌وآمد با پنجره بیداری سازگار نیست.'};
+  add(cs-40,cs,'routine','آماده‌سازی و رفتن به کلاس','۴۰ دقیقه فرضی؛ در ویرایش برنامه قابل تغییر.');
+  add(cs,ce,'school','کلاس / مدرسه','بازه پیشنهادی قابل ویرایش؛ حضور و یادداشت موضوع واقعی.');
+  add(ce,ce+45,'meal','بازگشت و ناهار','۴۵ دقیقه پیشنهادی؛ زمان مسیر و غذا را متناسب کن.');
+ }else{const lunch=Math.max(w+180,780);add(lunch,lunch+45,'meal','ناهار و استراحت','غذا و بازیابی.');}
+ const fits=(a,b)=>a>=w+20&&b<=bed-30&&!fixed.some(x=>a<x.b&&b>x.a);
+ const dinner=[1170,school?ce+45:1080,school?cs-75:1080,bed-90].find(a=>fits(a,a+30));
+ if(dinner==null)return {error:'زمان مناسب شام پیدا نشد؛ ساعت‌ها را تنظیم کن.'};
+ add(dinner,dinner+30,'meal','شام','وعده کامل؛ بدون مطالعه.');
+ fixed.sort((x,y)=>x.a-y.a);
+ if(fixed.some((x,j)=>x.a<w||x.b>bed||x.a>=x.b||(j&&fixed[j-1].b>x.a)))return {error:'بازه‌های ثابت هم‌پوشانی دارند.'};
+ const exam=Math.min(40,Math.floor(target/3)),rest=target-exam;
+ const weights=[.27,.18,.18,.25,.12],n=weights.map(x=>Math.floor(x*rest));n[4]+=rest-n.reduce((a,b)=>a+b,0);
+ const q=[
+ [exam,'آزمون روزانه '+String(i+4).padStart(3,'0'),'آزمون تشریحی در بخش مسیر طلا؛ بدون منبع. زمان‌سنج ۴۰ دقیقه؛ اگر بودجه کمتر است زمان پارت را ملاک قرار بده.'],
+ [n[0],'ML | '+ml[0],'درسنامه، مثال حل‌شده، مسئله مستقل و تمرین پیاده‌سازی در مسیر طلا. '+ml[5]],
+ [n[1],'احتمال | '+math[0],'درسنامه و تمرین آفلاین مسیر طلا؛ سپس Ross از آخرین نقطه توقف واقعی در نسخه کتاب موجود.'],
+ [n[2],'جبر خطی | '+math[2],'درسنامه و تمرین مسیر طلا؛ ادامه Lay از آخرین نقطه توقف، اثبات مستقیم و تمرین کتاب.'],
+ [n[3],'DL / PyTorch | '+deep[0],'درسنامه مسیر طلا، تمرین محاسباتی و کدنویسی مستقل؛ شکل تنسورها و تست مرزی.'],
+ [n[4],'تحلیل آزمون و دفتر خطا','تصحیح پس از ارسال؛ امتیاز مستقل را ثبت کن، یک خطا را دوباره حل کن و نقطه توقف را بنویس.']
+ ].filter(x=>x[0]>0).map(([remaining,title,detail])=>({remaining,title,detail,part:0}));
+ const tasks=[];let seq=0;
+ const push=(a,b,cat,title,detail)=>{if(b<=a)return;tasks.push({id:'rtg'+date.replaceAll('-','')+String(++seq).padStart(3,'0'),start:modClock(a),end:modClock(b),cat,title,detail,anchor:cfg.wake})};
+ function gap(a,b){
+  while(a<b&&q.length){
+   const item=q[0],avail=b-a;
+   if((item.title.startsWith('آزمون')&&avail<item.remaining)||(avail<15&&avail<item.remaining))break;
+   const len=Math.min(avail,item.remaining);
+   if(len<item.remaining&&len>=25&&avail===len){/* split at fixed activity */}
+   item.part++;push(a,a+len,'study',item.title+(item.part>1?' · ادامه '+item.part:''),item.detail);
+   item.remaining-=len;a+=len;
+   if(item.remaining===0)q.shift();
+   if(q.length&&b-a>=15){const r=Math.min(10,b-a);push(a,a+r,'break','استراحت کوتاه','آب، حرکت و دوری از شبکه اجتماعی.');a+=r}
+  }
+  if(a<b)push(a,b,'routine','زمان شخصی / حاشیه اطمینان','آماده‌سازی، کار شخصی یا استراحت؛ در صورت تأخیر از این بازه استفاده کن.');
+ }
+ let cursor=w;
+ for(const f of fixed){gap(cursor,f.a);push(f.a,f.b,f.cat,f.title,f.detail);cursor=f.b}
+ gap(cursor,bed);
+ if(q.length)return {error:'با این کلاس و ساعت خواب، هدف مطالعه جا نمی‌شود؛ هدف را کاهش بده یا زمان بیداری/کلاس را اصلاح کن.'};
+ push(bed,w+1440,'sleep','خواب شب','حداقل ۸ ساعت فرصت خواب؛ مطابق روز بعد تنظیم شود.');
+ return {tasks,target,type:school?'school':'free',cfg};
+}
+function roadDay(date,p){return {type:p.type,target:p.target,tasks:p.tasks,done:{},habits:{},logs:[],goals:['آزمون مستقل و مدیریت زمان','درسنامه و تمرین ML + ریاضی','تمرین عملی و تحلیل خطا'],dump:'',night:'',sleep:0,phone:0,focus:5,energy:5,errors:0,notes:'ROAD TO GOLD · بسته ۳۰ روزه آفلاین. ساعات کلاس و رفت‌وآمد پیش‌فرض پیشنهادی و قابل ویرایش‌اند. محتوای کامل در بخش مسیر طلا.',next:'',partAlerts:{}}}
+function roadEnsureTomorrow(){
+ if(!$('#authGate')?.hidden)return;
+ const now=new Date(),date=roadNext(today());
+ if(now.getHours()<12||!roadInRange(date)||state.days[date])return;
+ const p=roadBuild(date,roadDefaults(date));if(!p.error){state.days[date]=roadDay(date,p);save();}
+}
+function roadTodayCard(){
+ const tm=roadNext(today()),after=new Date().getHours()>=12,d=roadInRange(selected)?selected:roadInRange(tm)?tm:null;if(!d)return '';
+ const topic=ROAD_ML[roadIndex(d)][0];
+ return '<div class="panel road-banner"><div><strong>ROAD TO GOLD · مسیر ۳۰ روزه</strong><p>'+esc(topic)+'</p><small>درسنامه، آزمون و برنامه آفلاین '+(after&&roadInRange(tm)?'· برنامه فردا در دسترس است':'')+'</small></div><div class="row"><button class="primary" onclick="roadOpen(\''+d+'\',\'lesson\')">محتوای روز</button>'+(after&&roadInRange(tm)?'<button onclick="roadOpen(\''+tm+'\',\'plan\')">برنامه فردا</button>':'')+'</div></div>';
+}
+function roadOpen(date,tab='plan'){if(roadInRange(date))roadDate=date;roadTab=tab;roadDraft=null;go('road')}
+function roadSelect(date){if(roadInRange(date)){roadDate=date;roadDraft=null;render()}}
+function roadSetTab(tab){roadTab=tab;roadDraft=null;render()}
+function roadExam(date){
+ const i=roadIndex(date),m=ROAD_ML[(i+29)%30];
+ return [['احتمال',...roadProb(i)],['جبر خطی',...roadLA(i)],['ML',m[6],m[7]],['DL',...roadDL(i)],['PyTorch',...roadTorch(i)]];
+}
+function roadExerciseHTML(title,lesson,pair){return '<article class="road-study"><h3>'+esc(title)+'</h3><p>'+esc(lesson)+'</p><div class="road-question">'+esc(pair[0])+'</div><details><summary>پاسخ تشریحی / کلید</summary><p>'+esc(pair[1])+'</p></details></article>'}
+function roadLesson(date){
+ const i=roadIndex(date),m=ROAD_ML[i],a=ROAD_MATH[i%10],d=ROAD_DEEP[i];
+ return '<div class="panel road-study"><span class="road-kicker">MACHINE LEARNING · '+fa(i+1)+'/۳۰</span><h2>'+esc(m[0])+'</h2><h3>درسنامه</h3><p>'+esc(m[1])+'</p><h3>مثال حل‌شده</h3><p>'+esc(m[2])+'</p><h3>مسئله مستقل</h3><div class="road-question">'+esc(m[3])+'</div><details><summary>پاسخ مسئله</summary><p>'+esc(m[4])+'</p></details><h3>تمرین پیاده‌سازی</h3><p>'+esc(m[5])+'</p><p class="muted">ابتدا با NumPy/PyTorch و داده کوچک مصنوعی؛ ابتدا پیش‌بینی شکل و نتیجه، بعد تست. کد و خروجی را در دفتر یا فایل محلی ثبت کن.</p></div><div class="panel">'+roadExerciseHTML(a[0],a[1],roadProb(i+30))+roadExerciseHTML(a[2],a[3],roadLA(i+30))+roadExerciseHTML(d[0],d[1],roadDL(i+30))+roadExerciseHTML('تمرین عملی PyTorch','قبل از اجرای کد، شکل یا مقدار خروجی را دستی پیش‌بینی کن؛ پس از حل با محیط محلی بررسی کن.',roadTorch(i+30))+'</div>';
+}
+function roadReadConfig(){return {wake:$('#roadWake').value,bed:$('#roadBed').value,cls:$('#roadClass').value,ce:$('#roadClassEnd').value,target:Number($('#roadTarget').value)}}
+function roadPreview(){const cfg=roadReadConfig();roadDraft=roadBuild(roadDate,cfg);$('#roadPreview').innerHTML=roadPlanRows(roadDraft)}
+function roadPlanRows(p){if(!p)return '';if(p.error)return '<p class="muted">'+esc(p.error)+'</p>';
+ return '<div class="road-preview"><h3>'+fmt(p.target)+' مطالعه مستقل</h3>'+p.tasks.map(t=>'<div class="road-plan-row"><b dir="ltr">'+esc(t.start)+' – '+esc(t.end)+'</b><span>'+esc(t.title)+'</span><small>'+esc(categories[t.cat])+'</small></div>').join('')+'<button class="primary" onclick="roadApply()">ذخیره در برنامه روزانه</button></div>'}
+async function roadApply(){
+ const date=roadDate,p=roadDraft||roadBuild(date,roadReadConfig());
+ if(p.error)return brainFeedback(p.error);
+ const old=state.days[date];
+ if(old&&(old.logs.length||Object.values(old.done).some(Boolean)))return brainFeedback('این روز گزارش یا فعالیت انجام‌شده دارد؛ برای حفظ سوابق، ساعت‌ها را از صفحه روز من ویرایش کن.');
+ if(old&&!await brainConfirm('برنامهٔ ذخیره‌شده این تاریخ جایگزین شود؟'))return;
+ const again=state.days[date];if(again&&(again.logs.length||Object.values(again.done).some(Boolean)))return brainFeedback('در این فاصله گزارش ثبت شده؛ برنامه جایگزین نشد.');
+ state.roadSettings??={};state.roadSettings[date]=p.cfg;
+ state.days[date]=again?{...again,type:p.type,target:p.target,tasks:p.tasks,done:{},partAlerts:{},goals:roadDay(date,p).goals}:roadDay(date,p);
+ save();selected=date;go('today');
+}
+function roadPlan(date){
+ const c=roadDefaults(date),existing=state.days[date],p=roadDraft||roadBuild(date,c);
+ return '<div class="panel"><h2>تنظیم برنامه روزانه</h2><p class="muted">ساعات کلاس پیش‌فرض پیشنهادی هستند؛ اگر کلاس نداری هر دو ساعت کلاس را خالی بگذار. هدف پیش‌فرض: ۶ ساعت روز کلاس و ۹ ساعت روز آزاد. حداقل ۸ ساعت فرصت خواب.</p><div class="road-form"><label>بیداری<input id="roadWake" type="time" value="'+esc(c.wake)+'"></label><label>خواب<input id="roadBed" type="time" value="'+esc(c.bed)+'"></label><label>شروع کلاس<input id="roadClass" type="time" value="'+esc(c.cls)+'"></label><label>پایان کلاس<input id="roadClassEnd" type="time" value="'+esc(c.ce)+'"></label><label>هدف مطالعه (دقیقه)<input id="roadTarget" type="number" min="60" max="600" value="'+esc(c.target)+'"></label></div><div class="row"><button onclick="roadPreview()">محاسبه / پیش‌نمایش</button>'+(existing?'<button onclick="selected=roadDate;go(\'today\')">باز کردن برنامه ذخیره‌شده و ویرایش پارت‌ها</button>':'')+'</div><div id="roadPreview">'+roadPlanRows(p)+'</div></div>';
+}
+function roadRecord(date){return state.roadExams?.[date]||null}
+function roadStart(){const date=roadDate;if(roadRecord(date))return;state.roadExams??={};state.roadExams[date]={started:Date.now(),deadline:Date.now()+2400000,submitted:0,answers:Array(5).fill(''),points:Array(5).fill(null),notes:''};save();render()}
+function roadAnswer(index,value){const r=roadRecord(roadDate);if(!r||r.submitted||Date.now()>=r.deadline)return;r.answers[index]=String(value).slice(0,10000);save()}
+function roadPoint(index,value){const r=roadRecord(roadDate);if(!r?.submitted)return;r.points[index]=value===''?null:Math.min(20,Math.max(0,Math.round(Number(value)||0)));save();const el=$('#roadTotal');if(el)el.textContent=fa(r.points.reduce((s,n)=>s+(n||0),0))+'/۱۰۰'}
+async function roadSubmit(){const date=roadDate,r=roadRecord(date);if(!r||r.submitted)return;if(!await brainConfirm('آزمون نهایی شود؟ پاسخ‌ها قفل و کلید نمایش داده می‌شود.'))return;r.submitted=Date.now();save();if(page==='road'&&roadDate===date)render()}
+function roadTimerTick(){
+ const records=state.roadExams||{};let change=false,visible=false;
+ for(const [date,r] of Object.entries(records)){if(r?.started&&!r.submitted&&Date.now()>=r.deadline){r.submitted=r.deadline;change=true;if(page==='road'&&roadDate===date&&roadTab==='exam')visible=true}}
+ if(change){save();if(visible)render()}
+ const e=$('#roadExamClock'),r=roadRecord(roadDate);if(e&&r&&!r.submitted){const n=Math.max(0,Math.ceil((r.deadline-Date.now())/1000));e.textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+}
+function roadExamHTML(date){
+ const r=roadRecord(date),items=roadExam(date),i=roadIndex(date);
+ let intro='<div class="panel"><h2>آزمون تشریحی '+String(i+4).padStart(3,'0')+'</h2><p>۴۰ دقیقه · ۵ سؤال × ۲۰ نمره · پاسخ‌نامه پس از تحویل. نمره‌دهی خوداظهاری با کلید؛ تصحیح خودکار تشریحی نیست.</p>';
+ if(!r)return intro+'<p class="muted">آزمون مستقل: ۱۰ دقیقه احتمال، ۸ جبر، ۸ ML، ۶ DL، ۵ PyTorch، ۳ مرور. بدون منابع و اجرای کد.</p><button class="primary" onclick="roadStart()">شروع آزمون</button></div>';
+ if(r.submitted)intro+='<h3>ثبت نمره <span id="roadTotal">'+fa(r.points.reduce((s,n)=>s+(n||0),0))+'/۱۰۰</span></h3><p class="muted">برای هر سؤال ۱۲ نمره روند، ۸ نمره نتیجه و دلیل؛ بدون پاسخ صفر. کمک را در گزارش خطا ثبت کن.</p>';
+ else{const n=Math.max(0,Math.ceil((r.deadline-Date.now())/1000));intro+='<div class="timer" id="roadExamClock" dir="ltr">'+String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')+'</div>'}
+ return intro+'</div>'+items.map(([name,q,a],j)=>'<article class="panel road-study"><h3>'+fa(j+1)+'. '+esc(name)+' · ۲۰ نمره</h3><div class="road-question">'+esc(q)+'</div><label>پاسخ شما<textarea '+(r.submitted?'readonly':'')+' oninput="roadAnswer('+j+',this.value)" placeholder="محاسبات، استدلال یا کد…">'+esc(r.answers[j]||'')+'</textarea></label>'+(r.submitted?'<h3>کلید و مسیر حل</h3><p>'+esc(a)+'</p><label>نمره (۰ تا ۲۰)<input type="number" min="0" max="20" value="'+esc(r.points[j]??'')+'" oninput="roadPoint('+j+',this.value)"></label>':'')+'</article>').join('')+(r.submitted?'<div class="panel"><label>دفتر خطا<textarea oninput="roadRecord(roadDate).notes=this.value;save()">'+esc(r.notes||'')+'</textarea></label></div>':'<button class="primary" onclick="roadSubmit()">تحویل آزمون و مشاهده کلید</button>');
+}
+function renderRoad(){
+ if(!roadInRange(roadDate))roadDate=roadInRange(selected)?selected:'2027-01-02';
+ const i=roadIndex(roadDate),completed=Object.values(state.roadExams||{}).filter(x=>x?.submitted).length;
+ return '<div class="panel hero road-hero"><span class="road-kicker">ROAD TO GOLD / OFFLINE EDITION</span><h2>مسیر طلا · ۳۰ روز</h2><p>از ۱۲ دی تا ۱۱ بهمن ۱۴۰۵ (۲ تا ۳۱ ژانویه ۲۰۲۷) · '+fa(completed)+' آزمون تحویل‌شده</p><p class="muted">این بسته مستقل از ChatGPT و اینترنت است. برنامه هر تاریخ قابل ویرایش است؛ از ساعت ۱۲ ظهر، برنامه فردا در «روز من» آماده می‌شود. محتوای تمام روزها از قبل در دسترس است.</p><div class="row"><button onclick="roadSelect(roadDateAt(Math.max(0,roadIndex(roadDate)-1)))">روز قبل</button><input aria-label="تاریخ بسته" type="date" min="2027-01-02" max="2027-01-31" value="'+roadDate+'" onchange="roadSelect(this.value)" style="width:auto"><button onclick="roadSelect(roadDateAt(Math.min(29,roadIndex(roadDate)+1)))">روز بعد</button></div><h3>'+esc(dateLabel(roadDate))+' · '+esc(ROAD_ML[i][0])+'</h3><div class="road-tabs">'+[['plan','برنامه'],['lesson','درسنامه و تمرین'],['exam','آزمون روز'],['library','آرشیو ۳۰ روزه']].map(([key,title])=>'<button class="'+(roadTab===key?'primary':'')+'" onclick="roadSetTab(\''+key+'\')">'+title+'</button>').join('')+'</div></div>'+(roadTab==='plan'?roadPlan(roadDate):roadTab==='lesson'?roadLesson(roadDate):roadTab==='exam'?roadExamHTML(roadDate):'<div class="panel road-library">'+ROAD_ML.map((m,j)=>'<div class="road-library-row"><div><small>'+esc(dateLabel(roadDateAt(j)))+' · آزمون '+String(j+4).padStart(3,'0')+'</small><h3>'+esc(m[0])+'</h3><small>'+ (roadRecord(roadDateAt(j))?.submitted?'تحویل‌شده':roadRecord(roadDateAt(j))?'در حال اجرا':'آماده')+'</small></div><div class="row"><button onclick="roadOpen(\''+roadDateAt(j)+'\',\'plan\')">برنامه</button><button onclick="roadOpen(\''+roadDateAt(j)+'\',\'lesson\')">درس</button><button onclick="roadOpen(\''+roadDateAt(j)+'\',\'exam\')">آزمون</button></div></div>').join('')+'</div>');
+}
+setInterval(()=>{roadEnsureTomorrow();roadTimerTick()},1000);
 
 $('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});if($('#mobileNav'))$('#mobileNav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});$('#themeBtn').onclick=cycleTheme;bindSafeBackdrop($('#modal'),closeModal);document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();toggleMobileMore(false)}});document.addEventListener('click',e=>{if(!e.target.closest('#mobileMorePanel')&&!e.target.closest('#mobileMoreBtn'))toggleMobileMore(false)});$('#authPassword').addEventListener('keydown',e=>{if(e.key==='Enter')authAction('login')});$('#authOtpCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,6)});$('#authOtpCode').addEventListener('keydown',e=>{if(e.key==='Enter')verifyBrainSignupOtp()});if(cloud)cloud.auth.onAuthStateChange((event,session)=>{if(authBusy)return;if(cloudUser&&session&&session.user.id!==cloudUser.id){$('#authGate').hidden=false;cloudReady=false;setTimeout(()=>location.reload(),0)}else if(cloudUser&&event==='SIGNED_OUT'){cloudReady=false;saveLabel('نشست ابری پایان یافته؛ دادهٔ محلی محفوظ است. برای همگام‌سازی وارد شو.')}});initCloudApp();
 </script></body></html>

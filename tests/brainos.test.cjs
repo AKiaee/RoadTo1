@@ -165,3 +165,10 @@ vm.runInContext('useAccountStorage(null)',context);
 assert.equal(vm.runInContext("storageKey.endsWith('-guest')",context),true,'Guest mode is separate from signed-in accounts');
 assert.doesNotMatch(source,/\balert\(/,'Native error alerts should be replaced with themed feedback');
 console.log('BrainOS checks passed: syntax, static IDs, offline mode, time picker, target validation, logging, and group shifts.');
+
+// 30-day curriculum coverage, schedule invariants and safe offline merges.
+assert.equal(vm.runInContext('ROAD_ML.length',context),30);
+assert.equal(vm.runInContext('ROAD_DEEP.length',context),30);
+assert.equal(vm.runInContext("Array.from({length:30},(_,i)=>{const date=roadDateAt(i),p=roadBuild(date,roadDefaults(date));if(p.error)return date+': '+p.error;return p.tasks.reduce((n,t)=>n+duration(t),0)===1440&&p.tasks.filter(t=>t.cat==='study').reduce((n,t)=>n+duration(t),0)===p.target&&p.tasks.every((t,j)=>!j||p.tasks[j-1].end===t.start)&&roadExam(date).length===5?true:date}).filter(x=>x!==true).join(',')",context),'');
+assert.equal(vm.runInContext("offlineMerge({a:1,b:1},{a:2,b:1},{a:1,b:3}).ok",context),true);
+assert.equal(vm.runInContext("offlineMerge({a:1},{a:2},{a:3}).ok",context),false);

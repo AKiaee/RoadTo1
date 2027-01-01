@@ -4,6 +4,8 @@ const http = require('node:http');
 const fs = require('node:fs');
 const html = fs.readFileSync('index.html');
 const server = http.createServer((req,res)=>{
+ if(req.url==='/sw.js'){res.writeHead(200,{'Content-Type':'application/javascript'});return res.end(fs.readFileSync('sw.js'))}
+ if(req.url==='/manifest.webmanifest'){res.writeHead(200,{'Content-Type':'application/manifest+json'});return res.end(fs.readFileSync('manifest.webmanifest'))}
  if(req.url==='/favicon.svg'){res.writeHead(200,{'Content-Type':'image/svg+xml'});return res.end(fs.readFileSync('favicon.svg'))}
  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html)
 });
@@ -86,10 +88,22 @@ const server = http.createServer((req,res)=>{
    assert.equal(await page.locator('#lstart').inputValue(),'18:15');
    await page.locator('#dialog button.primary').click();
    assert.equal(await page.evaluate(()=>day().logs.some(l=>l.title==='Browser regression'&&l.minutes===37)),true);
-   for(const name of ['plan','auto','focus','protocol','review','settings','today']){
+   for(const name of ['plan','auto','focus','protocol','review','settings','road','today']){
     await page.evaluate(p=>go(p),name);
     assert.ok((await page.locator('#main').innerText()).trim().length>20,'Page '+name+' renders');
    }
+   await page.evaluate(()=>roadOpen('2027-01-02','exam'));
+   await page.locator('#main button').filter({hasText:'شروع آزمون'}).click();
+   await page.locator('#main textarea').first().fill('offline exam test');
+   await page.evaluate(()=>roadOpen('2027-01-02','lesson'));
+   assert.ok((await page.locator('#main').innerText()).includes('Linear Regression'));
+   await page.evaluate(()=>navigator.serviceWorker.ready);
+   await context.setOffline(true);
+   await page.reload({waitUntil:'domcontentloaded'});
+   if(await page.locator('#authGate').isVisible())await page.locator('#authGate button[onclick="continueLocalMode()"]').click();
+   await page.evaluate(()=>roadOpen('2027-01-02','exam'));
+   assert.equal(await page.locator('#main textarea').first().inputValue(),'offline exam test');
+   await context.setOffline(false);
    await page.reload();
    if(await page.locator('#authGate').isVisible())await page.locator('#authGate button[onclick="continueLocalMode()"]').click();
    assert.equal(await page.evaluate(()=>day().logs.some(l=>l.title==='Browser regression'&&l.minutes===37)),true,'Log persists across reload');
