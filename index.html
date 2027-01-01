@@ -1935,7 +1935,7 @@ function roadDL(i){
  case 1:return ["z=wx، x="+a+"، w=0، y=1، BCE با sigmoid. گرادیان w و یک گام GD با η=.1؟","p=.5؛ g=(p−y)x=−"+a+"/2؛ w'="+a+"/20."];
  case 2:return ["X=(1,"+a+")ᵀ، y=(1,0)ᵀ، w=1. L=||Xw−y||²/2. گرادیان و Hessian؟","g=Xᵀ(Xw−y)="+(a*a)+"؛ Hessian="+(1+a*a)+"."];
  case 3:return ["دو مسیر loss: L=(w+1)²+(2w−"+a+")². در w=0 گرادیان؟","2(w+1)+4(2w−"+a+")؛ در0 = "+(2-4*a)+"."];
- case 4:return ["logits=(1000,1000,1000). softmax و CE برای کلاس اول و روش پایدار؟","هرکدام1/3؛ CE=ln3؛ کم کردن max قبل exp."];
+ case 4:return ['logits شامل '+(a+1)+' مقدار برابر 1000 است. softmax و CE برای کلاس اول و روش پایدار؟','هر احتمال 1/'+(a+1)+'؛ CE=ln('+ (a+1)+')؛ کم کردن max قبل exp.'];
  case 5:return ["تصویر "+(2*k)+"×"+(2*k)+"، conv k=3,p=1,s=2، Cin=3,Cout="+a+". شکل خروجی و تعداد وزن بدون bias؟",k+"×"+k+" با "+a+" کانال؛ "+(a*3*9)+" وزن."];
  case 6:return ["max pooling روی [["+a+",1],[0,"+(a+1)+"]] با پنجره2؛ خروجی و گرادیان نسبت به ورودی اگر گرادیان خروجی1 باشد؟","خروجی "+(a+1)+"؛ گرادیان فقط خانه پایین راست1 و بقیه0."];
  case 7:return ["Dropout با p=.25 و x="+a+". خروجی هنگام نگه‌داری و امید خروجی در train (inverted dropout)؟","نگه‌داری="+a+"/.75؛ امید="+a+"؛ eval همان x."];
@@ -1964,7 +1964,7 @@ function roadDateAt(i){return new Date(Date.UTC(2027,0,2+i)).toISOString().slice
 function roadNext(date){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function roadDefaults(date){
  const weekday=new Date(date+'T12:00:00').getDay();
- const defaults={0:['08:00','22:15','',''],1:['06:30','23:00','08:00','11:00'],2:['08:00','22:00','',''],3:['06:00','22:00','07:15','10:05'],4:['06:00','22:30','07:30','14:00'],5:['09:00','00:00','11:10','15:00'],6:['08:00','23:00','','']};
+ const defaults={0:['08:00','22:15','',''],1:['06:30','22:30','08:00','11:00'],2:['08:00','22:00','',''],3:['06:00','21:45','07:15','10:05'],4:['05:45','21:45','07:30','14:00'],5:['09:00','00:00','11:10','15:00'],6:['08:00','23:00','','']};
  const [wake,bed,cls,ce]=defaults[weekday];return {wake,bed,cls,ce,target:cls?360:540,...(state.roadSettings?.[date]||{})};
 }
 function roadBuild(date,cfg){
@@ -2050,7 +2050,7 @@ function roadPreview(){const cfg=roadReadConfig();roadDraft=roadBuild(roadDate,c
 function roadPlanRows(p){if(!p)return '';if(p.error)return '<p class="muted">'+esc(p.error)+'</p>';
  return '<div class="road-preview"><h3>'+fmt(p.target)+' مطالعه مستقل</h3>'+p.tasks.map(t=>'<div class="road-plan-row"><b dir="ltr">'+esc(t.start)+' – '+esc(t.end)+'</b><span>'+esc(t.title)+'</span><small>'+esc(categories[t.cat])+'</small></div>').join('')+'<button class="primary" onclick="roadApply()">ذخیره در برنامه روزانه</button></div>'}
 async function roadApply(){
- const date=roadDate,p=roadDraft||roadBuild(date,roadReadConfig());
+ const date=roadDate,p=roadBuild(date,roadReadConfig());
  if(p.error)return brainFeedback(p.error);
  const old=state.days[date];
  if(old&&(old.logs.length||Object.values(old.done).some(Boolean)))return brainFeedback('این روز گزارش یا فعالیت انجام‌شده دارد؛ برای حفظ سوابق، ساعت‌ها را از صفحه روز من ویرایش کن.');
