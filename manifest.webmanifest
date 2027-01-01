@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "BrainOS — Road to Gold",
+  "short_name": "BrainOS",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c141a",
+  "theme_color": "#183b3b",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
