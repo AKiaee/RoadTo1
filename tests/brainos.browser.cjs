@@ -6,6 +6,7 @@ const html = fs.readFileSync('index.html');
 const server = http.createServer((req,res)=>{
  if(req.url==='/sw.js'){res.writeHead(200,{'Content-Type':'application/javascript'});return res.end(fs.readFileSync('sw.js'))}
  if(req.url==='/manifest.webmanifest'){res.writeHead(200,{'Content-Type':'application/manifest+json'});return res.end(fs.readFileSync('manifest.webmanifest'))}
+ if(['/icon-192.png','/icon-512.png'].includes(req.url)){res.writeHead(200,{'Content-Type':'image/png'});return res.end(fs.readFileSync(req.url.slice(1)))}
  if(req.url==='/favicon.svg'){res.writeHead(200,{'Content-Type':'image/svg+xml'});return res.end(fs.readFileSync('favicon.svg'))}
  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html)
 });
