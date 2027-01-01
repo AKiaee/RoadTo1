@@ -172,3 +172,8 @@ assert.equal(vm.runInContext('ROAD_DEEP.length',context),30);
 assert.equal(vm.runInContext("Array.from({length:30},(_,i)=>{const date=roadDateAt(i),p=roadBuild(date,roadDefaults(date));if(p.error)return date+': '+p.error;return p.tasks.reduce((n,t)=>n+duration(t),0)===1440&&p.tasks.filter(t=>t.cat==='study').reduce((n,t)=>n+duration(t),0)===p.target&&p.tasks.every((t,j)=>!j||p.tasks[j-1].end===t.start)&&roadExam(date).length===5?true:date}).filter(x=>x!==true).join(',')",context),'');
 assert.equal(vm.runInContext("offlineMerge({a:1,b:1},{a:2,b:1},{a:1,b:3}).ok",context),true);
 assert.equal(vm.runInContext("offlineMerge({a:1},{a:2},{a:3}).ok",context),false);
+
+assert.equal(vm.runInContext('ROAD_CODE.length',context),30);
+assert.equal(vm.runInContext("new Set(ROAD_CODE.map(c=>c[0])).size",context),30);
+assert.equal(vm.runInContext("ROAD_CODE.every(c=>c.length===10)&&['clean','dirty','none'].every(k=>ROAD_CODE.some(c=>c[2]===k))",context),true);
+assert.equal(vm.runInContext("Array.from({length:30},(_,i)=>{const d=roadDateAt(i),p=roadBuild(d,roadDefaults(d));return !p.error&&p.tasks.some(t=>t.title.startsWith('کارگاه کد | '))&&JSON.parse(codeNotebook(i)).nbformat===4&&codeScript(i).includes('def score(')}).every(Boolean)",context),true);

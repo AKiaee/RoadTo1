@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='brainos-shell-v3';
+const CACHE='brainos-shell-v4';
 const scope=self.registration.scope;
 const sdk='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 const css='https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css';
