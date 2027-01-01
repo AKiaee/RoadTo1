@@ -179,3 +179,6 @@ assert.equal(vm.runInContext("ROAD_CODE.every(c=>c.length===10)&&['clean','dirty
 assert.equal(vm.runInContext("Array.from({length:30},(_,i)=>{const d=roadDateAt(i),p=roadBuild(d,roadDefaults(d));return !p.error&&p.tasks.some(t=>t.title.startsWith('کارگاه کد | '))&&JSON.parse(codeNotebook(i)).nbformat===4&&codeScript(i).includes('def score(')}).every(Boolean)",context),true);
 
 assert.equal(vm.runInContext('ROAD_DRILLS.length',context),10);
+
+assert.equal(vm.runInContext('ROAD_TRANSFER.length',context),3);
+assert.equal(vm.runInContext("ROAD_TRANSFER.every((c,j)=>JSON.parse(transferNotebook(j)).nbformat===4&&transferScript(j).includes('class TransferMLP')&&transferForDay(c.day,true).includes(c.title))",context),true);
